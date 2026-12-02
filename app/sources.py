@@ -7,6 +7,7 @@
 import asyncio
 import base64
 import hashlib
+import json
 import re
 import tarfile
 from pathlib import Path
@@ -175,6 +176,8 @@ def _parse_repo_spec(spec: str) -> tuple[str, str, list[str]]:
 TARBALL_DIR = RAW_DIR / "tarballs"
 DOC_EXTS = (".md", ".mdx", ".rst", ".txt")
 MAX_DOC_BYTES = 400_000
+# 最近一次 load_corpus_async 里有问题的来源（抓取失败、退回缓存等）。非空时调用方不应清理「缺失」的文档
+LAST_ERRORS: list[str] = []
 
 
 def _tarball_path(repo: str) -> Path:
@@ -267,7 +270,8 @@ async def load_repo_corpus(force: bool = False, log=print, concurrency: int = 4)
                 tarball, state = await fetch_repo_tarball(repo, branch, client, force=force)
         status[repo] = state
         if tarball is None:
-            log(f"  {repo}: 压缩包下载失败，跳过")
+            log(f"  {repo}: 压缩包下载失败且没有缓存，跳过")
+            LAST_ERRORS.append(f"{repo}: 压缩包下载失败且没有缓存")
             return
         found = await asyncio.to_thread(extract_repo_docs, repo, branch, paths, tarball)
         docs.extend(found)
@@ -289,14 +293,28 @@ def parse_issue_repos() -> list[tuple[str, int]]:
 
 
 async def fetch_issues_all(log=print) -> list[dict]:
-    """按配置抓取多个仓库的 issues（每个仓库最多 N 条，每 100 条消耗 1 次 GitHub 接口配额）。"""
+    """按配置抓取多个仓库的 issues（每个仓库最多 N 条，每 100 条消耗 1 次 GitHub 接口配额）。
+
+    抓取失败（最常见的是每小时配额用完）时沿用本地缓存的上一次完整列表，并记录到 LAST_ERRORS。
+    调用方看到 LAST_ERRORS 非空时，不应该把「这次没读到的文档」当成「已经删除」去清理。"""
     out: list[dict] = []
     for repo, limit in parse_issue_repos():
+        cache = RAW_DIR / "issues" / (repo.replace("/", "__") + ".json")
         try:
             issues = await asyncio.to_thread(fetch_github_issues, repo, limit)
         except (RuntimeError, httpx.HTTPError) as exc:
-            log(f"  {repo}: issues 抓取失败（{str(exc)[:80]}）")
+            if cache.exists():
+                issues = json.loads(cache.read_text("utf-8"))
+                LAST_ERRORS.append(f"{repo}: issues 抓取失败（{str(exc)[:60]}），沿用上次缓存的 {len(issues)} 条")
+                log(f"  {repo}: 接口不可用，沿用缓存的 {len(issues)} 条 issue")
+            else:
+                issues = []
+                LAST_ERRORS.append(f"{repo}: issues 抓取失败且没有缓存（{str(exc)[:60]}）")
+                log(f"  {repo}: issues 抓取失败（{str(exc)[:80]}）")
+            out.extend(issues)
             continue
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_text(json.dumps(issues, ensure_ascii=False), "utf-8")
         out.extend(issues)
         log(f"  {repo}: {len(issues)} 条 issue")
     return out
@@ -304,7 +322,9 @@ async def fetch_issues_all(log=print) -> list[dict]:
 
 async def load_corpus_async(log=print) -> list[dict]:
     """按配置决定语料来源。优先本地文件夹；否则是「多个仓库的文档 + 多个仓库的 issues」的并集。
-    兼容旧配置：只配了 GITHUB_REPO 时，仍然只抓那一个仓库。"""
+    兼容旧配置：只配了 GITHUB_REPO 时，仍然只抓那一个仓库。
+    调用后请检查 LAST_ERRORS：非空说明有来源没能完整读到。"""
+    LAST_ERRORS.clear()
     if settings.local_docs_dir:
         return load_local_docs(settings.local_docs_dir)
     docs: list[dict] = []

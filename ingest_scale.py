@@ -53,8 +53,9 @@ async def main():
         await index.persist_partial(parents, children, {c["hash"]: vectors[c["hash"]] for c in part})
         print(f"  {min(i + BATCH, len(todo))}/{len(todo)} 已写入（本批 {time.perf_counter() - t:.0f}s）", flush=True)
 
-    print("[3/3] 最终同步（清理已不存在的旧块）", flush=True)
-    await index.persist(parents, children, vectors)
+    from app import sources
+    print(f"[3/3] 最终同步（{'有来源未完整读到，跳过清理' if sources.LAST_ERRORS else '清理已不存在的旧块'}）", flush=True)
+    await index.persist(parents, children, vectors, cleanup=not sources.LAST_ERRORS)
     print(f"完成，用时 {time.perf_counter() - t0:.0f}s：{index.stats()}")
     if hasattr(index, "table_counts"):
         print(index.table_counts())

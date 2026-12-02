@@ -93,8 +93,9 @@ class KnowledgeIndex:
         """hash 对应的子块如果以前算过向量，把向量拿出来复用：hash -> 单位向量。"""
         return {h: self.emb[row] for h, row in self.emb_rows.items() if h in hashes and row < len(self.emb)}
 
-    async def persist(self, parents: dict, children: dict, vectors: dict[str, np.ndarray]) -> None:
-        """保存一次重建的结果。vectors 是本次索引里全部子块的向量（复用的 + 新算的），都是单位向量。"""
+    async def persist(self, parents: dict, children: dict, vectors: dict[str, np.ndarray], cleanup: bool = True) -> None:
+        """保存一次重建的结果。vectors 是本次索引里全部子块的向量（复用的 + 新算的），都是单位向量。
+        cleanup=False 表示这次读到的文档可能不完整（某个来源抓取失败），不要删除「这次没出现」的旧块。"""
         self.parents, self.children = parents, children
         self.emb_rows = {h: i for i, h in enumerate(vectors)}
         self.emb = _normalize(np.vstack(list(vectors.values()))) if vectors else np.zeros((0, 1), dtype=np.float32)
@@ -110,8 +111,9 @@ class KnowledgeIndex:
         return [(self.cid_list[i], float(scores[i])) for i in top]
 
     # ---------- 构建 ----------
-    async def build(self, docs: list[dict], log=print) -> dict:
-        """用文档列表重建索引（增量）。返回统计信息。"""
+    async def build(self, docs: list[dict], log=print, cleanup: bool = True) -> dict:
+        """用文档列表重建索引（增量）。返回统计信息。
+        cleanup=False：文档列表可能不完整（有来源抓取失败），只新增 / 更新，不删除旧块。"""
         new_parents: dict[str, dict] = {}
         new_children: dict[str, dict] = {}
         for doc in docs:
@@ -140,7 +142,7 @@ class KnowledgeIndex:
                     vectors[c["hash"]] = np.asarray(v, dtype=np.float32)
                 log(f"  已向量化 {min(i + 64, len(missing))}/{len(missing)} ...")
 
-        await self.persist(new_parents, new_children, vectors)
+        await self.persist(new_parents, new_children, vectors, cleanup=cleanup)
         log(
             f"  父块 {stats['parents']} 个，子块 {stats['children']} 个；"
             f"复用旧向量 {stats['reused']} 个，新计算 {stats['embedded']} 个（存储后端：{type(self).__name__}）"
@@ -162,7 +164,7 @@ class KnowledgeIndex:
         v = np.asarray((await llm.embed([query], stage="query_embed"))[0], dtype=np.float32)
         return v / (np.linalg.norm(v) + 1e-9)
 
-    async def _two_stage(self, query: str, mode: str = "full"):
+    async def _two_stage(self, query: str, mode: str = "full", q_vec=None):
         """双路召回 + RRF 融合 + 重排。返回 (候选子块 cid 列表, 排序结果, 中间过程)。
 
         mode 用于评测消融（看每一步到底贡献了多少）：
@@ -176,8 +178,8 @@ class KnowledgeIndex:
         bm25_scores = self.bm25.get_scores(tokenize(query))
         bm25_top = np.argsort(-bm25_scores)[: settings.top_k_bm25]
         bm25_cids = [self.cid_list[i] for i in bm25_top]
-        # 第二路：向量（语义匹配），由存储后端完成
-        vec_hits = await self.vector_search(await self._query_vector(query), settings.top_k_vec) if use_vec else []
+        # 第二路：向量（语义匹配），由存储后端完成。调用方已经算过问题向量时直接传入，省一次 embedding 调用
+        vec_hits = await self.vector_search(q_vec if q_vec is not None else await self._query_vector(query), settings.top_k_vec) if use_vec else []
         vec_top = [cid for cid, _ in vec_hits]
         vec_scores = dict(vec_hits)
 
@@ -204,11 +206,11 @@ class KnowledgeIndex:
         }
         return candidates, reranked, detail
 
-    async def retrieve(self, query: str, mode: str = "full") -> tuple[list[dict], dict]:
+    async def retrieve(self, query: str, mode: str = "full", q_vec=None) -> tuple[list[dict], dict]:
         """完整检索链路。子块被召回，返回它所属的父块（按父块去重）。同时返回各阶段中间结果供演示。"""
         if not self.children:
             return [], {}
-        candidates, reranked, d = await self._two_stage(query, mode)
+        candidates, reranked, d = await self._two_stage(query, mode, q_vec)
         hits, seen = [], set()
         for r in reranked[: settings.final_top_k]:
             child = self.children[candidates[r["index"]]]

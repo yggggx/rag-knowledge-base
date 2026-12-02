@@ -1,4 +1,5 @@
-# RAG 知识库服务镜像。构建：docker compose build rag
+# RAG 知识库服务镜像。构建（在仓库根目录）：docker compose build rag
+# 构建上下文是仓库根目录（requirements.txt 在根目录），本文件位于 rag-knowledge-base/ 下
 FROM python:3.12-slim
 
 # 国内网络用清华镜像站拉 Python 包；其他网络可以在构建时覆盖：--build-arg PIP_INDEX_URL=https://pypi.org/simple
@@ -9,8 +10,8 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY app ./app
-COPY eval ./eval
+COPY rag-knowledge-base/app ./app
+COPY rag-knowledge-base/eval ./eval
 RUN mkdir -p data
 
 EXPOSE 8000

@@ -18,6 +18,7 @@ from datetime import datetime
 
 import httpx
 
+from . import sources
 from .config import settings
 from .sources import _parse_repo_spec, local_fingerprint, load_corpus_async
 
@@ -72,7 +73,14 @@ class IndexWatcher:
             t0 = time.perf_counter()
             try:
                 docs = await load_corpus_async(log=lambda _: None)
-                stats = await self.index.build(docs, log=lambda _: None)
+                # 有来源没能完整读到（比如 GitHub 接口配额用完）时，只新增 / 更新，不删除旧块：
+                # 否则「这次没读到」的文档会被当成「已经删除」而从索引里清掉
+                cleanup = not sources.LAST_ERRORS
+                stats = await self.index.build(docs, log=lambda _: None, cleanup=cleanup)
+                if sources.LAST_ERRORS:
+                    self.state["error"] = "部分来源获取失败，本次未清理旧块：" + "；".join(sources.LAST_ERRORS)[:240]
+                else:
+                    self.state["error"] = None
             except Exception as exc:  # noqa: BLE001
                 self.state["error"] = f"重建失败：{exc!r}"[:300]
                 return None

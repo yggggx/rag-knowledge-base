@@ -125,8 +125,8 @@ class QAService:
                 }
                 return
 
-            # 3+4. 双路召回 -> RRF 融合 -> 精排
-            hits, debug = await self.index.retrieve(query)
+            # 3+4. 双路召回 -> RRF 融合 -> 精排（复用上面算好的问题向量，不再调一次 embedding 接口）
+            hits, debug = await self.index.retrieve(query, q_vec=qvec)
             t_retrieve = time.perf_counter()
             context, sources = self._build_context(hits)
             yield {"type": "sources", "items": sources, "debug": debug}

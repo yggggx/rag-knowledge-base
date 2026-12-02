@@ -108,8 +108,8 @@ class PgVectorIndex(KnowledgeIndex):
         # psycopg 返回的是 pgvector.Vector 对象，要先转成 NumPy 数组才能参与后面的矩阵运算
         return {r[0]: np.asarray(r[1].to_numpy(), dtype=np.float32) for r in rows}
 
-    async def persist(self, parents: dict, children: dict, vectors: dict[str, np.ndarray]) -> None:
-        await self._write(parents, children, vectors, cleanup=True)
+    async def persist(self, parents: dict, children: dict, vectors: dict[str, np.ndarray], cleanup: bool = True) -> None:
+        await self._write(parents, children, vectors, cleanup=cleanup)
 
     async def persist_partial(self, parents: dict, children: dict, vectors: dict[str, np.ndarray]) -> None:
         """分批导入时用：只写入这一批，不清理旧块（否则还没处理到的块会被当成「已不存在」删掉）。
@@ -157,9 +157,10 @@ class PgVectorIndex(KnowledgeIndex):
         self.persist_stats = {"parents_changed": len(changed_parents), "children_changed": len(changed_children),
                               "vectors_inserted": len(new_vectors)}
         self.emb, self.emb_rows = None, {}
-        # 没有任何块变化（文档只是被重新检查了一遍）：跳过重建关键词索引，几万个块的重建要几十秒
-        if not changed_children and set(children) == set(old_children):
-            self.parents = parents
+        # 没有任何块变化（文档只是被重新检查了一遍）：跳过重建关键词索引，几万个块的重建要几十秒。
+        # 新块集合是旧集合的子集（有来源没读到）时也保持内存里的索引不变
+        if not changed_children and set(children) <= set(old_children):
+            self.parents = parents if set(children) == set(old_children) else self.parents
             return
         # 关键词索引的重建是 CPU 密集的，放到线程里做，建好后再整体替换，问答请求不会被卡住
         from .index import build_bm25
