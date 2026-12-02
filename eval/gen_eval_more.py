@@ -22,7 +22,7 @@ from app.index import make_index  # noqa: E402
 from eval.gen_eval_set import BAD_WORDS, gen, ok_multi, ok_single  # noqa: E402
 
 OUT = Path(__file__).parent / "qa_set.json"
-TARGET_SINGLE, TARGET_MULTI = 68, 28     # 最终单轮 / 多轮的题数（多备几道，过滤掉的题用备选补上）
+TARGET_SINGLE, TARGET_MULTI = 88, 32     # 最终单轮 / 多轮的题数，共 120 题（多备几道，过滤掉的题用备选补上）
 SINGLE_PROMPT = (
     "下面是一篇技术文档的一个小节。请出一个使用这项技术的开发者真的会在群里问的问题，并给出参考答案。\n"
     "要求：\n"
@@ -98,10 +98,15 @@ async def main():
     def gold(p):
         return {k: p[k] for k in ("pid", "title", "doc_id", "url")}
 
+    used = {x["gold"]["pid"] for x in items}   # 已经出过题的段落不再重复出题
     for p in singles:
         if need_single <= 0:
             break
+        if p["pid"] in used:
+            continue
         r = await gen_one("single", p)
+        if r:
+            used.add(p["pid"])
         if r:
             n_single += 1
             need_single -= 1
@@ -112,7 +117,11 @@ async def main():
     for p in multis:
         if need_multi <= 0:
             break
+        if p["pid"] in used:
+            continue
         r = await gen_one("multi", p)
+        if r:
+            used.add(p["pid"])
         if r:
             n_multi += 1
             need_multi -= 1

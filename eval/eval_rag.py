@@ -24,7 +24,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app import llm  # noqa: E402
 from app.config import settings  # noqa: E402
-from app.index import KnowledgeIndex  # noqa: E402
+from app.index import make_index  # noqa: E402
 from app.qa import QAService, build_answer_messages  # noqa: E402
 
 HERE = Path(__file__).parent
@@ -78,7 +78,7 @@ def avg(xs):
 async def main():
     if not settings.has_key:
         raise SystemExit("先在 .env 配置 API key")
-    index = KnowledgeIndex()
+    index = make_index()
     if not index.load():
         raise SystemExit("还没有索引，先运行 python ingest.py")
     items = json.loads((HERE / "qa_set.json").read_text("utf-8"))

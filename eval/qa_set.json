@@ -610,5 +610,1932 @@
       "doc_id": "doc:docs/zh/docs/tutorial/frontend.md",
       "url": "https://github.com/fastapi/fastapi/blob/master/docs/zh/docs/tutorial/frontend.md"
     }
+  },
+  {
+    "id": "S23",
+    "type": "single",
+    "question": "用 ag2 的 Task 时，如果我忘了调用 complete，任务会怎么结束？",
+    "history": [],
+    "answer": "如果没调用 complete 或 fail，任务会在 async with 块结束时自动完成，result 为 None。",
+    "keywords": [
+      "Task",
+      "complete",
+      "auto-completes"
+    ],
+    "gold": {
+      "pid": "044f0bd143f59375",
+      "title": "ag2 > Model Runs > Standalone Work > Standalone Example",
+      "doc_id": "doc:ag2ai/ag2/website/docs/user-guide/tasks.mdx",
+      "url": "https://github.com/ag2ai/ag2/blob/main/website/docs/user-guide/tasks.mdx"
+    },
+    "repo": "ag2ai/ag2"
+  },
+  {
+    "id": "S24",
+    "type": "single",
+    "question": "用OpenAIEmbeddingFunction时，怎么在add时自动嵌入文档？",
+    "history": [],
+    "answer": "在创建Collection时传入OpenAIEmbeddingFunction，add操作会自动使用它嵌入文档。",
+    "keywords": [
+      "OpenAIEmbeddingFunction",
+      "add",
+      "embedding"
+    ],
+    "gold": {
+      "pid": "c0e9652b0bcc3a15",
+      "title": "chroma > Using Embedding Functions > Chroma will use OpenAIEmbeddingFunction to embed your documents > Using Embedding Functions",
+      "doc_id": "doc:chroma-core/chroma/docs/mintlify/docs/embeddings/embedding-functions.mdx",
+      "url": "https://github.com/chroma-core/chroma/blob/main/docs/mintlify/docs/embeddings/embedding-functions.mdx"
+    },
+    "repo": "chroma-core/chroma"
+  },
+  {
+    "id": "S25",
+    "type": "single",
+    "question": "怎么让httpx客户端所有http请求都自动跳转到https？",
+    "history": [],
+    "answer": "使用HTTPSRedirectTransport并挂载到'http://'前缀上，即可实现所有http请求自动重定向到https。",
+    "keywords": [
+      "https",
+      "http",
+      "HTTPSRedirectTransport"
+    ],
+    "gold": {
+      "pid": "e944eab0b20930d0",
+      "title": "httpx > HTTP Transport > A client where any `http` requests are always redirected to `https`",
+      "doc_id": "doc:encode/httpx/docs/advanced/transports.md",
+      "url": "https://github.com/encode/httpx/blob/master/docs/advanced/transports.md"
+    },
+    "repo": "encode/httpx"
+  },
+  {
+    "id": "S26",
+    "type": "single",
+    "question": "在用FastAPI测试时，怎么把Pydantic模型转成JSON发给TestClient？",
+    "history": [],
+    "answer": "可以用jsonable_encoder把Pydantic模型转成JSON，然后传给TestClient的json参数。",
+    "keywords": [
+      "TestClient",
+      "jsonable_encoder",
+      "Pydantic模型"
+    ],
+    "gold": {
+      "pid": "9a95bacd93db4d1b",
+      "title": "fastapi > 测试 { #testing } > 测试 > 测试：扩展示例 > 扩展后的测试文件",
+      "doc_id": "doc:fastapi/fastapi/docs/zh/docs/tutorial/testing.md",
+      "url": "https://github.com/fastapi/fastapi/blob/master/docs/zh/docs/tutorial/testing.md"
+    },
+    "repo": "fastapi/fastapi"
+  },
+  {
+    "id": "S27",
+    "type": "single",
+    "question": "为什么 debug=True 时 ResponseValidationError 会泄露文件路径和行号？",
+    "history": [],
+    "answer": "因为 ResponseValidationError 没有被注册为已处理的异常类型，所以在 debug 模式下会走默认的错误处理流程，导致泄露内部文件路径、行号和函数名。",
+    "keywords": [
+      "debug=True",
+      "ResponseValidationError",
+      "leak"
+    ],
+    "gold": {
+      "pid": "7c92d03cbed46c35",
+      "title": "Issue #16254: [security] Debug mode (debug=True) leaks internal file paths, line numbers, and function names via ResponseValidationErr",
+      "doc_id": "issue:16254",
+      "url": "https://github.com/fastapi/fastapi/issues/16254"
+    },
+    "repo": "issues"
+  },
+  {
+    "id": "S28",
+    "type": "single",
+    "question": "ReviewMsg 是怎么触发的？什么时候会发给 Coder Agent？",
+    "history": [],
+    "answer": "当 Reviewer Agent 评估执行结果后决定不通过，就会发送 ReviewMsg 给 Coder Agent，触发新一轮代码生成。",
+    "keywords": [
+      "Reviewer Agent",
+      "ReviewMsg",
+      "Coder Agent"
+    ],
+    "gold": {
+      "pid": "0fcec45e291dd578",
+      "title": "autogen > Application Stack > Application Stack > An Example Application",
+      "doc_id": "doc:microsoft/autogen/python/docs/src/user-guide/core-user-guide/core-concepts/application-stack.md",
+      "url": "https://github.com/microsoft/autogen/blob/main/python/docs/src/user-guide/core-user-guide/core-concepts/application-stack.md"
+    },
+    "repo": "microsoft/autogen"
+  },
+  {
+    "id": "S29",
+    "type": "single",
+    "question": "怎么在开发时让 LlamaIndex 生成详细日志？",
+    "history": [],
+    "answer": "在调用 instrument_llamaindex 时设置 debug=True 即可，这样会启用详细日志并自动发送追踪到 Maxim。",
+    "keywords": [
+      "debug=True",
+      "instrument_llamaindex",
+      "Maxim"
+    ],
+    "gold": {
+      "pid": "c4281307f35f9083",
+      "title": "llama_index > Usage Pattern > Set debug=True to see detailed logs during development",
+      "doc_id": "doc:run-llama/llama_index/docs/src/content/docs/framework/module_guides/observability/index.md",
+      "url": "https://github.com/run-llama/llama_index/blob/main/docs/src/content/docs/framework/module_guides/observability/index.md"
+    },
+    "repo": "run-llama/llama_index"
+  },
+  {
+    "id": "S30",
+    "type": "single",
+    "question": "用 SQLModel 写代码时，运行示例能帮我们学到什么？",
+    "history": [],
+    "answer": "运行示例能让我们更直观地理解 SQLModel 的工作方式，同时通过编辑器的自动补全和错误检查减少 bug，提升开发效率。",
+    "keywords": [
+      "SQLModel",
+      "运行示例",
+      "编辑器支持"
+    ],
+    "gold": {
+      "pid": "29f2209149e0222b",
+      "title": "sqlmodel > Tutorial - User Guide > Tutorial - User Guide > Run the code",
+      "doc_id": "doc:tiangolo/sqlmodel/docs/tutorial/index.md",
+      "url": "https://github.com/tiangolo/sqlmodel/blob/main/docs/tutorial/index.md"
+    },
+    "repo": "tiangolo/sqlmodel"
+  },
+  {
+    "id": "S31",
+    "type": "single",
+    "question": "怎么配置使用Ollama模型？需要装什么包？",
+    "history": [],
+    "answer": "配置Ollama需要使用OllamaConfig类，安装命令是pip install \"ag2[ollama]\"。",
+    "keywords": [
+      "Ollama",
+      "OllamaConfig",
+      "pip install \"ag2[ollama]\""
+    ],
+    "gold": {
+      "pid": "2d2664d182992728",
+      "title": "ag2 > Model Configuration > Model Configuration > Supported Providers",
+      "doc_id": "doc:ag2ai/ag2/website/docs/user-guide/model_configuration.mdx",
+      "url": "https://github.com/ag2ai/ag2/blob/main/website/docs/user-guide/model_configuration.mdx"
+    },
+    "repo": "ag2ai/ag2"
+  },
+  {
+    "id": "S32",
+    "type": "single",
+    "question": "用chroma删除数据时，怎么按chapter字段等于20的条件删？",
+    "history": [],
+    "answer": "可以用where参数传入对象，指定chapter字段等于20，比如where: {\"chapter\": \"20\"}，就能删除对应数据。",
+    "keywords": [
+      "chroma",
+      "delete",
+      "chapter"
+    ],
+    "gold": {
+      "pid": "7a72ec27a8aac1f7",
+      "title": "chroma > delete-data",
+      "doc_id": "doc:chroma-core/chroma/docs/mintlify/docs/collections/delete-data.mdx",
+      "url": "https://github.com/chroma-core/chroma/blob/main/docs/mintlify/docs/collections/delete-data.mdx"
+    },
+    "repo": "chroma-core/chroma"
+  },
+  {
+    "id": "S33",
+    "type": "single",
+    "question": "用httpx的Client上传表单时，怎么设置SSL配置？",
+    "history": [],
+    "answer": "应该在实例化Client时传入ssl配置，不要在请求方法里传。如果需要多个不同的SSL配置，得用不同的Client实例。",
+    "keywords": [
+      "Client",
+      "ssl配置",
+      "实例化"
+    ],
+    "gold": {
+      "pid": "c7cb62ac5f07b8de",
+      "title": "httpx > Requests Compatibility Guide > Uploading form data. > SSL configuration",
+      "doc_id": "doc:encode/httpx/docs/compatibility.md",
+      "url": "https://github.com/encode/httpx/blob/master/docs/compatibility.md"
+    },
+    "repo": "encode/httpx"
+  },
+  {
+    "id": "S34",
+    "type": "single",
+    "question": "用Uvicorn部署FastAPI时，怎么实现多个工作进程？",
+    "history": [],
+    "answer": "可以使用Uvicorn的--workers参数启动多个工作进程，由进程管理器统一监听IP和端口并分发请求。",
+    "keywords": [
+      "Uvicorn",
+      "--workers",
+      "进程管理器"
+    ],
+    "gold": {
+      "pid": "c4758ec96269f541",
+      "title": "fastapi > 部署概念 { #deployments-concepts } > 部署概念 > 复制 - 进程和内存 > 复制工具和策略示例",
+      "doc_id": "doc:fastapi/fastapi/docs/zh/docs/deployment/concepts.md",
+      "url": "https://github.com/fastapi/fastapi/blob/master/docs/zh/docs/deployment/concepts.md"
+    },
+    "repo": "fastapi/fastapi"
+  },
+  {
+    "id": "S35",
+    "type": "single",
+    "question": "用MiMo-V2-Flash模型时，怎么用apply_chat_template生成带生成提示的输入？",
+    "history": [],
+    "answer": "调用tokenizer.apply_chat_template，传入messages，设置add_generation_prompt=True，返回的tensor要转到模型设备上。",
+    "keywords": [
+      "apply_chat_template",
+      "add_generation_prompt",
+      "model.device"
+    ],
+    "gold": {
+      "pid": "0a3061f8950852c6",
+      "title": "transformers > MiMo-V2-Flash > MiMo-V2-Flash > Usage examples > Chat template generation",
+      "doc_id": "doc:huggingface/transformers/docs/source/en/model_doc/mimo_v2_flash.md",
+      "url": "https://github.com/huggingface/transformers/blob/main/docs/source/en/model_doc/mimo_v2_flash.md"
+    },
+    "repo": "huggingface/transformers"
+  },
+  {
+    "id": "S36",
+    "type": "single",
+    "question": "用FastAPI的APIRouter时，为什么include后路由缓存会漏掉很多？",
+    "history": [],
+    "answer": "因为Race condition导致缓存重建时并发访问，使得部分路由未能正确加入缓存，实际缓存数远低于预期。",
+    "keywords": [
+      "FastAPI",
+      "APIRouter",
+      "cache"
+    ],
+    "gold": {
+      "pid": "75425c9d26b5eab4",
+      "title": "Issue #15974: Race condition in _IncludedRouter cache rebuild can 404 valid routes and permanently corrupt the candidate cache",
+      "doc_id": "issue:15974",
+      "url": "https://github.com/fastapi/fastapi/issues/15974"
+    },
+    "repo": "issues"
+  },
+  {
+    "id": "S37",
+    "type": "single",
+    "question": "如何设置 gRPC 的最大消息发送和接收长度？",
+    "history": [],
+    "answer": "可以通过定义 extra_grpc_config 变量并传递给 GrpcWorkerAgentRuntimeHost 和 GrpcWorkerAgentRuntime 来设置最大消息长度。",
+    "keywords": [
+      "extra_grpc_config",
+      "GrpcWorkerAgentRuntimeHost",
+      "max_send_message_length"
+    ],
+    "gold": {
+      "pid": "855e11a0eeaf8418",
+      "title": "autogen > FAQs > FAQs > How do I increase the GRPC message size?",
+      "doc_id": "doc:microsoft/autogen/python/docs/src/user-guide/core-user-guide/faqs.md",
+      "url": "https://github.com/microsoft/autogen/blob/main/python/docs/src/user-guide/core-user-guide/faqs.md"
+    },
+    "repo": "microsoft/autogen"
+  },
+  {
+    "id": "S38",
+    "type": "single",
+    "question": "怎么用generate_question_context_pairs生成评估数据集？",
+    "history": [],
+    "answer": "调用generate_question_context_pairs函数，传入nodes和llm，设置num_questions_per_chunk参数，返回一个EmbeddingQAFinetuneDataset对象。",
+    "keywords": [
+      "generate_question_context_pairs",
+      "nodes",
+      "EmbeddingQAFinetuneDataset"
+    ],
+    "gold": {
+      "pid": "3a958ddad90bec34",
+      "title": "llama_index > Using `RetrieverEvaluator` > retriever = index.as_retriever(similarity_top_k=2) > Building an Evaluation Dataset",
+      "doc_id": "doc:run-llama/llama_index/docs/src/content/docs/framework/module_guides/evaluating/usage_pattern_retrieval.md",
+      "url": "https://github.com/run-llama/llama_index/blob/main/docs/src/content/docs/framework/module_guides/evaluating/usage_pattern_retrieval.md"
+    },
+    "repo": "run-llama/llama_index"
+  },
+  {
+    "id": "S39",
+    "type": "single",
+    "question": "用SQLModel更新英雄的团队ID时，执行了几次数据库操作？",
+    "history": [],
+    "answer": "执行了3次数据库操作：一次UPDATE，一次COMMIT，一次SELECT。",
+    "keywords": [
+      "UPDATE",
+      "COMMIT",
+      "SELECT"
+    ],
+    "gold": {
+      "pid": "17503e7a0937a4e0",
+      "title": "sqlmodel > Update Data Connections > Update Data Connections > Assign a Team to a Hero",
+      "doc_id": "doc:tiangolo/sqlmodel/docs/tutorial/connect/update-data-connections.md",
+      "url": "https://github.com/tiangolo/sqlmodel/blob/main/docs/tutorial/connect/update-data-connections.md"
+    },
+    "repo": "tiangolo/sqlmodel"
+  },
+  {
+    "id": "S40",
+    "type": "single",
+    "question": "从 Classic 迁移到 AG2 时，怎么把工具返回的下个 Agent 手动指定？",
+    "history": [],
+    "answer": "可以用 `Handoff(target=...)` 从工具返回，或者在图中直接定义手过渡，不需要再用 `ReplyResult`。",
+    "keywords": [
+      "Handoff",
+      "AG2",
+      "ToolCalled"
+    ],
+    "gold": {
+      "pid": "644551999765bb03",
+      "title": "ag2 > Key Characteristics > Migrating from Classic to AG2?",
+      "doc_id": "doc:ag2ai/ag2/website/docs/user-guide/network/pattern_cookbook/pipeline.mdx",
+      "url": "https://github.com/ag2ai/ag2/blob/main/website/docs/user-guide/network/pattern_cookbook/pipeline.mdx"
+    },
+    "repo": "ag2ai/ag2"
+  },
+  {
+    "id": "S41",
+    "type": "single",
+    "question": "用Rust客户端往Chroma添加文档时，怎么传入向量和文本？",
+    "history": [],
+    "answer": "需要先用SDK生成向量，然后把向量和文本一起传给add方法，向量是vec<vec<f32>>，文本是Option<vec<Option<String>>>。",
+    "keywords": [
+      "Rust",
+      "Chroma",
+      "add"
+    ],
+    "gold": {
+      "pid": "c3df1636fcdef4e5",
+      "title": "chroma > Install with AI > Add some text documents to the collection",
+      "doc_id": "doc:chroma-core/chroma/docs/mintlify/docs/overview/getting-started.mdx",
+      "url": "https://github.com/chroma-core/chroma/blob/main/docs/mintlify/docs/overview/getting-started.mdx"
+    },
+    "repo": "chroma-core/chroma"
+  },
+  {
+    "id": "S42",
+    "type": "single",
+    "question": "使用 TokenBudgetHook 时，如果 token 超出了 max_total_tokens 会怎样？",
+    "history": [],
+    "answer": "运行会提前结束，exit_reason 为 token_budget_exceeded。",
+    "keywords": [
+      "TokenBudgetHook",
+      "max_total_tokens",
+      "token_budget_exceeded"
+    ],
+    "gold": {
+      "pid": "4714ecd14e65fba3",
+      "title": "haystack > Guardrails > Guardrails > Guardrails for Agents > Budgets and step limits",
+      "doc_id": "doc:deepset-ai/haystack/docs-website/docs/concepts/guardrails.mdx",
+      "url": "https://github.com/deepset-ai/haystack/blob/main/docs-website/docs/concepts/guardrails.mdx"
+    },
+    "repo": "deepset-ai/haystack"
+  },
+  {
+    "id": "S43",
+    "type": "single",
+    "question": "用 async with 开启 httpx.AsyncClient 时，会不会影响连接池的效率？",
+    "history": [],
+    "answer": "会，如果在循环里频繁使用 async with，会导致创建多个客户端实例，影响连接池效率，建议使用单个客户端实例。",
+    "keywords": [
+      "httpx.AsyncClient",
+      "async with",
+      "连接池"
+    ],
+    "gold": {
+      "pid": "13b90370b633803c",
+      "title": "httpx > Async Support > Async Support > API Differences > Opening and closing clients",
+      "doc_id": "doc:encode/httpx/docs/async.md",
+      "url": "https://github.com/encode/httpx/blob/master/docs/async.md"
+    },
+    "repo": "encode/httpx"
+  },
+  {
+    "id": "S44",
+    "type": "single",
+    "question": "在 FastAPI 中怎么用 openapi_examples 给 Query 参数加示例？",
+    "history": [],
+    "answer": "可以用 openapi_examples 参数在 Query 中定义示例，键是示例名，值是包含 summary、description 和 value 的字典。",
+    "keywords": [
+      "openapi_examples",
+      "Query",
+      "examples"
+    ],
+    "gold": {
+      "pid": "e8012433966fe85c",
+      "title": "fastapi > 声明请求示例数据 { #declare-request-example-data } > 声明请求示例数据 > JSON Schema 中的 `examples` - OpenAPI > 使用 `openapi_examples` 参数",
+      "doc_id": "doc:fastapi/fastapi/docs/zh/docs/tutorial/schema-extra-example.md",
+      "url": "https://github.com/fastapi/fastapi/blob/master/docs/zh/docs/tutorial/schema-extra-example.md"
+    },
+    "repo": "fastapi/fastapi"
+  },
+  {
+    "id": "S45",
+    "type": "single",
+    "question": "LiLT 是怎么实现跨语言文档理解的？",
+    "history": [],
+    "answer": "LiLT 先在单语言文档上预训练，然后用其他语言的现成文本模型进行微调，从而实现跨语言理解。",
+    "keywords": [
+      "LiLT",
+      "pre-trained",
+      "cross-lingual"
+    ],
+    "gold": {
+      "pid": "f294be281b0a047b",
+      "title": "transformers > LiLT > LiLT > Overview",
+      "doc_id": "doc:huggingface/transformers/docs/source/en/model_doc/lilt.md",
+      "url": "https://github.com/huggingface/transformers/blob/main/docs/source/en/model_doc/lilt.md"
+    },
+    "repo": "huggingface/transformers"
+  },
+  {
+    "id": "S46",
+    "type": "single",
+    "question": "使用jsonable_encoder时，为什么dict里的Pydantic模型不能正确应用exclude参数？",
+    "history": [],
+    "answer": "因为jsonable_encoder在处理字典值时没有将exclude参数传递给嵌套的Pydantic模型，导致字段未被过滤。",
+    "keywords": [
+      "jsonable_encoder",
+      "exclude",
+      "Pydantic models"
+    ],
+    "gold": {
+      "pid": "2cef2a59a38f9a42",
+      "title": "Issue #16138: bug: jsonable_encoder does not propagate include/exclude to Pydantic models nested in dict values",
+      "doc_id": "issue:16138",
+      "url": "https://github.com/fastapi/fastapi/issues/16138"
+    },
+    "repo": "issues"
+  },
+  {
+    "id": "S47",
+    "type": "single",
+    "question": "怎么找AutoGen的社区扩展和第三方工具集成？",
+    "history": [],
+    "answer": "可以去GitHub的autogen-extension话题下找，那里有社区开发的AutoGen扩展和第三方工具集成。",
+    "keywords": [
+      "AutoGen",
+      "autogen-extension",
+      "第三方工具"
+    ],
+    "gold": {
+      "pid": "413880420a01e6e0",
+      "title": "autogen > Discover community projects > Discover community projects",
+      "doc_id": "doc:microsoft/autogen/python/docs/src/user-guide/extensions-user-guide/discover.md",
+      "url": "https://github.com/microsoft/autogen/blob/main/python/docs/src/user-guide/extensions-user-guide/discover.md"
+    },
+    "repo": "microsoft/autogen"
+  },
+  {
+    "id": "S48",
+    "type": "single",
+    "question": "使用llama_index的AgentCoreBrowserToolSpec时，怎么指定自定义标识符来管理VPC资源？",
+    "history": [],
+    "answer": "可以通过在初始化AgentCoreBrowserToolSpec时传入identifier参数来设置自定义标识符，如identifier=\"my-custom-browser-id\"。",
+    "keywords": [
+      "AgentCoreBrowserToolSpec",
+      "identifier",
+      "my-custom-browser-id"
+    ],
+    "gold": {
+      "pid": "e49815ab5f14fb1c",
+      "title": "llama_index > Installation > One-liner -- starts uvicorn on port 8080 > Browser Tools",
+      "doc_id": "doc:run-llama/llama_index/docs/src/content/docs/framework/community/integrations/aws_bedrock_agentcore.md",
+      "url": "https://github.com/run-llama/llama_index/blob/main/docs/src/content/docs/framework/community/integrations/aws_bedrock_agentcore.md"
+    },
+    "repo": "run-llama/llama_index"
+  },
+  {
+    "id": "S49",
+    "type": "single",
+    "question": "使用SQLModel时，如果用SET NULL删除团队，英雄表中team_id为null的记录会怎么变化？",
+    "history": [],
+    "answer": "删除团队后，英雄表中对应team_id会被设置为NULL，但英雄记录本身不会被删除。",
+    "keywords": [
+      "SET NULL",
+      "team_id",
+      "NULL"
+    ],
+    "gold": {
+      "pid": "683d024f1d51ce44",
+      "title": "sqlmodel > Cascade Delete Relationships > Cascade Delete Relationships > `ondelete` with `SET NULL` > Removing a Team with `SET NULL` > Hero Table after `SET NULL`",
+      "doc_id": "doc:tiangolo/sqlmodel/docs/tutorial/relationship-attributes/cascade-delete-relationships.md",
+      "url": "https://github.com/tiangolo/sqlmodel/blob/main/docs/tutorial/relationship-attributes/cascade-delete-relationships.md"
+    },
+    "repo": "tiangolo/sqlmodel"
+  },
+  {
+    "id": "S50",
+    "type": "single",
+    "question": "如何用$and组合多个过滤条件？",
+    "history": [],
+    "answer": "可以将多个条件放在$and数组中，比如同时过滤genres包含action和year大于等于2021的记录。",
+    "keywords": [
+      "$and",
+      "genres",
+      "2021"
+    ],
+    "gold": {
+      "pid": "63706e098aa64b7b",
+      "title": "chroma > is equivalent to > Combine with other filters",
+      "doc_id": "doc:chroma-core/chroma/docs/mintlify/docs/querying-collections/metadata-filtering.mdx",
+      "url": "https://github.com/chroma-core/chroma/blob/main/docs/mintlify/docs/querying-collections/metadata-filtering.mdx"
+    },
+    "repo": "chroma-core/chroma"
+  },
+  {
+    "id": "S51",
+    "type": "single",
+    "question": "使用Haystack时，怎么让多个工具共享数据？",
+    "history": [],
+    "answer": "通过State机制，所有工具可以读写同一个共享状态，比如多个搜索工具可以把结果追加到共享的documents列表中。",
+    "keywords": [
+      "State",
+      "documents",
+      "共享数据"
+    ],
+    "gold": {
+      "pid": "ee5cd918e9e7caa2",
+      "title": "haystack > State > State > Overview",
+      "doc_id": "doc:deepset-ai/haystack/docs-website/versioned_docs/version-3.5/pipeline-components/agents-1/state.mdx",
+      "url": "https://github.com/deepset-ai/haystack/blob/main/docs-website/versioned_docs/version-3.5/pipeline-components/agents-1/state.mdx"
+    },
+    "repo": "deepset-ai/haystack"
+  },
+  {
+    "id": "S52",
+    "type": "single",
+    "question": "怎么在httpx里启用HTTP/2？需要装什么包？",
+    "history": [],
+    "answer": "用pip安装httpx[http2]，然后传http2=True参数创建客户端。",
+    "keywords": [
+      "httpx",
+      "http2",
+      "pip install httpx[http2]"
+    ],
+    "gold": {
+      "pid": "1ec787e8e6be31c1",
+      "title": "httpx > HTTP/2 > HTTP/2 > Enabling HTTP/2",
+      "doc_id": "doc:encode/httpx/docs/http2.md",
+      "url": "https://github.com/encode/httpx/blob/master/docs/http2.md"
+    },
+    "repo": "encode/httpx"
+  },
+  {
+    "id": "S53",
+    "type": "single",
+    "question": "在 FastAPI 里用 data.items() 获取随机条目时，为什么能用 list() 转换？",
+    "history": [],
+    "answer": "因为 data.items() 返回的是一个可迭代对象，不能直接用 random.choice()，必须转成 list 才能随机选择。",
+    "keywords": [
+      "data.items()",
+      "list()",
+      "random.choice()"
+    ],
+    "gold": {
+      "pid": "86cafc636d7245b1",
+      "title": "fastapi > 查询参数和字符串校验 { #query-parameters-and-string-validations } > 查询参数和字符串校验 > 自定义校验 > 理解这段代码 > 一个随机条目",
+      "doc_id": "doc:fastapi/fastapi/docs/zh/docs/tutorial/query-params-str-validations.md",
+      "url": "https://github.com/fastapi/fastapi/blob/master/docs/zh/docs/tutorial/query-params-str-validations.md"
+    },
+    "repo": "fastapi/fastapi"
+  },
+  {
+    "id": "S54",
+    "type": "single",
+    "question": "使用Continuous batching时，Chunked prefill怎么避免长预填充阻塞其他请求？",
+    "history": [],
+    "answer": "Chunked prefill将长预填充拆分成多个步骤，与解码步骤交替执行，从而让其他请求能并行处理，避免长时间阻塞。",
+    "keywords": [
+      "Chunked prefill",
+      "Continuous batching",
+      "blocking"
+    ],
+    "gold": {
+      "pid": "bc573de4be5fbabb",
+      "title": "transformers > Continuous batching architecture > Continuous batching architecture > Chunked prefill",
+      "doc_id": "doc:huggingface/transformers/docs/source/en/continuous_batching_architecture.md",
+      "url": "https://github.com/huggingface/transformers/blob/main/docs/source/en/continuous_batching_architecture.md"
+    },
+    "repo": "huggingface/transformers"
+  },
+  {
+    "id": "S55",
+    "type": "single",
+    "question": "使用translate模块时，如果翻译验证失败三次，最终还会写入磁盘吗？",
+    "history": [],
+    "answer": "会，即使验证失败三次，翻译结果仍然会被写入磁盘。",
+    "keywords": [
+      "translate",
+      "验证失败",
+      "写入磁盘"
+    ],
+    "gold": {
+      "pid": "2e7af466fa7112a1",
+      "title": "Issue #16812: A translation that failed validation three times is written to disk anyway",
+      "doc_id": "issue:16812",
+      "url": "https://github.com/fastapi/fastapi/issues/16812"
+    },
+    "repo": "issues"
+  },
+  {
+    "id": "S56",
+    "type": "single",
+    "question": "使用 autogen 时，如何用 SocietyOfMindAgent 实现多 agent 之间的嵌套聊天？",
+    "history": [],
+    "answer": "可以通过继承 autogen_agentchat.agents.SocietyOfMindAgent 类来实现，该类支持多 agent 的嵌套聊天功能。",
+    "keywords": [
+      "autogen",
+      "SocietyOfMindAgent",
+      "嵌套聊天"
+    ],
+    "gold": {
+      "pid": "194e131c4c8708a4",
+      "title": "autogen > Migration Guide for v0.2 to v0.4 > Note: This example uses mock tools instead of real APIs for demonstration purposes > Nested Chat",
+      "doc_id": "doc:microsoft/autogen/python/docs/src/user-guide/agentchat-user-guide/migration-guide.md",
+      "url": "https://github.com/microsoft/autogen/blob/main/python/docs/src/user-guide/agentchat-user-guide/migration-guide.md"
+    },
+    "repo": "microsoft/autogen"
+  },
+  {
+    "id": "S57",
+    "type": "single",
+    "question": "用 asyncio.to_thread 跑同步代码会不会让事件循环卡住？",
+    "history": [],
+    "answer": "不会，asyncio.to_thread 会把同步代码放到单独线程执行，事件循环不会卡住。",
+    "keywords": [
+      "asyncio.to_thread",
+      "event loop",
+      "同步代码"
+    ],
+    "gold": {
+      "pid": "62725b387ae5d85a",
+      "title": "llama_index > 1. The Basics of `asyncio` > 4. Handling Blocking (Synchronous) Code",
+      "doc_id": "doc:run-llama/llama_index/docs/src/content/docs/framework/getting_started/async_python.md",
+      "url": "https://github.com/run-llama/llama_index/blob/main/docs/src/content/docs/framework/getting_started/async_python.md"
+    },
+    "repo": "run-llama/llama_index"
+  },
+  {
+    "id": "S58",
+    "type": "single",
+    "question": "用 DB Browser for SQLite 怎么新建一个 database.db 文件？",
+    "history": [],
+    "answer": "打开 DB Browser for SQLite，点击新建数据库按钮，保存文件到项目目录，命名为 database.db。",
+    "keywords": [
+      "DB Browser for SQLite",
+      "database.db",
+      "新建数据库"
+    ],
+    "gold": {
+      "pid": "f6ad820d2db04b85",
+      "title": "sqlmodel > Create a Table with SQL > Create a Table with SQL > Create a Database",
+      "doc_id": "doc:tiangolo/sqlmodel/docs/tutorial/create-db-and-table-with-db-browser.md",
+      "url": "https://github.com/tiangolo/sqlmodel/blob/main/docs/tutorial/create-db-and-table-with-db-browser.md"
+    },
+    "repo": "tiangolo/sqlmodel"
+  },
+  {
+    "id": "S59",
+    "type": "single",
+    "question": "安装 ag2 和 tenki 时，怎么指定 Anthropic 模型支持？",
+    "history": [],
+    "answer": "用 pip 安装时加上 [anthropic] 选项，比如 pip install \"ag2[anthropic]\"，就能支持 Anthropic 模型。",
+    "keywords": [
+      "ag2",
+      "anthropic",
+      "pip"
+    ],
+    "gold": {
+      "pid": "32eb8385742f63d2",
+      "title": "ag2 > Installation > Installation",
+      "doc_id": "doc:ag2ai/ag2/website/docs/user-guide/extensions/tenki.mdx",
+      "url": "https://github.com/ag2ai/ag2/blob/main/website/docs/user-guide/extensions/tenki.mdx"
+    },
+    "repo": "ag2ai/ag2"
+  },
+  {
+    "id": "S60",
+    "type": "single",
+    "question": "创建 Collection 时怎么加 metadata？",
+    "history": [],
+    "answer": "可以用 metadata 参数传一个字典，比如 description 和 created 时间，Python 里直接传字典就行。",
+    "keywords": [
+      "metadata",
+      "create_collection",
+      "description"
+    ],
+    "gold": {
+      "pid": "790bc8e7480ff8f6",
+      "title": "chroma > Creating Collections > Creating Collections > Collection Metadata",
+      "doc_id": "doc:chroma-core/chroma/docs/mintlify/docs/collections/manage-collections.mdx",
+      "url": "https://github.com/chroma-core/chroma/blob/main/docs/mintlify/docs/collections/manage-collections.mdx"
+    },
+    "repo": "chroma-core/chroma"
+  },
+  {
+    "id": "S61",
+    "type": "single",
+    "question": "使用MarkdownHeaderSplitter时，怎么处理带缩进的标题？",
+    "history": [],
+    "answer": "如果标题行前有四个或更多空格，它不会被识别为标题。最多允许三个空格作为缩进。",
+    "keywords": [
+      "MarkdownHeaderSplitter",
+      "ATX-style headers",
+      "四个空格"
+    ],
+    "gold": {
+      "pid": "3b793e101f3bbacb",
+      "title": "haystack > MarkdownHeaderSplitter > MarkdownHeaderSplitter > Overview",
+      "doc_id": "doc:deepset-ai/haystack/docs-website/docs/pipeline-components/preprocessors/markdownheadersplitter.mdx",
+      "url": "https://github.com/deepset-ai/haystack/blob/main/docs-website/docs/pipeline-components/preprocessors/markdownheadersplitter.mdx"
+    },
+    "repo": "deepset-ai/haystack"
+  },
+  {
+    "id": "S62",
+    "type": "single",
+    "question": "怎么用 logging 打印 httpx 的调试信息？",
+    "history": [],
+    "answer": "通过设置 logging.basicConfig 配置日志级别为 DEBUG，就可以输出 httpx 的调试信息，比如网络请求的详细过程。",
+    "keywords": [
+      "logging",
+      "httpx",
+      "DEBUG"
+    ],
+    "gold": {
+      "pid": "4a3d6d63c23c2f4a",
+      "title": "httpx > Logging > Logging",
+      "doc_id": "doc:encode/httpx/docs/logging.md",
+      "url": "https://github.com/encode/httpx/blob/master/docs/logging.md"
+    },
+    "repo": "encode/httpx"
+  },
+  {
+    "id": "S63",
+    "type": "single",
+    "question": "FastAPI 生成的 API 文档除了 Swagger 还有什么替代方案？",
+    "history": [],
+    "answer": "FastAPI 提供了 ReDoc 作为替代 API 文档工具，可通过 http://127.0.0.1:8000/redoc 访问。",
+    "keywords": [
+      "FastAPI",
+      "ReDoc",
+      "http://127.0.0.1:8000/redoc"
+    ],
+    "gold": {
+      "pid": "dffe52228c482fbd",
+      "title": "fastapi > Path Parameters { #path-parameters } > Path Parameters > Standards-based benefits, alternative documentation",
+      "doc_id": "doc:fastapi/fastapi/docs/en/docs/tutorial/path-params.md",
+      "url": "https://github.com/fastapi/fastapi/blob/master/docs/en/docs/tutorial/path-params.md"
+    },
+    "repo": "fastapi/fastapi"
+  },
+  {
+    "id": "S64",
+    "type": "single",
+    "question": "用GraniteDocling处理整页文档时，怎么用pipeline设置max_new_tokens？",
+    "history": [],
+    "answer": "在pipeline调用时，设置max_new_tokens=4096来控制生成文本的最大长度，确保能完整处理整页内容。",
+    "keywords": [
+      "max_new_tokens",
+      "4096",
+      "pipeline"
+    ],
+    "gold": {
+      "pid": "f7b32e4c15796595",
+      "title": "transformers > GraniteDocling > GraniteDocling > Usage tips > Full page",
+      "doc_id": "doc:huggingface/transformers/docs/source/en/model_doc/granite_docling.md",
+      "url": "https://github.com/huggingface/transformers/blob/main/docs/source/en/model_doc/granite_docling.md"
+    },
+    "repo": "huggingface/transformers"
+  },
+  {
+    "id": "S65",
+    "type": "single",
+    "question": "在使用 FastAPI 时，如果 debug=True，响应中会泄露哪些敏感信息？",
+    "history": [],
+    "answer": "当 debug=True 时，响应中会泄露内部文件路径、行号和函数名等信息。",
+    "keywords": [
+      "debug=True",
+      "文件路径",
+      "函数名"
+    ],
+    "gold": {
+      "pid": "5be0d967c33a565a",
+      "title": "Issue #16254: [security] Debug mode (debug=True) leaks internal file paths, line numbers, and function names via ResponseValidationErr",
+      "doc_id": "issue:16254",
+      "url": "https://github.com/fastapi/fastapi/issues/16254"
+    },
+    "repo": "issues"
+  },
+  {
+    "id": "S66",
+    "type": "single",
+    "question": "在Windows上运行autogenstudio时，应该用什么命令启动UI？",
+    "history": [],
+    "answer": "使用命令 `autogenstudio ui --port 8081` 启动，然后在浏览器访问 http://localhost:8081/ 即可。",
+    "keywords": [
+      "autogenstudio",
+      "ui",
+      "8081"
+    ],
+    "gold": {
+      "pid": "4c0ff87b74e41113",
+      "title": "autogen > Installation > Windows users may need alternative commands to build the frontend: > Running the Application",
+      "doc_id": "doc:microsoft/autogen/python/docs/src/user-guide/autogenstudio-user-guide/installation.md",
+      "url": "https://github.com/microsoft/autogen/blob/main/python/docs/src/user-guide/autogenstudio-user-guide/installation.md"
+    },
+    "repo": "microsoft/autogen"
+  },
+  {
+    "id": "S67",
+    "type": "single",
+    "question": "使用llama_index时，chat mode里的simple和react有什么区别？",
+    "history": [],
+    "answer": "simple模式是直接用LLM响应，不涉及查询引擎；react模式则强制使用ReAct数据代理，会结合外部工具处理请求。",
+    "keywords": [
+      "simple",
+      "react",
+      "ReAct"
+    ],
+    "gold": {
+      "pid": "13c9c25f51767ba7",
+      "title": "llama_index > Get Started > Configuring a Chat Engine > High-Level API > Available Chat Modes",
+      "doc_id": "doc:run-llama/llama_index/docs/src/content/docs/framework/module_guides/deploying/chat_engines/usage_pattern.mdx",
+      "url": "https://github.com/run-llama/llama_index/blob/main/docs/src/content/docs/framework/module_guides/deploying/chat_engines/usage_pattern.mdx"
+    },
+    "repo": "run-llama/llama_index"
+  },
+  {
+    "id": "S68",
+    "type": "single",
+    "question": "用SQLModel更新数据时，怎么知道每行代码的作用？",
+    "history": [],
+    "answer": "通过代码中的数字气泡可以查看每行代码的具体作用，帮助理解更新数据的流程。",
+    "keywords": [
+      "SQLModel",
+      "更新数据",
+      "数字气泡"
+    ],
+    "gold": {
+      "pid": "14de1ce318faafa8",
+      "title": "sqlmodel > Update Data - UPDATE > Update Data - UPDATE > Review the Code",
+      "doc_id": "doc:tiangolo/sqlmodel/docs/tutorial/update.md",
+      "url": "https://github.com/tiangolo/sqlmodel/blob/main/docs/tutorial/update.md"
+    },
+    "repo": "tiangolo/sqlmodel"
+  },
+  {
+    "id": "M09",
+    "type": "multi",
+    "question": "这个功能支持哪些扩展的发现和创建？",
+    "history": [
+      {
+        "role": "user",
+        "content": "如何安装AutoGen的扩展功能？"
+      },
+      {
+        "role": "assistant",
+        "content": "可以通过运行命令 `pip install -U \"autogen-agentchat\" \"autogen-ext[openai]\"` 来安装AutoGen的扩展功能，其中包含社区扩展的发现与创建支持。"
+      }
+    ],
+    "answer": "它支持通过`autogen-ext`模块发现社区扩展，并允许用户创建新的扩展，从而增强AutoGen的功能。",
+    "keywords": [
+      "扩展",
+      "发现",
+      "创建"
+    ],
+    "gold": {
+      "pid": "12bd968c07b79289",
+      "title": "autogen > AutoGen > pip install -U \"autogen-agentchat\" \"autogen-ext[openai]\"",
+      "doc_id": "doc:microsoft/autogen/python/docs/src/index.md",
+      "url": "https://github.com/microsoft/autogen/blob/main/python/docs/src/index.md"
+    },
+    "repo": "microsoft/autogen"
+  },
+  {
+    "id": "M10",
+    "type": "multi",
+    "question": "这个在多端如何实现？",
+    "history": [
+      {
+        "role": "user",
+        "content": "在 SQLModel 中，如何在一对多关系中设置级联删除？"
+      },
+      {
+        "role": "assistant",
+        "content": "在 SQLModel 中，可以在 `Field()` 上使用 `ondelete=\"CASCADE\"` 来设置级联删除，这通常用于“多”端；在 `Relationship()` 上使用 `cascade_delete=True` 来设置级联删除，这通常用于“一”端。"
+      }
+    ],
+    "answer": "在多端通过在 `Field()` 上设置 `ondelete=\"CASCADE\"` 来实现级联删除，例如在 `hero` 表中设置 `team_id` 的 `ondelete=\"CASCADE\"`。",
+    "keywords": [
+      "ondelete",
+      "cascade",
+      "foreign key"
+    ],
+    "gold": {
+      "pid": "c455554a805b59f5",
+      "title": "sqlmodel > Cascade Delete Relationships > Cascade Delete Relationships > Using `cascade_delete` or `ondelete` > `cascade_delete` on `Relationship()` and `ondelete` on `Field()`",
+      "doc_id": "doc:tiangolo/sqlmodel/docs/tutorial/relationship-attributes/cascade-delete-relationships.md",
+      "url": "https://github.com/tiangolo/sqlmodel/blob/main/docs/tutorial/relationship-attributes/cascade-delete-relationships.md"
+    },
+    "repo": "tiangolo/sqlmodel"
+  },
+  {
+    "id": "M11",
+    "type": "multi",
+    "question": "它默认会考虑所有检索到的文档吗？",
+    "history": [
+      {
+        "role": "user",
+        "content": "如何在DocumentRecallEvaluator中计算召回率@k？"
+      },
+      {
+        "role": "assistant",
+        "content": "可以通过设置top_k参数来计算召回率@k，例如使用DocumentRecallEvaluator(top_k=5)来计算Recall@5。"
+      }
+    ],
+    "answer": "是的，当top_k为None时，默认会考虑所有检索到的文档进行评分。",
+    "keywords": [
+      "top_k",
+      "默认值",
+      "所有文档"
+    ],
+    "gold": {
+      "pid": "6f85356eaac43fd8",
+      "title": "haystack > DocumentRecallEvaluator > DocumentRecallEvaluator > Overview",
+      "doc_id": "doc:deepset-ai/haystack/docs-website/docs/pipeline-components/evaluators/documentrecallevaluator.mdx",
+      "url": "https://github.com/deepset-ai/haystack/blob/main/docs-website/docs/pipeline-components/evaluators/documentrecallevaluator.mdx"
+    },
+    "repo": "deepset-ai/haystack"
+  },
+  {
+    "id": "M12",
+    "type": "multi",
+    "question": "这个泄露的信息中包含了哪些具体的代码位置信息？",
+    "history": [
+      {
+        "role": "user",
+        "content": "在 Issue #16254 中，FastAPI 的调试模式下会泄露哪些敏感信息？"
+      },
+      {
+        "role": "assistant",
+        "content": "在 FastAPI 的调试模式下（debug=True），会泄露内部文件路径、行号和函数名等敏感信息，例如在异常响应中显示了文件路径 `/tmp/myapp/main.py` 和行号 11。"
+      }
+    ],
+    "answer": "这个泄露的信息包含了文件路径、行号和函数名，例如 `/tmp/myapp/main.py` 的第 11 行，以及调用函数 `get_user` 的信息。",
+    "keywords": [
+      "文件路径",
+      "行号",
+      "函数名"
+    ],
+    "gold": {
+      "pid": "4412895ae7e5d6e1",
+      "title": "Issue #16254: [security] Debug mode (debug=True) leaks internal file paths, line numbers, and function names via ResponseValidationErr",
+      "doc_id": "issue:16254",
+      "url": "https://github.com/fastapi/fastapi/issues/16254"
+    },
+    "repo": "issues"
+  },
+  {
+    "id": "M13",
+    "type": "multi",
+    "question": "它在恢复聊天时还能继续使用吗？",
+    "history": [
+      {
+        "role": "user",
+        "content": "如何在 autogen 中实现流式输出中间消息？"
+      },
+      {
+        "role": "assistant",
+        "content": "可以通过调用 group_chat 的 run_stream 方法并传入任务，返回一个异步生成器来实现流式输出，例如：stream = group_chat.run_stream(task=\"Write a short story...\")。"
+      }
+    ],
+    "answer": "可以。通过 load_state 方法加载之前保存的状态后，可以直接调用 run_stream 来继续之前的聊天任务，实现恢复和续写。",
+    "keywords": [
+      "run_stream",
+      "load_state",
+      "resume_chat"
+    ],
+    "gold": {
+      "pid": "5450cec81bf66335",
+      "title": "autogen > Migration Guide for v0.2 to v0.4 > Initiate the chat with the editor, intermediate messages are printed to the console directly. > Group Chat with Resume",
+      "doc_id": "doc:microsoft/autogen/python/docs/src/user-guide/agentchat-user-guide/migration-guide.md",
+      "url": "https://github.com/microsoft/autogen/blob/main/python/docs/src/user-guide/agentchat-user-guide/migration-guide.md"
+    },
+    "repo": "microsoft/autogen"
+  },
+  {
+    "id": "M14",
+    "type": "multi",
+    "question": "它如何帮助减少代码重复？",
+    "history": [
+      {
+        "role": "user",
+        "content": "在使用 SQLModel 时，如何避免模型定义中的重复代码？"
+      },
+      {
+        "role": "assistant",
+        "content": "可以通过利用继承来避免重复代码，但要注意如果复杂度过高或冗余未减少，应调整设计。例如，使用 ModelX 作为基类可以简化多个模型的定义。"
+      }
+    ],
+    "answer": "通过继承，子模型可以复用父模型的字段和逻辑，从而避免在每个模型中重复定义相同的属性。",
+    "keywords": [
+      "继承",
+      "代码复用",
+      "模型定义"
+    ],
+    "gold": {
+      "pid": "6cfb05f85a78953d",
+      "title": "sqlmodel > Multiple Models with FastAPI > Multiple Models with FastAPI > Inheritance and Table Models > Avoid Duplication - Keep it Simple",
+      "doc_id": "doc:tiangolo/sqlmodel/docs/tutorial/fastapi/multiple-models.md",
+      "url": "https://github.com/tiangolo/sqlmodel/blob/main/docs/tutorial/fastapi/multiple-models.md"
+    },
+    "repo": "tiangolo/sqlmodel"
+  },
+  {
+    "id": "M15",
+    "type": "multi",
+    "question": "这个按钮在不同部署中如何保持一致？",
+    "history": [
+      {
+        "role": "user",
+        "content": "当一个回合的输入仅包含服务器操作交互时，系统会如何处理？"
+      },
+      {
+        "role": "assistant",
+        "content": "该回合会跳过代理处理，直接由处理器的消息作为完整响应。这种机制中的具体对象是 `@a2ui_action` 按钮。"
+      }
+    ],
+    "answer": "通过在传输层声明按钮，而不是在代理上，确保了 `@a2ui_action` 按钮在不同部署中保持一致，且能被 `A2UIAgentExecutor` 以相同方式接受。",
+    "keywords": [
+      "@a2ui_action",
+      "传输层",
+      "一致性"
+    ],
+    "gold": {
+      "pid": "e529fd25bbd9fae5",
+      "title": "ag2 > Server-Side Buttons (`@a2ui_action`) > Server-Side Buttons (`@a2ui_action`)",
+      "doc_id": "doc:ag2ai/ag2/website/docs/user-guide/a2ui/actions.mdx",
+      "url": "https://github.com/ag2ai/ag2/blob/main/website/docs/user-guide/a2ui/actions.mdx"
+    },
+    "repo": "ag2ai/ag2"
+  },
+  {
+    "id": "M16",
+    "type": "multi",
+    "question": "这个命令支持指定数据库路径吗？",
+    "history": [
+      {
+        "role": "user",
+        "content": "如何将数据从 Chroma Cloud 复制到本地？"
+      },
+      {
+        "role": "assistant",
+        "content": "可以使用 `chroma copy --from-cloud` 命令将数据从 Chroma Cloud 复制到本地，例如 `chroma copy --from-cloud collections col-1 col-2`。"
+      }
+    ],
+    "answer": "是的，可以通过 `--db` 参数指定本地数据库路径，例如 `--db my-db`。",
+    "keywords": [
+      "数据库路径",
+      "命令",
+      "--db"
+    ],
+    "gold": {
+      "pid": "57c8f0abfa82da92",
+      "title": "chroma > Arguments > Copy from Chroma Cloud to Local",
+      "doc_id": "doc:chroma-core/chroma/docs/mintlify/docs/cli/copy.mdx",
+      "url": "https://github.com/chroma-core/chroma/blob/main/docs/mintlify/docs/cli/copy.mdx"
+    },
+    "repo": "chroma-core/chroma"
+  },
+  {
+    "id": "M17",
+    "type": "multi",
+    "question": "这个工具调用的名称是什么？",
+    "history": [
+      {
+        "role": "user",
+        "content": "如何创建一个包含工具调用的助手消息？"
+      },
+      {
+        "role": "assistant",
+        "content": "可以使用 ChatMessage.from_assistant 方法，并传入 tool_calls 参数来创建一个包含工具调用的助手消息，例如 tool_call。"
+      }
+    ],
+    "answer": "这个工具调用的名称是 weather_tool。",
+    "keywords": [
+      "工具调用",
+      "name",
+      "weather_tool"
+    ],
+    "gold": {
+      "pid": "d2332038eafc38bd",
+      "title": "haystack > ChatMessage > >> ['How can I assist you today?'] > from_assistant with ToolCall",
+      "doc_id": "doc:deepset-ai/haystack/docs-website/versioned_docs/version-3.5/concepts/data-classes/chatmessage.mdx",
+      "url": "https://github.com/deepset-ai/haystack/blob/main/docs-website/versioned_docs/version-3.5/concepts/data-classes/chatmessage.mdx"
+    },
+    "repo": "deepset-ai/haystack"
+  },
+  {
+    "id": "M18",
+    "type": "multi",
+    "question": "这个配置会代理所有子域名的请求吗？",
+    "history": [
+      {
+        "role": "user",
+        "content": "如何配置 httpx 代理所有指向 example.com 域名的请求？"
+      },
+      {
+        "role": "assistant",
+        "content": "可以通过设置 mounts 字典中的键为 \"all://example.com\" 来代理所有指向 example.com 的请求，例如：mounts = {\"all://example.com\": httpx.HTTPTransport(proxy=\"http://localhost:8030\")}。"
+      }
+    ],
+    "answer": "不会，这个配置只代理 example.com 本身，不包括其子域名。要代理子域名，需要使用 \"all://*.example.com\" 的模式。",
+    "keywords": [
+      "example.com",
+      "子域名",
+      "代理配置"
+    ],
+    "gold": {
+      "pid": "d095305da245b3bb",
+      "title": "httpx > HTTP Transport > Support URLs like \"file:///Users/sylvia_green/websites/new_client/index.html\" > Domain routing",
+      "doc_id": "doc:encode/httpx/docs/advanced/transports.md",
+      "url": "https://github.com/encode/httpx/blob/master/docs/advanced/transports.md"
+    },
+    "repo": "encode/httpx"
+  },
+  {
+    "id": "M19",
+    "type": "multi",
+    "question": "它是什么类型的对象？",
+    "history": [
+      {
+        "role": "user",
+        "content": "在图像分割任务中，模型的输入是什么？"
+      },
+      {
+        "role": "assistant",
+        "content": "模型的输入是PIL图像，具体对象是train_ds[0][\"image\"]。"
+      }
+    ],
+    "answer": "它是一个PIL图像，表示场景的原始图像数据。",
+    "keywords": [
+      "PIL图像",
+      "input",
+      "train_ds"
+    ],
+    "gold": {
+      "pid": "1e7541b96c35ea2f",
+      "title": "transformers > Image Segmentation > view the image",
+      "doc_id": "doc:huggingface/transformers/docs/source/en/tasks/semantic_segmentation.md",
+      "url": "https://github.com/huggingface/transformers/blob/main/docs/source/en/tasks/semantic_segmentation.md"
+    },
+    "repo": "huggingface/transformers"
+  },
+  {
+    "id": "M20",
+    "type": "multi",
+    "question": "这个操作具体在哪个文件的哪一行？",
+    "history": [
+      {
+        "role": "user",
+        "content": "如何防止未信任的值在 Swagger UI / ReDoc HTML 中被不安全地插入？"
+      },
+      {
+        "role": "assistant",
+        "content": "可以通过对未信任的值进行适当的转义来防止安全风险，例如在 docs.py:168 处使用 json.dumps(openapi_url) 来转义 openapi_url 为 JavaScript 字符串字面量。"
+      }
+    ],
+    "answer": "它在 docs.py 的第 168 行，用于对 openapi_url 进行 JavaScript 字符串上下文的转义。",
+    "keywords": [
+      "docs.py",
+      "168",
+      "openapi_url"
+    ],
+    "gold": {
+      "pid": "f2cb53ba9eccc94a",
+      "title": "Issue #16253: [security] Unescaped interpolation of untrusted values (root_path, title, asset URLs) into Swagger UI / ReDoc HTML enabl",
+      "doc_id": "issue:16253",
+      "url": "https://github.com/fastapi/fastapi/issues/16253"
+    },
+    "repo": "issues"
+  },
+  {
+    "id": "M21",
+    "type": "multi",
+    "question": "这个组会如何处理消息的打印？",
+    "history": [
+      {
+        "role": "user",
+        "content": "在 autogen v0.4 中如何实现与 v0.2 相同的直接打印中间消息的行为？"
+      },
+      {
+        "role": "assistant",
+        "content": "可以通过使用 {py:class}`~autogen_agentchat.agents.AssistantAgent` 和 {py:class}`~autogen_agentchat.agents.CodeExecutorAgent` 在 {py:class}`~autogen_agentchat.teams.RoundRobinGroupChat` 中实现该行为。"
+      }
+    ],
+    "answer": "这个组会通过 Console UI 组件将消息直接打印到控制台，实现与 v0.2 相同的行为。",
+    "keywords": [
+      "RoundRobinGroupChat",
+      "Console",
+      "消息打印"
+    ],
+    "gold": {
+      "pid": "f1cd952c261e20df",
+      "title": "autogen > Migration Guide for v0.2 to v0.4 > Intermediate messages are printed to the console directly.",
+      "doc_id": "doc:microsoft/autogen/python/docs/src/user-guide/agentchat-user-guide/migration-guide.md",
+      "url": "https://github.com/microsoft/autogen/blob/main/python/docs/src/user-guide/agentchat-user-guide/migration-guide.md"
+    },
+    "repo": "microsoft/autogen"
+  },
+  {
+    "id": "M22",
+    "type": "multi",
+    "question": "它在检索时如何处理关系路径？",
+    "history": [
+      {
+        "role": "user",
+        "content": "如何使用LLMSynonymRetriever创建一个查询引擎？"
+      },
+      {
+        "role": "assistant",
+        "content": "可以使用LLMSynonymRetriever构建一个查询引擎，例如通过将synonym_retriever作为子检索器传递给index.as_retriever方法，其中synonym_retriever是LLMSynonymRetriever的一个实例。"
+      }
+    ],
+    "answer": "它在检索时会沿着节点关系跟踪指定深度的路径，默认深度为1，从而在检索结果中包含相关的关系路径。",
+    "keywords": [
+      "路径深度",
+      "关系跟踪",
+      "检索结果"
+    ],
+    "gold": {
+      "pid": "b38832937f34edbc",
+      "title": "llama_index > Usage > create a query engine > (default) `LLMSynonymRetriever`",
+      "doc_id": "doc:run-llama/llama_index/docs/src/content/docs/framework/module_guides/indexing/lpg_index_guide.md",
+      "url": "https://github.com/run-llama/llama_index/blob/main/docs/src/content/docs/framework/module_guides/indexing/lpg_index_guide.md"
+    },
+    "repo": "run-llama/llama_index"
+  },
+  {
+    "id": "M23",
+    "type": "multi",
+    "question": "它在数据库中是如何被刷新的？",
+    "history": [
+      {
+        "role": "user",
+        "content": "在 SQLModel 中，如何刷新并打印新创建的英雄数据？"
+      },
+      {
+        "role": "assistant",
+        "content": "可以通过调用 refresh 方法来刷新新创建的英雄数据，并使用 print 函数输出他们的信息，例如：hero_1 = session.get(Hero, 1) 会刷新英雄 1 的数据。"
+      }
+    ],
+    "answer": "它通过执行 SELECT 查询从数据库中获取最新数据，以确保对象属性与数据库中的值一致。",
+    "keywords": [
+      "刷新",
+      "SELECT 查询",
+      "数据库同步"
+    ],
+    "gold": {
+      "pid": "abab017e69fb6953",
+      "title": "sqlmodel > Create and Connect Rows > Create and Connect Rows > Refresh and Print Heroes",
+      "doc_id": "doc:tiangolo/sqlmodel/docs/tutorial/connect/create-connected-rows.md",
+      "url": "https://github.com/tiangolo/sqlmodel/blob/main/docs/tutorial/connect/create-connected-rows.md"
+    },
+    "repo": "tiangolo/sqlmodel"
+  },
+  {
+    "id": "M24",
+    "type": "multi",
+    "question": "它在推荐系统中表现如何？",
+    "history": [
+      {
+        "role": "user",
+        "content": "在 Chroma 的 HNSW 索引配置中，哪些距离度量方法适用于衡量向量之间的空间邻近性？"
+      },
+      {
+        "role": "assistant",
+        "content": "适用于衡量向量之间空间邻近性的距离度量方法是欧几里得距离。"
+      }
+    ],
+    "answer": "它在推荐系统中表现不佳，因为推荐系统通常关注向量对齐和幅度，更适合使用内积作为距离度量。",
+    "keywords": [
+      "内积",
+      "推荐系统",
+      "距离度量"
+    ],
+    "gold": {
+      "pid": "1132768389eac511",
+      "title": "chroma > HNSW Index Configuration > SPANN Index Configuration",
+      "doc_id": "doc:chroma-core/chroma/docs/mintlify/docs/collections/configure.mdx",
+      "url": "https://github.com/chroma-core/chroma/blob/main/docs/mintlify/docs/collections/configure.mdx"
+    },
+    "repo": "chroma-core/chroma"
+  },
+  {
+    "id": "M25",
+    "type": "multi",
+    "question": "它在处理响应时如何实现逐块读取？",
+    "history": [
+      {
+        "role": "user",
+        "content": "在httpx中，如何使用异步客户端进行流式响应处理？"
+      },
+      {
+        "role": "assistant",
+        "content": "可以使用`AsyncClient.stream()`方法创建一个异步上下文块，例如`async with client.stream('GET', 'https://www.example.com/') as response:`，然后通过`aiter_bytes()`等方法逐块读取响应内容。"
+      }
+    ],
+    "answer": "它通过`aiter_bytes()`、`aiter_text()`等方法实现逐块读取响应内容，这些方法返回异步迭代器，允许在不一次性加载整个响应的情况下处理数据。",
+    "keywords": [
+      "异步客户端",
+      "流式响应",
+      "逐块读取"
+    ],
+    "gold": {
+      "pid": "4a67bbcdf6f182df",
+      "title": "httpx > Async Support > Async Support > API Differences > Streaming responses",
+      "doc_id": "doc:encode/httpx/docs/async.md",
+      "url": "https://github.com/encode/httpx/blob/master/docs/async.md"
+    },
+    "repo": "encode/httpx"
+  },
+  {
+    "id": "M26",
+    "type": "multi",
+    "question": "它有哪些属性可以用来获取文件信息？",
+    "history": [
+      {
+        "role": "user",
+        "content": "如何在 FastAPI 中处理上传的文件？"
+      },
+      {
+        "role": "assistant",
+        "content": "你可以使用 `UploadFile` 类来接收上传的文件，它来自 fastapi 模块。例如，你可以定义一个路径操作函数参数为 `UploadFile` 类型来处理文件上传。"
+      }
+    ],
+    "answer": "它有 filename、size、content_type 等属性，可以用来获取文件的名称、大小和类型信息。",
+    "keywords": [
+      "UploadFile",
+      "filename",
+      "content_type"
+    ],
+    "gold": {
+      "pid": "f6b2b47b589516e3",
+      "title": "fastapi > `UploadFile` class > `UploadFile` class",
+      "doc_id": "doc:fastapi/fastapi/docs/en/docs/reference/uploadfile.md",
+      "url": "https://github.com/fastapi/fastapi/blob/master/docs/en/docs/reference/uploadfile.md"
+    },
+    "repo": "fastapi/fastapi"
+  },
+  {
+    "id": "M27",
+    "type": "multi",
+    "question": "它在处理多语言输入时如何工作？",
+    "history": [
+      {
+        "role": "user",
+        "content": "如何在使用 X-MOD 模型时指定输入语言？"
+      },
+      {
+        "role": "assistant",
+        "content": "可以通过设置默认语言或在每个样本中显式传递语言适配器的索引来指定输入语言，例如使用 model.set_default_language(\"en_XX\") 或通过 lang_ids 参数传入语言索引。"
+      }
+    ],
+    "answer": "它通过为每个输入样本指定语言适配器的索引，使模型能够根据不同的语言进行适配处理，从而支持多语言输入。",
+    "keywords": [
+      "语言适配器",
+      "多语言输入",
+      "lang_ids"
+    ],
+    "gold": {
+      "pid": "37bdec01b09a4bb5",
+      "title": "transformers > X-MOD > X-MOD > Adapter Usage > Input language",
+      "doc_id": "doc:huggingface/transformers/docs/source/en/model_doc/xmod.md",
+      "url": "https://github.com/huggingface/transformers/blob/main/docs/source/en/model_doc/xmod.md"
+    },
+    "repo": "huggingface/transformers"
+  },
+  {
+    "id": "M28",
+    "type": "multi",
+    "question": "它支持哪些后端和量化优化？",
+    "history": [
+      {
+        "role": "user",
+        "content": "如何在LlamaIndex中使用BAAI/bge-small-en-v1.5模型进行嵌入？"
+      },
+      {
+        "role": "assistant",
+        "content": "可以使用HuggingFaceEmbedding类，并指定model_name为\"BAAI/bge-small-en-v1.5\"，同时设置device为\"cuda\"。"
+      }
+    ],
+    "answer": "它可以通过Hugging Face的backend-export工具转换为ONNX或OpenVINO格式，并支持量化和优化。",
+    "keywords": [
+      "backend-export",
+      "ONNX",
+      "OpenVINO"
+    ],
+    "gold": {
+      "pid": "ca75e24fb9ff3970",
+      "title": "llama_index > Concept > Example documents for similarity comparison. The first is the correct one, and the rest are distractors.",
+      "doc_id": "doc:run-llama/llama_index/docs/src/content/docs/framework/module_guides/models/embeddings.md",
+      "url": "https://github.com/run-llama/llama_index/blob/main/docs/src/content/docs/framework/module_guides/models/embeddings.md"
+    },
+    "repo": "run-llama/llama_index"
+  },
+  {
+    "id": "S69",
+    "type": "single",
+    "question": "用 SentenceTransformersDocumentImageEmbedder 时，怎么给图片生成嵌入？",
+    "history": [],
+    "answer": "调用 embedder.run 方法，传入包含图片路径的 Document 列表，返回值中的 documents 字段就是带嵌入的文档。",
+    "keywords": [
+      "SentenceTransformersDocumentImageEmbedder",
+      "run",
+      "documents"
+    ],
+    "gold": {
+      "pid": "9e3e8c9c88342215",
+      "title": "haystack > SentenceTransformersDocumentImageEmbedder > SentenceTransformersDocumentImageEmbedder > Usage > On its own",
+      "doc_id": "doc:deepset-ai/haystack/docs-website/versioned_docs/version-3.5/pipeline-components/embedders/sentencetransformersdocumentimageembedder.mdx",
+      "url": "https://github.com/deepset-ai/haystack/blob/main/docs-website/versioned_docs/version-3.5/pipeline-components/embedders/sentencetransformersdocumentimageembedder.mdx"
+    },
+    "repo": "deepset-ai/haystack"
+  },
+  {
+    "id": "S70",
+    "type": "single",
+    "question": "用InMemoryEmbeddingRetriever时，query_pipeline怎么连接embedding?",
+    "history": [],
+    "answer": "通过connect方法，把text_embedder的embedding输出连到retriever的query_embedding输入上。",
+    "keywords": [
+      "InMemoryEmbeddingRetriever",
+      "query_pipeline",
+      "connect"
+    ],
+    "gold": {
+      "pid": "5a77fd43aecc048b",
+      "title": "haystack > InMemoryEmbeddingRetriever > InMemoryEmbeddingRetriever > Usage > In a pipeline",
+      "doc_id": "doc:deepset-ai/haystack/docs-website/versioned_docs/version-3.5/pipeline-components/retrievers/inmemoryembeddingretriever.mdx",
+      "url": "https://github.com/deepset-ai/haystack/blob/main/docs-website/versioned_docs/version-3.5/pipeline-components/retrievers/inmemoryembeddingretriever.mdx"
+    },
+    "repo": "deepset-ai/haystack"
+  },
+  {
+    "id": "S71",
+    "type": "single",
+    "question": "如果我用@modelcontextprotocol/ext-apps的App SDK，怎么避免触发ag2ui的两次握手？",
+    "history": [],
+    "answer": "只要确保脚本直接加载@modelcontextprotocol/ext-apps，且不使用ag2ui，只让浏览器执行的代码包含\"ui/initialize\"方法名即可避免两次握手。",
+    "keywords": [
+      "@modelcontextprotocol/ext-apps",
+      "ui/initialize",
+      "ag2ui"
+    ],
+    "gold": {
+      "pid": "ab3603564cbc3e5e",
+      "title": "ag2 > MCP Apps > MCP Apps > Using the upstream `App` SDK instead",
+      "doc_id": "doc:ag2ai/ag2/website/docs/user-guide/tools/mcp_apps.mdx",
+      "url": "https://github.com/ag2ai/ag2/blob/main/website/docs/user-guide/tools/mcp_apps.mdx"
+    },
+    "repo": "ag2ai/ag2"
+  },
+  {
+    "id": "S72",
+    "type": "single",
+    "question": "使用 Watch 时，调用 arm() 会有什么影响？",
+    "history": [],
+    "answer": "调用 arm() 会先 disarm 已经启用的 Watch，所以可以安全地重复调用，不会出错。",
+    "keywords": [
+      "arm()",
+      "disarm()",
+      "Watch"
+    ],
+    "gold": {
+      "pid": "c4934c72b747882e",
+      "title": "ag2 > When to use a Watch > Size OR time: fire at 5 events OR 60 seconds after the first event, whichever first > Arming and lifecycle",
+      "doc_id": "doc:ag2ai/ag2/website/docs/user-guide/advanced/watches.mdx",
+      "url": "https://github.com/ag2ai/ag2/blob/main/website/docs/user-guide/advanced/watches.mdx"
+    },
+    "repo": "ag2ai/ag2"
+  },
+  {
+    "id": "S73",
+    "type": "single",
+    "question": "在Chroma里怎么用$nin排除多个值？",
+    "history": [],
+    "answer": "可以用$nin操作符在查询中排除指定的多个值，比如在metadata字段中排除value1、value2和value3。",
+    "keywords": [
+      "$nin",
+      "metadata_field",
+      "Chroma"
+    ],
+    "gold": {
+      "pid": "9ea930d0d5ce77c9",
+      "title": "chroma > is equivalent to > is equivalent to > Using Inclusion Operators",
+      "doc_id": "doc:chroma-core/chroma/docs/mintlify/docs/querying-collections/metadata-filtering.mdx",
+      "url": "https://github.com/chroma-core/chroma/blob/main/docs/mintlify/docs/querying-collections/metadata-filtering.mdx"
+    },
+    "repo": "chroma-core/chroma"
+  },
+  {
+    "id": "S74",
+    "type": "single",
+    "question": "使用ChromaEmbeddingRetriever时，需要安装什么Python包？",
+    "history": [],
+    "answer": "需要安装 `chroma-haystack` 包，它提供了与Chroma的集成支持。",
+    "keywords": [
+      "ChromaEmbeddingRetriever",
+      "chroma-haystack",
+      "Python包"
+    ],
+    "gold": {
+      "pid": "37c7de15b11a055f",
+      "title": "haystack > ChromaEmbeddingRetriever > ChromaEmbeddingRetriever",
+      "doc_id": "doc:deepset-ai/haystack/docs-website/versioned_docs/version-3.5/pipeline-components/retrievers/chromaembeddingretriever.mdx",
+      "url": "https://github.com/deepset-ai/haystack/blob/main/docs-website/versioned_docs/version-3.5/pipeline-components/retrievers/chromaembeddingretriever.mdx"
+    },
+    "repo": "deepset-ai/haystack"
+  },
+  {
+    "id": "S75",
+    "type": "single",
+    "question": "httpx 的 Client 和请求级别配置冲突时，headers 会怎样合并？",
+    "history": [],
+    "answer": "当 Client 和请求级别都设置了 headers 时，它们会被合并，请求级别的 headers 会加入到 Client 的 headers 中。",
+    "keywords": [
+      "headers",
+      "合并",
+      "Client"
+    ],
+    "gold": {
+      "pid": "7a21fcbed868b5af",
+      "title": "httpx > Why use a Client? > Merging of configuration",
+      "doc_id": "doc:encode/httpx/docs/advanced/clients.md",
+      "url": "https://github.com/encode/httpx/blob/master/docs/advanced/clients.md"
+    },
+    "repo": "encode/httpx"
+  },
+  {
+    "id": "S76",
+    "type": "single",
+    "question": "用uv安装fastapi[all]会自动装pydantic-settings吗？",
+    "history": [],
+    "answer": "会，安装fastapi[all]会自动包含pydantic-settings，无需单独安装。",
+    "keywords": [
+      "fastapi[all]",
+      "pydantic-settings",
+      "uv"
+    ],
+    "gold": {
+      "pid": "1458e7b2da6e2ef3",
+      "title": "fastapi > Settings and Environment Variables { #settings-and-environment-variables } > Settings and Environment Variables > Pydantic `Settings` > Install `pydantic-settings`",
+      "doc_id": "doc:fastapi/fastapi/docs/en/docs/advanced/settings.md",
+      "url": "https://github.com/fastapi/fastapi/blob/master/docs/en/docs/advanced/settings.md"
+    },
+    "repo": "fastapi/fastapi"
+  },
+  {
+    "id": "S77",
+    "type": "single",
+    "question": "注册自定义的pair-classification pipeline时，需要指定哪个模型类？",
+    "history": [],
+    "answer": "需要指定AutoModelForSequenceClassification类，它作为支持的后端模型。",
+    "keywords": [
+      "AutoModelForSequenceClassification",
+      "register_pipeline",
+      "pair-classification"
+    ],
+    "gold": {
+      "pid": "e6798a9eb1c52fc9",
+      "title": "transformers > Adding a new pipeline > returns 5 most likely labels by default > Share your pipeline > Upload to the Hub",
+      "doc_id": "doc:huggingface/transformers/docs/source/en/add_new_pipeline.md",
+      "url": "https://github.com/huggingface/transformers/blob/main/docs/source/en/add_new_pipeline.md"
+    },
+    "repo": "huggingface/transformers"
+  },
+  {
+    "id": "S78",
+    "type": "single",
+    "question": "用 GrpcWorkerAgentRuntime 创建实例时，怎么自定义 gRPC 配置？",
+    "history": [],
+    "answer": "可以通过传入 extra_grpc_config 参数来覆盖默认的 gRPC 配置，它会替换 DEFAULT_GRPC_CONFIG 的设置。",
+    "keywords": [
+      "GrpcWorkerAgentRuntime",
+      "extra_grpc_config",
+      "DEFAULT_GRPC_CONFIG"
+    ],
+    "gold": {
+      "pid": "e77eaf1d3e4931fe",
+      "title": "autogen > FAQs > Create instances of GrpcWorkerAgentRuntimeHost and GrpcWorkerAgentRuntime with the custom gRPC options",
+      "doc_id": "doc:microsoft/autogen/python/docs/src/user-guide/core-user-guide/faqs.md",
+      "url": "https://github.com/microsoft/autogen/blob/main/python/docs/src/user-guide/core-user-guide/faqs.md"
+    },
+    "repo": "microsoft/autogen"
+  },
+  {
+    "id": "S79",
+    "type": "single",
+    "question": "如何用llama_index自动生成评估数据集？",
+    "history": [],
+    "answer": "可以通过llama_index提供的工具，基于一组文档自动生成评估数据集，包括问题生成。",
+    "keywords": [
+      "llama_index",
+      "评估数据集",
+      "问题生成"
+    ],
+    "gold": {
+      "pid": "69f8266f52156267",
+      "title": "llama_index > Setting up an Evaluation Set > Setting up an Evaluation Set",
+      "doc_id": "doc:run-llama/llama_index/docs/src/content/docs/framework/optimizing/evaluation/e2e_evaluation.md",
+      "url": "https://github.com/run-llama/llama_index/blob/main/docs/src/content/docs/framework/optimizing/evaluation/e2e_evaluation.md"
+    },
+    "repo": "run-llama/llama_index"
+  },
+  {
+    "id": "S80",
+    "type": "single",
+    "question": "用 SQLModel 和 FastAPI 做关系型数据模型时，response_model 怎么用？",
+    "history": [],
+    "answer": "可以用 data models 定义 response_model，告诉 FastAPI 如何验证和过滤返回的数据，即使返回的是表模型。",
+    "keywords": [
+      "SQLModel",
+      "FastAPI",
+      "response_model"
+    ],
+    "gold": {
+      "pid": "ab84d4a3d3876a25",
+      "title": "sqlmodel > Models with Relationships in FastAPI > Models with Relationships in FastAPI > Recap",
+      "doc_id": "doc:tiangolo/sqlmodel/docs/tutorial/fastapi/relationships.md",
+      "url": "https://github.com/tiangolo/sqlmodel/blob/main/docs/tutorial/fastapi/relationships.md"
+    },
+    "repo": "tiangolo/sqlmodel"
+  },
+  {
+    "id": "S81",
+    "type": "single",
+    "question": "在使用 ag2 时，怎么设置轮询顺序？",
+    "history": [],
+    "answer": "通过设置 knobs={\"ordering\": \"round_robin\"} 来启用轮询顺序，目前只支持这种 ordering 模式。",
+    "keywords": [
+      "ag2",
+      "ordering",
+      "round_robin"
+    ],
+    "gold": {
+      "pid": "38153c299241e9b4",
+      "title": "ag2 > Shape > returns true for them — bob, then carol, then alice again, and so on. > Customising the Ordering",
+      "doc_id": "doc:ag2ai/ag2/website/docs/user-guide/network/discussion.mdx",
+      "url": "https://github.com/ag2ai/ag2/blob/main/website/docs/user-guide/network/discussion.mdx"
+    },
+    "repo": "ag2ai/ag2"
+  },
+  {
+    "id": "S82",
+    "type": "single",
+    "question": "在使用Chroma时，如何用逻辑或操作符查询颜色为红色或蓝色的文档？",
+    "history": [],
+    "answer": "可以通过在where条件中使用$or操作符，将颜色为红色和蓝色的条件组合起来进行查询。",
+    "keywords": [
+      "Chroma",
+      "$or",
+      "红色",
+      "蓝色"
+    ],
+    "gold": {
+      "pid": "615b809a9a5f4399",
+      "title": "chroma > is equivalent to > is equivalent to > Using Logical Operators",
+      "doc_id": "doc:chroma-core/chroma/docs/mintlify/docs/querying-collections/metadata-filtering.mdx",
+      "url": "https://github.com/chroma-core/chroma/blob/main/docs/mintlify/docs/querying-collections/metadata-filtering.mdx"
+    },
+    "repo": "chroma-core/chroma"
+  },
+  {
+    "id": "S83",
+    "type": "single",
+    "question": "用 EmbeddingBasedDocumentSplitter 时需要装哪个包？",
+    "history": [],
+    "answer": "需要安装 sentence-transformers-haystack 包，它提供了所需的嵌入模型和组件。",
+    "keywords": [
+      "sentence-transformers-haystack",
+      "EmbeddingBasedDocumentSplitter",
+      "pip install"
+    ],
+    "gold": {
+      "pid": "2a953f21dbeb5aba",
+      "title": "haystack > EmbeddingBasedDocumentSplitter > EmbeddingBasedDocumentSplitter > Usage > On its own",
+      "doc_id": "doc:deepset-ai/haystack/docs-website/versioned_docs/version-3.5/pipeline-components/preprocessors/embeddingbaseddocumentsplitter.mdx",
+      "url": "https://github.com/deepset-ai/haystack/blob/main/docs-website/versioned_docs/version-3.5/pipeline-components/preprocessors/embeddingbaseddocumentsplitter.mdx"
+    },
+    "repo": "deepset-ai/haystack"
+  },
+  {
+    "id": "S84",
+    "type": "single",
+    "question": "用httpx客户端开启字符集自动检测后，响应的encoding会怎么确定？",
+    "history": [],
+    "answer": "会先看Content-Type里的charset，如果没有就用自动检测的字符集。",
+    "keywords": [
+      "httpx",
+      "default_encoding",
+      "autodetect"
+    ],
+    "gold": {
+      "pid": "8973cc449dbd18d8",
+      "title": "httpx > Using the default encoding > Using a client with character-set autodetection enabled.",
+      "doc_id": "doc:encode/httpx/docs/advanced/text-encodings.md",
+      "url": "https://github.com/encode/httpx/blob/master/docs/advanced/text-encodings.md"
+    },
+    "repo": "encode/httpx"
+  },
+  {
+    "id": "S85",
+    "type": "single",
+    "question": "用fastapi dev启动时，怎么指定main.py里的app对象？",
+    "history": [],
+    "answer": "可以用--entrypoint参数，比如写成--entrypoint main:app，或者直接跑命令时传文件路径，不过建议用pyproject.toml配置entrypoint。",
+    "keywords": [
+      "fastapi dev",
+      "entrypoint",
+      "pyproject.toml"
+    ],
+    "gold": {
+      "pid": "b0163e7ddb1f6bb4",
+      "title": "fastapi > First Steps { #first-steps } > First Steps > `fastapi dev` with path or with `--entrypoint` CLI option",
+      "doc_id": "doc:fastapi/fastapi/docs/en/docs/tutorial/first-steps.md",
+      "url": "https://github.com/fastapi/fastapi/blob/master/docs/en/docs/tutorial/first-steps.md"
+    },
+    "repo": "fastapi/fastapi"
+  },
+  {
+    "id": "S86",
+    "type": "single",
+    "question": "用Ministral3模型时，怎么把图片和文字一起输入？",
+    "history": [],
+    "answer": "通过messages列表中同时包含text和image_url类型，调用tokenizer.apply_chat_template即可。",
+    "keywords": [
+      "Ministral3",
+      "image_url",
+      "apply_chat_template"
+    ],
+    "gold": {
+      "pid": "1d03340eb6cabbed",
+      "title": "transformers > Ministral3 > Ministral3 > Usage examples",
+      "doc_id": "doc:huggingface/transformers/docs/source/en/model_doc/ministral3.md",
+      "url": "https://github.com/huggingface/transformers/blob/main/docs/source/en/model_doc/ministral3.md"
+    },
+    "repo": "huggingface/transformers"
+  },
+  {
+    "id": "S87",
+    "type": "single",
+    "question": "从 v0.2 升级到 v0.4 后，GPTAssistantAgent 被替换成什么类了？",
+    "history": [],
+    "answer": "在 v0.4 中，GPTAssistantAgent 被替换为 OpenAIAssistantAgent 类，功能相同且支持更多特性。",
+    "keywords": [
+      "v0.4",
+      "GPTAssistantAgent",
+      "OpenAIAssistantAgent"
+    ],
+    "gold": {
+      "pid": "12c436ebcd76f36f",
+      "title": "autogen > Migration Guide for v0.2 to v0.4 > Note: This example uses mock tools instead of real APIs for demonstration purposes > GPTAssistantAgent",
+      "doc_id": "doc:microsoft/autogen/python/docs/src/user-guide/agentchat-user-guide/migration-guide.md",
+      "url": "https://github.com/microsoft/autogen/blob/main/python/docs/src/user-guide/agentchat-user-guide/migration-guide.md"
+    },
+    "repo": "microsoft/autogen"
+  },
+  {
+    "id": "S88",
+    "type": "single",
+    "question": "在用llama_index开发时，是先做端到端评估还是组件评估更合适？",
+    "history": [],
+    "answer": "如果想快速了解系统整体表现，建议先做端到端评估；如果想逐步优化每个组件，可以先做组件评估，但要注意避免过早优化。",
+    "keywords": [
+      "llama_index",
+      "e2e eval",
+      "component-wise eval"
+    ],
+    "gold": {
+      "pid": "238bfa8c4104c02c",
+      "title": "llama_index > Setting the Stage > General Strategy > E2E or Component-Wise - Which Do I Start With?",
+      "doc_id": "doc:run-llama/llama_index/docs/src/content/docs/framework/optimizing/evaluation/evaluation.md",
+      "url": "https://github.com/run-llama/llama_index/blob/main/docs/src/content/docs/framework/optimizing/evaluation/evaluation.md"
+    },
+    "repo": "run-llama/llama_index"
+  },
+  {
+    "id": "M29",
+    "type": "multi",
+    "question": "它支持哪些选项？",
+    "history": [
+      {
+        "role": "user",
+        "content": "如何配置响应合成器以生成最终响应？"
+      },
+      {
+        "role": "assistant",
+        "content": "可以通过设置 response_mode 参数来配置响应合成器，例如使用 RetrieverQueryEngine.from_args 方法并传入 retriever 和 response_mode。"
+      }
+    ],
+    "answer": "它支持多种响应模式，例如 'compact'、'tree_summarize' 和 'refine'，具体选项可以在文档中找到。",
+    "keywords": [
+      "response_mode",
+      "RetrieverQueryEngine",
+      "response synthesis"
+    ],
+    "gold": {
+      "pid": "32cd6ec54b1d8c1d",
+      "title": "llama_index > Getting started > query > Configuring response synthesis",
+      "doc_id": "doc:run-llama/llama_index/docs/src/content/docs/framework/understanding/rag/querying/index.mdx",
+      "url": "https://github.com/run-llama/llama_index/blob/main/docs/src/content/docs/framework/understanding/rag/querying/index.mdx"
+    },
+    "repo": "run-llama/llama_index"
+  },
+  {
+    "id": "M30",
+    "type": "multi",
+    "question": "它如何实现对视频内容的特征提取？",
+    "history": [
+      {
+        "role": "user",
+        "content": "什么是X-CLIP方法的创新点？"
+      },
+      {
+        "role": "assistant",
+        "content": "X-CLIP的创新点包括提出了一种跨帧注意力机制，用于捕捉视频中帧之间的长期依赖关系，以及设计了一个视频特定的提示方案，利用视频内容生成具有区分性的文本提示。"
+      }
+    ],
+    "answer": "它通过跨帧注意力机制在时间维度上交换信息，从而捕捉帧之间的长期依赖关系，并结合视频特定的提示方案生成高质量的文本描述，实现对视频内容的有效特征提取。",
+    "keywords": [
+      "跨帧注意力",
+      "视频内容",
+      "特征提取"
+    ],
+    "gold": {
+      "pid": "e18299c4abf07492",
+      "title": "transformers > X-CLIP > X-CLIP > Overview",
+      "doc_id": "doc:huggingface/transformers/docs/source/en/model_doc/xclip.md",
+      "url": "https://github.com/huggingface/transformers/blob/main/docs/source/en/model_doc/xclip.md"
+    },
+    "repo": "huggingface/transformers"
+  },
+  {
+    "id": "M31",
+    "type": "multi",
+    "question": "它在每次用户请求时如何启动？",
+    "history": [
+      {
+        "role": "user",
+        "content": "在 autogen v0.2 中如何创建一个工具调用的聊天机器人？"
+      },
+      {
+        "role": "assistant",
+        "content": "在 autogen v0.2 中，需要创建两个代理：一个用于调用工具（tool_caller），另一个用于执行工具（tool_executor）。"
+      }
+    ],
+    "answer": "它通过启动一个双代理聊天来处理每个用户请求，其中 tool_caller 负责调用工具，tool_executor 负责执行。",
+    "keywords": [
+      "双代理",
+      "工具调用",
+      "用户请求"
+    ],
+    "gold": {
+      "pid": "2d485d3bff64a84f",
+      "title": "autogen > Migration Guide for v0.2 to v0.4 > Intermediate messages are printed to the console directly. > Tool Use",
+      "doc_id": "doc:microsoft/autogen/python/docs/src/user-guide/agentchat-user-guide/migration-guide.md",
+      "url": "https://github.com/microsoft/autogen/blob/main/python/docs/src/user-guide/agentchat-user-guide/migration-guide.md"
+    },
+    "repo": "microsoft/autogen"
+  },
+  {
+    "id": "M32",
+    "type": "multi",
+    "question": "它能处理哪些操作？",
+    "history": [
+      {
+        "role": "user",
+        "content": "如何使用 llama_index 创建一个能执行基本乘法的代理？"
+      },
+      {
+        "role": "assistant",
+        "content": "可以使用 FunctionAgent 类创建一个能执行基本乘法的代理，例如在 starter.py 文件中定义。"
+      }
+    ],
+    "answer": "它能执行基本的乘法操作，通过调用工具来完成计算。",
+    "keywords": [
+      "FunctionAgent",
+      "乘法",
+      "工具调用"
+    ],
+    "gold": {
+      "pid": "332ddf8d48757b45",
+      "title": "llama_index > Setup > Basic Agent Example",
+      "doc_id": "doc:run-llama/llama_index/docs/src/content/docs/framework/getting_started/starter_example_local.mdx",
+      "url": "https://github.com/run-llama/llama_index/blob/main/docs/src/content/docs/framework/getting_started/starter_example_local.mdx"
+    },
+    "repo": "run-llama/llama_index"
   }
 ]
