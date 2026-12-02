@@ -1,0 +1,807 @@
+{
+  "model": "THUDM/GLM-4-9B-0414",
+  "corpus": {
+    "docs": 87,
+    "docs_by_kind": {
+      "doc": 45,
+      "issue": 42
+    },
+    "parents": 607,
+    "children": 1783
+  },
+  "ablation": {
+    "bm25": {
+      "n": 22,
+      "section_hit@5": 0.682,
+      "doc_hit@5": 0.818,
+      "mrr_section@5": 0.549,
+      "mrr_doc@5": 0.761,
+      "latency_ms": 2
+    },
+    "vector": {
+      "n": 22,
+      "section_hit@5": 0.818,
+      "doc_hit@5": 0.955,
+      "mrr_section@5": 0.712,
+      "mrr_doc@5": 0.833,
+      "latency_ms": 329
+    },
+    "hybrid": {
+      "n": 22,
+      "section_hit@5": 0.773,
+      "doc_hit@5": 0.864,
+      "mrr_section@5": 0.61,
+      "mrr_doc@5": 0.807,
+      "latency_ms": 320
+    },
+    "full": {
+      "n": 22,
+      "section_hit@5": 0.909,
+      "doc_hit@5": 0.955,
+      "mrr_section@5": 0.795,
+      "mrr_doc@5": 0.932,
+      "latency_ms": 778
+    }
+  },
+  "rewrite": {
+    "raw": {
+      "n": 8,
+      "section_hit@5": 0.875,
+      "doc_hit@5": 1.0,
+      "mrr_section@5": 0.719,
+      "queries": [
+        {
+          "id": "M01",
+          "query": "这个怎么处理捕获的异常？"
+        },
+        {
+          "id": "M02",
+          "query": "它必须包含哪个字段才能正确表示许可证名称？"
+        },
+        {
+          "id": "M03",
+          "query": "它返回的 HTTP 状态码是多少？"
+        },
+        {
+          "id": "M04",
+          "query": "它在处理请求头时会如何排序？"
+        },
+        {
+          "id": "M05",
+          "query": "它在没有发送任何参数时会是什么值？"
+        },
+        {
+          "id": "M06",
+          "query": "它会怎么报告测试结果？"
+        },
+        {
+          "id": "M07",
+          "query": "它在响应发出后会执行什么操作？"
+        },
+        {
+          "id": "M08",
+          "query": "它在什么情况下会抛出错误？"
+        }
+      ]
+    },
+    "rewrite": {
+      "n": 8,
+      "section_hit@5": 1.0,
+      "doc_hit@5": 1.0,
+      "mrr_section@5": 0.917,
+      "queries": [
+        {
+          "id": "M01",
+          "query": "如何处理在带有 yield 的依赖中捕获的异常"
+        },
+        {
+          "id": "M02",
+          "query": "OpenAPI 规范 license_info 字段 必须包含哪个字段 才能正确表示许可证名称"
+        },
+        {
+          "id": "M03",
+          "query": "UnicornException 返回的 HTTP 状态码是多少"
+        },
+        {
+          "id": "M04",
+          "query": "FastAPI 处理重复请求头时如何排序"
+        },
+        {
+          "id": "M05",
+          "query": "在 FastAPI 中，如果一个可选的查询参数模型没有发送任何参数，它的值会是什么？"
+        },
+        {
+          "id": "M06",
+          "query": "pytest 如何报告测试结果"
+        },
+        {
+          "id": "M07",
+          "query": "在FastAPI中，BackgroundTasks在响应发出后会执行什么操作"
+        },
+        {
+          "id": "M08",
+          "query": "当 FASTAPI_ENV 设置为 development 时，FastAPI 在什么情况下会抛出错误"
+        }
+      ]
+    },
+    "summary+rewrite": {
+      "n": 8,
+      "section_hit@5": 1.0,
+      "doc_hit@5": 1.0,
+      "mrr_section@5": 0.906,
+      "queries": [
+        {
+          "id": "M01",
+          "query": "如何处理在带有 yield 的依赖中捕获的异常"
+        },
+        {
+          "id": "M02",
+          "query": "OpenAPI 规范 license_info 字段 必须包含哪个字段 才能正确表示许可证名称"
+        },
+        {
+          "id": "M03",
+          "query": "UnicornException 返回的 HTTP 状态码是多少"
+        },
+        {
+          "id": "M04",
+          "query": "FastAPI 处理重复请求头时如何排序"
+        },
+        {
+          "id": "M05",
+          "query": "在 FastAPI 中声明一个可选的查询参数模型时，如果没有发送任何参数，它的值会是什么"
+        },
+        {
+          "id": "M06",
+          "query": "pytest 如何报告测试结果"
+        },
+        {
+          "id": "M07",
+          "query": "BackgroundTasks 在 FastAPI 响应发出后执行什么操作"
+        },
+        {
+          "id": "M08",
+          "query": "FastAPI 在什么情况下对前端构建目录缺失会抛出错误"
+        }
+      ]
+    }
+  },
+  "answers": [
+    {
+      "id": "S01",
+      "type": "single",
+      "question": "怎么让 FastAPI 允许来自特定端口的跨域请求？",
+      "query": "怎么让 FastAPI 允许来自特定端口的跨域请求？",
+      "answer": "\n要让 FastAPI 允许来自特定端口的跨域请求，你需要配置 `CORSMiddleware` 的 `allow_origins` 参数，指定允许的源列表，其中可以包含特定端口的 URL [1]。\n\n例如，允许来自 `http://localhost:3000` 的跨域请求：\n\n```python\nfrom fastapi import FastAPI, CORSMiddleware\n\napp = FastAPI()\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"http://localhost:3000\"],\n    allow_credentials=True,\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n```\n\n如果你希望允许任何源，可以使用 `['*']` [1]。",
+      "ref": "在 FastAPI 中配置 CORS 时，需要设置 allow_origins 列表，包含前端运行的源地址，比如 'http://localhost:8080'，这样浏览器才会允许跨域请求。",
+      "hit": false,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答正确指出了通过配置CORSMiddleware的allow_origins参数来允许特定端口的跨域请求，并提供了正确的示例代码。"
+      },
+      "top_titles": [
+        "cors > CORS（跨域资源共享） > 使用 `CORSMiddleware`",
+        "index > 依赖项 > 第一步 > 在“dependant”中声明依赖项",
+        "frontend > 前端 > 客户端路由"
+      ],
+      "gold_title": "cors > CORS（跨域资源共享） > 步骤"
+    },
+    {
+      "id": "S02",
+      "type": "single",
+      "question": "我能不能在请求体里同时用 Body 和 Query 参数？",
+      "query": "我能不能在请求体里同时用 Body 和 Query 参数？",
+      "answer": "\n可以。你可以混合使用 `Path`、`Query` 和请求体参数声明 [1]。通过将默认值设置为 `None`，可以将请求体参数声明为可选参数 [1]。同时，你还可以声明额外的查询参数，例如使用 `q: str | None = None` 来定义一个可选的查询参数 [2]。FastAPI 会根据参数的默认值来识别是否必填，即使使用了类型注解，是否必填也由是否有默认值 `= None` 决定 [3]。",
+      "ref": "可以，你可以同时在请求体中使用 Body 和 Query 参数，比如用 Body 接收主体数据，用 Query 接收查询参数。",
+      "hit": true,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答正确指出可以在请求体中同时使用Body和Query参数，并详细说明了实现方式，与参考答案一致。"
+      },
+      "top_titles": [
+        "body multiple params > 请求体 - 多个参数 > 混合使用 `Path`、`Query` 和请求体参数",
+        "body multiple params > 请求体 - 多个参数 > 多个请求体参数和查询参数",
+        "body > 请求体 > 请求体 + 路径 + 查询参数"
+      ],
+      "gold_title": "body multiple params > 请求体 - 多个参数 > 多个请求体参数和查询参数"
+    },
+    {
+      "id": "S03",
+      "type": "single",
+      "question": "为什么用 uvicorn 运行脚本时 __name__ 是 '__main__'，但导入就不行？",
+      "query": "为什么用 uvicorn 运行脚本时 __name__ 是 '__main__'，但导入就不行？",
+      "answer": "\n结论：当使用 `uvicorn` 直接运行脚本时，Python 会将内部变量 `__name__` 设置为 `\"__main__\"`，因此会执行 `uvicorn.run(app, host=\"0.0.0.0\", port=8000)` 这段代码；而当你从其他文件导入该模块时，`__name__` 不会被设置为 `\"__main__\"`，所以不会执行该代码。\n\n代码示例：\n```Python\n# myapp.py\nif __name__ == \"__main__\":\n    uvicorn.run(app, host=\"0.0.0.0\", port=8000)\n```\n\n```Python\n# importer.py\nfrom myapp import app\n# 不会执行 uvicorn.run(app, host=\"0.0.0.0\", port=8000)\n```",
+      "ref": "因为直接运行脚本时 __name__ 为 '__main__'，会执行 uvicorn.run；而导入时 __name__ 是模块名，不会执行。",
+      "hit": true,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确解释了__name__在直接运行和导入时的不同行为，与参考答案一致。"
+      },
+      "top_titles": [
+        "debugging > 调试 > 调用 `uvicorn` > 关于 `__name__ == \"__main__\"`",
+        "debugging > 调试 > 调用 `uvicorn` > 关于 `__name__ == \"__main__\"` > 更多细节",
+        "debugging > 其他一些代码"
+      ],
+      "gold_title": "debugging > 调试 > 调用 `uvicorn` > 关于 `__name__ == \"__main__\"` > 更多细节"
+    },
+    {
+      "id": "S04",
+      "type": "single",
+      "question": "怎么组合多个表单模型和Form参数？",
+      "query": "怎么组合多个表单模型和Form参数？",
+      "answer": "\n可以将多个表单模型与单独的 `Form` 参数组合使用 [1]。每个模型独立验证表单字段 [1]。使用 `extra` 配置可以控制模型之外的字段，如 `extra=\"forbid\"` 拒绝额外字段，`extra=\"allow\"` 包含额外数据 [1]。如果多个声明使用相同的表单字段名，每个声明都会验证该字段的值，需确保类型和约束兼容 [1]。",
+      "ref": "可以将多个表单模型与单独的Form参数组合使用，每个模型独立验证表单字段。",
+      "hit": true,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确涵盖了参考答案的核心内容，并补充了额外的配置细节，关键结论正确且无遗漏。"
+      },
+      "top_titles": [
+        "request form models > 表单模型 > 组合表单模型",
+        "request form models > 表单模型 > 组合表单模型联合类型",
+        "request forms > 表单数据 > 关于 \"表单字段\""
+      ],
+      "gold_title": "request form models > 表单模型 > 组合表单模型"
+    },
+    {
+      "id": "S05",
+      "type": "single",
+      "question": "如何用 FastAPI 流式传输 SSE？需要设置哪些参数？",
+      "query": "如何用 FastAPI 流式传输 SSE？需要设置哪些参数？",
+      "answer": "\n要在 FastAPI 中流式传输 SSE，需要在路径操作函数中使用 `yield`，并设置 `response_class=EventSourceResponse` [1]。具体参数设置如下：\n\n1. 导入 `EventSourceResponse`：\n   ```python\n   from fastapi.sse import EventSourceResponse\n   ```\n\n2. 在路径操作函数中使用 `yield`：\n   ```python\n   async def sse_endpoint():\n       yield {\"data\": \"initial event\"}\n       yield {\"data\": \"next event\"}\n       # 更多事件...\n       yield None  # 结束流\n   ```\n\n3. 设置响应类：\n   ```python\n   @app.get(\"/sse\", response_class=EventSourceResponse)\n   async def sse():\n       yield {\"data\": \"initial event\"}\n       yield {\"data\": \"next event\"}\n       # 更多事件...\n       yield None  # 结束流\n   ```\n\n如果返回类型声明为 `AsyncIterable[Item]`，FastAPI 会使用 Pydantic 对数据进行校验、文档化和序列化 [1]。对于非异步的路径操作函数，应使用 `Iterable[Item]` 作为返回类型 [3]。",
+      "ref": "在路径操作函数中使用 yield 并设置 response_class=EventSourceResponse，返回类型可声明为 AsyncIterable[Item] 以自动校验和序列化数据。",
+      "hit": true,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确涵盖了参考答案中的关键点，包括使用 yield、设置 response_class=EventSourceResponse 以及返回类型声明为 AsyncIterable[Item] 的自动校验和序列化功能。"
+      },
+      "top_titles": [
+        "server sent events > 服务器发送事件（SSE） > 使用 FastAPI 流式传输 SSE",
+        "server sent events > 服务器发送事件（SSE）",
+        "server sent events > 服务器发送事件（SSE） > 使用 FastAPI 流式传输 SSE > 非 async 的*路径操作函数*"
+      ],
+      "gold_title": "server sent events > 服务器发送事件（SSE） > 使用 FastAPI 流式传输 SSE"
+    },
+    {
+      "id": "S06",
+      "type": "single",
+      "question": "怎么让查询参数变成必填的？不设默认值行吗？",
+      "query": "怎么让查询参数变成必填的？不设默认值行吗？",
+      "answer": "\n是的，可以通过不设默认值来让查询参数变成必填的 [2]。例如，使用 `Query` 注解时，如果不声明默认值，该参数即为必填 [1]。",
+      "ref": "在 FastAPI 中，不给查询参数设默认值就能让它变成必填的，比如 `needy: str` 不设默认值就是必选。",
+      "hit": true,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答正确指出不设默认值可使查询参数必填，并举例说明，与参考答案一致。"
+      },
+      "top_titles": [
+        "query params str validations > 查询参数和字符串校验 > 必填参数",
+        "query params > 查询参数 > 必选查询参数",
+        "query params str validations > 查询参数和字符串校验 > 必填参数 > 必填参数与 `None`"
+      ],
+      "gold_title": "query params > 查询参数 > 必选查询参数"
+    },
+    {
+      "id": "S07",
+      "type": "single",
+      "question": "怎么用 docstring 写路径操作的描述？",
+      "query": "怎么用 docstring 写路径操作的描述？",
+      "answer": "\n使用文档字符串（docstring）可以声明路径操作的描述。描述内容如果比较长且占用多行时，可以在函数的文档字符串中声明，FastAPI 会从中读取 [1]。文档字符串支持 Markdown，能正确解析和显示 Markdown 的内容，但要注意文档字符串的缩进 [1]。\n\n示例代码：\n```python\ndef my_endpoint():\n    \"\"\"\n    这是路径操作的描述。\n    支持多行和 Markdown。\n    \"\"\"\n    pass\n```\n\n也可以使用 `description` 参数来添加描述 [2]：\n```python\n@app.get(\"/items\", description=\"这是路径操作的描述\")\ndef read_items():\n    pass\n```",
+      "ref": "在函数的第一个多行字符串里写描述，FastAPI 会自动读取并支持 Markdown 格式，但要注意缩进。",
+      "hit": true,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确描述了使用 docstring 写路径操作描述的方法，包括 FastAPI 自动读取、支持 Markdown 和注意缩进，还补充了 description 参数的替代方式，未偏离主题。"
+      },
+      "top_titles": [
+        "path operation configuration > 路径操作配置 > 从 docstring 获取描述",
+        "path operation configuration > 路径操作配置 > 摘要和描述",
+        "path operation configuration > 路径操作配置 > 响应描述"
+      ],
+      "gold_title": "path operation configuration > 路径操作配置 > 从 docstring 获取描述"
+    },
+    {
+      "id": "S08",
+      "type": "single",
+      "question": "如何在 FastAPI 中使用子模型作为请求体的属性类型？",
+      "query": "如何在 FastAPI 中使用子模型作为请求体的属性类型？",
+      "answer": "\n在 FastAPI 中，可以使用子模型作为请求体的属性类型。具体方法是将 Pydantic 模型用作属性的类型，这样 FastAPI 会自动处理数据转换、数据校验和自动生成文档等功能 [1]。\n\n例如，可以定义一个子模型并将其用作属性的类型：\n\n```JSON\n{\n    \"name\": \"Foo\",\n    \"description\": \"The pretender\",\n    \"price\": 42.0,\n    \"tax\": 3.2,\n    \"tags\": [\"rock\", \"metal\", \"bar\"],\n    \"image\": {\n        \"url\": \"http://example.com/baz.jpg\",\n        \"name\": \"The Foo live\"\n    }\n}\n```\n\n这样，FastAPI 会提供编辑器支持、数据转换、数据校验和自动生成文档等功能 [1]。\n\n此外，还可以将 Pydantic 模型用作 `list` 或 `set` 的子类型，例如：\n\n```JSON\n{\n    \"name\": \"Foo\",\n    \"description\": \"The pretender\",\n    \"price\": 42.0,\n    \"tax\": 3.2,\n    \"tags\": [\n        \"rock\",\n        \"metal\",\n        \"bar\"\n    ],\n    \"images\": [\n        {\n            \"url\": \"http://example.com/baz.jpg\",\n            \"name\": \"The Foo live\"\n        },\n        {\n            \"url\": \"http://example.com/dave.jpg\",\n            \"name\": \"The Baz\"\n        }\n    ]\n}\n```\n\n在这种情况下，`images` 键将期望一个 `image` 对象列表 [2]。",
+      "ref": "你可以将一个模型定义作为另一个模型的属性类型，FastAPI 会自动处理嵌套数据的校验、转换和文档生成。",
+      "hit": true,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答正确阐述了在 FastAPI 中使用子模型作为请求体属性类型的方法，并涵盖了数据校验、转换和文档生成等关键点，与参考答案一致。"
+      },
+      "top_titles": [
+        "body nested models > 请求体 - 嵌套模型 > 嵌套模型 > 将子模型用作类型",
+        "body nested models > 请求体 - 嵌套模型 > 带有一组子模型的属性",
+        "body nested models > 请求体 - 嵌套模型 > List 字段"
+      ],
+      "gold_title": "body nested models > 请求体 - 嵌套模型 > 嵌套模型 > 将子模型用作类型"
+    },
+    {
+      "id": "S09",
+      "type": "single",
+      "question": "用 Form 定义表单参数时，怎么确保字段是表单形式而不是 JSON？",
+      "query": "用 Form 定义表单参数时，怎么确保字段是表单形式而不是 JSON？",
+      "answer": "\n使用 `Form` 定义表单参数时，确保字段是表单形式而不是 JSON 的方法如下：\n\n1. **显式使用 `Form`**：必须显式使用 `Form` 来声明表单请求体，否则这些参数会被当作查询参数或请求体（JSON）参数 [1]。\n2. **设置 `media_type`**：如果需要描述多部分表单，可以使用 `Form(media_type=\"multipart/form-data\")` 在 OpenAPI 中进行描述 [2]。\n\n例如，声明 `username` 和 `password` 作为表单字段：\n\n```python\nfrom fastapi import Form\n\ndef login(username: str = Form(...), password: str = Form(...)):\n    ...\n```\n\n这样，FastAPI 会确保从正确的位置读取这些数据，而不是从 JSON 中读取 [1, 2]。",
+      "ref": "必须显式使用 Form 类来声明，否则参数会被当作查询或 JSON 参数处理。",
+      "hit": true,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确指出了使用Form类显式声明以确保字段为表单形式，且补充了media_type的使用，与参考答案核心一致。"
+      },
+      "top_titles": [
+        "request forms > 表单数据 > 定义 `Form` 参数",
+        "request forms > 表单数据 > 关于 \"表单字段\"",
+        "request forms and files > 请求表单与文件 > 定义 `File` 与 `Form` 参数"
+      ],
+      "gold_title": "request forms > 表单数据 > 定义 `Form` 参数"
+    },
+    {
+      "id": "S10",
+      "type": "single",
+      "question": "FastAPI 启动后默认监听哪个端口？",
+      "query": "FastAPI 启动后默认监听哪个端口？",
+      "answer": "\n根据现有资料无法回答。",
+      "ref": "FastAPI 默认监听 8000 端口，可以通过 Uvicorn 启动在 127.0.0.1:8000 上运行。",
+      "hit": false,
+      "coverage": 0.0,
+      "judge": {
+        "verdict": "wrong",
+        "score": 0.0,
+        "reason": "系统回答与参考答案相悖，未正确指出FastAPI默认监听8000端口"
+      },
+      "top_titles": [
+        "frontend > 前端 > 客户端路由",
+        "frontend > 前端 > 检查目录",
+        "debugging > 调试 > 调用 `uvicorn`"
+      ],
+      "gold_title": "index > 教程 - 用户指南 > 运行代码"
+    },
+    {
+      "id": "S11",
+      "type": "single",
+      "question": "类作为依赖项时，为什么能被调用？",
+      "query": "类作为依赖项时，为什么能被调用？",
+      "answer": "\n类作为依赖项时能被调用，因为 Python 类是可调用对象 [1]。FastAPI 检查依赖项是否为可调用对象（包括函数、类等）并分析其参数 [1]。通过调用类的 `__init__` 方法，可以创建类的实例，并将参数传递给该方法，就像调用函数一样 [1]。",
+      "ref": "因为类是可调用对象，Python 允许像函数一样调用类实例，所以类可以作为依赖项。",
+      "hit": true,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确解释了类作为依赖项能被调用的原因，即类是可调用对象，且FastAPI会调用类的__init__方法创建实例，与参考答案一致。"
+      },
+      "top_titles": [
+        "classes as dependencies > 类作为依赖项 > 类作为依赖项",
+        "classes as dependencies > 类作为依赖项 > 什么构成了依赖项"
+      ],
+      "gold_title": "classes as dependencies > 类作为依赖项 > 什么构成了依赖项"
+    },
+    {
+      "id": "S12",
+      "type": "single",
+      "question": "怎么用 Query 校验查询参数 q 的长度不超过 50？",
+      "query": "怎么用 Query 校验查询参数 q 的长度不超过 50？",
+      "answer": "\n结论：使用 `Query(max_length=50)` 来校验查询参数 `q` 的长度不超过 50 个字符 [1, 2]。\n\n代码示例：\n```Python\nfrom typing import Annotated\n\nq: Annotated[str, Query(max_length=50)] = Query(max_length=50)\n```",
+      "ref": "在 Annotated 中用 Query(max_length=50) 来校验 q 参数长度，FastAPI 会自动验证并返回错误。",
+      "hit": true,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答正确使用了 Query(max_length=50) 来校验查询参数长度，与参考答案一致。"
+      },
+      "top_titles": [
+        "query params str validations > 查询参数和字符串校验 > 在 `q` 的 `Annotated` 中添加 `Query`",
+        "query params str validations > 查询参数和字符串校验 > 额外校验",
+        "query params str validations > 查询参数和字符串校验 > 另一种（旧的）方式：把 `Query` 作为默认值"
+      ],
+      "gold_title": "query params str validations > 查询参数和字符串校验 > 在 `q` 的 `Annotated` 中添加 `Query`"
+    },
+    {
+      "id": "S13",
+      "type": "single",
+      "question": "怎么禁止接收额外的 Header？",
+      "query": "怎么禁止接收额外的 Header？",
+      "answer": "\n要禁止接收额外的 Header，可以使用 Pydantic 的模型配置来禁止（`forbid`）任何额外（`extra`）字段 [1]。如果客户尝试发送一些额外的 headers，他们将收到错误响应 [1]。",
+      "ref": "用 Pydantic 模型配置 `extra='forbid'`，这样额外的 Header 会报错。",
+      "hit": true,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确指出了使用 Pydantic 模型配置 extra='forbid' 来禁止额外 Header，并说明了其效果，与参考答案一致。"
+      },
+      "top_titles": [
+        "header param models > Header 参数模型 > 禁止额外的 Headers",
+        "query param models > 查询参数模型 > 禁止额外的查询参数"
+      ],
+      "gold_title": "header param models > Header 参数模型 > 禁止额外的 Headers"
+    },
+    {
+      "id": "S14",
+      "type": "single",
+      "question": "在路径操作装饰器里加 dependencies 有什么用？",
+      "query": "在路径操作装饰器里加 dependencies 有什么用？",
+      "answer": "\n在路径操作装饰器里添加 `dependencies` 参数有以下用途：\n\n1. **执行依赖项但不传递值**：路径操作装饰器依赖项的执行或解析方式和普通依赖项一样，但它们的值不会传递给路径操作函数 [1]。\n2. **避免编辑器报错**：使用 `dependencies` 参数可以确保在执行依赖项的同时，避免编辑器或工具报错，特别是有些编辑器会检查代码中未使用的函数参数并显示错误提示 [1]。\n3. **避免新人误会**：使用路径装饰器依赖项还可以避免开发新人误会代码中包含无用的未使用参数 [1]。\n\n示例代码：\n```python\nfrom fastapi import Depends, FastAPI\n\napp = FastAPI()\n\ndef my_dependency():\n    # 执行一些操作，但不返回值\n    pass\n\n@app.get(\"/items/\")\nasync def read_items(dependencies=Depends(my_dependency)):\n    return {\"message\": \"Dependency executed but value not passed\"}\n```\n\n通过这种方式，`my_dependency` 会被执行，但其返回值不会被传递给 `read_items` 函数。",
+      "ref": "可以执行依赖项但不传递返回值给函数，避免编辑器报未使用参数的错误。",
+      "hit": true,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确涵盖了参考答案的核心要点，即执行依赖项但不传递返回值以避免编辑器报错，且补充了避免新人误会的额外信息，未偏离主题。"
+      },
+      "top_titles": [
+        "dependencies in path operation decorators > 路径操作装饰器依赖项 > 在*路径操作装饰器*中添加 `dependencies` 参数",
+        "global dependencies > 全局依赖项",
+        "dependencies in path operation decorators > 路径操作装饰器依赖项"
+      ],
+      "gold_title": "dependencies in path operation decorators > 路径操作装饰器依赖项 > 在*路径操作装饰器*中添加 `dependencies` 参数"
+    },
+    {
+      "id": "S15",
+      "type": "single",
+      "question": "多个中间件的执行顺序是怎样的？先加的先执行吗？",
+      "query": "多个中间件的执行顺序是怎样的？先加的先执行吗？",
+      "answer": "\n多个中间件的执行顺序是栈式结构，最后添加的中间件是“最外层”的，最先添加的是“最内层”的 [1]。\n\n在请求路径上，最外层的中间件先运行 [1]。例如：\n\n```Python\napp.add_middleware(MiddlewareA)\napp.add_middleware(MiddlewareB)\n```\n\n这会产生如下执行顺序：\n\n* **请求**：MiddlewareB → MiddlewareA → 路由\n* **响应**：路由 → MiddlewareA → MiddlewareB\n\n所以，先添加的中间件是“最内层”的，后添加的中间件是“最外层”的 [1]。",
+      "ref": "不是，后加的中间件先执行请求，先加的后执行响应，形成栈式结构。",
+      "hit": true,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确描述了中间件的栈式执行顺序，指出后加的先执行请求、先加的后执行响应，与参考答案一致。"
+      },
+      "top_titles": [
+        "middleware > 中间件 > 多个中间件的执行顺序",
+        "bigger applications > 更大的应用 - 多个文件 > 其他使用 `APIRouter` 的模块",
+        "middleware > 中间件"
+      ],
+      "gold_title": "middleware > 中间件 > 多个中间件的执行顺序"
+    },
+    {
+      "id": "S16",
+      "type": "single",
+      "question": "FastAPI 返回 201 状态码时，是不是要返回响应体？",
+      "query": "FastAPI 返回 201 状态码时，是不是要返回响应体？",
+      "answer": "\nFastAPI 返回 201 状态码时，通常需要返回响应体 [1]。201 状态码表示“已创建”，通常在数据库中创建新记录后使用，此时应该包含创建的资源信息作为响应体。",
+      "ref": "201 状态码表示“已创建”，可以包含响应体，但 204 表示“无内容”，不能包含响应体。",
+      "hit": true,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答正确指出201状态码通常需要返回响应体，与参考答案一致。"
+      },
+      "top_titles": [
+        "response status code > 响应状态码 > 关于 HTTP 状态码",
+        "response model > 响应模型 - 返回类型 > 其他返回类型注解 > 禁用响应模型",
+        "response model > 响应模型 - 返回类型 > 其他返回类型注解 > 直接返回 Response"
+      ],
+      "gold_title": "response status code > 响应状态码 > 关于 HTTP 状态码"
+    },
+    {
+      "id": "S17",
+      "type": "single",
+      "question": "如何在 Pydantic 模型中添加请求示例数据到 JSON Schema？",
+      "query": "如何在 Pydantic 模型中添加请求示例数据到 JSON Schema？",
+      "answer": "\n在 Pydantic 模型中添加请求示例数据到 JSON Schema 的方法如下：\n\n1. 使用 `examples` 属性在 Pydantic 模型中添加示例数据。这些示例会被添加到模型的 JSON Schema 中 [1, 2]。\n2. 可以通过 `schema_extra` 或 `Field(examples=[\"something\"])` 添加示例 [1]。\n3. 也可以使用 `model_config` 的 `\"json_schema_extra\"` 属性，其值为一个 `dict`，包含希望出现在生成 JSON Schema 中的任意附加数据，包括 `examples` [2]。\n\n示例代码：\n```python\nfrom pydantic import BaseModel\n\nclass Item(BaseModel):\n    name: str\n    description: str = None\n    price: float\n    tax: float = None\n    examples = [{\"name\": \"shiny blue\", \"price\": 23.34}]\n```\n\n注意：OpenAPI 3.1.0（自 FastAPI 0.99.0 起使用）增加了对 `examples` 的支持，它是 JSON Schema 标准的一部分。之前版本只支持单个示例的 `example` 关键字，现已弃用 [2]。",
+      "ref": "使用 model_config 设置 json_schema_extra 字典，包含 examples 键来定义请求示例。",
+      "hit": true,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确描述了在 Pydantic 模型中通过 model_config 设置 json_schema_extra 字典来添加 examples 的方法，与参考答案一致。"
+      },
+      "top_titles": [
+        "schema extra example > 声明请求示例数据 > 技术细节 > Pydantic 与 FastAPI 的 `examples`",
+        "schema extra example > 声明请求示例数据 > Pydantic 模型中的额外 JSON Schema 数据"
+      ],
+      "gold_title": "schema extra example > 声明请求示例数据 > Pydantic 模型中的额外 JSON Schema 数据"
+    },
+    {
+      "id": "S18",
+      "type": "single",
+      "question": "为什么 `/users/me` 必须在 `/users/{user_id}` 前面定义？",
+      "query": "为什么 `/users/me` 必须在 `/users/{user_id}` 前面定义？",
+      "answer": "\n结论：`/users/me` 必须在 `/users/{user_id}` 前面定义，因为路径操作是按顺序依次运行的。如果顺序不对，`/users/{user_id}` 将会匹配 `/users/me`，FastAPI 会认为正在接收值为 `\"me\"` 的 `user_id` 参数 [1]。",
+      "ref": "因为路径是按顺序匹配的，如果 `/users/{user_id}` 在前，会错误地把 `/users/me` 当作 `user_id` 为 'me' 的请求处理。",
+      "hit": true,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答正确指出了路径匹配顺序导致的错误处理问题，与参考答案一致。"
+      },
+      "top_titles": [
+        "path params > 路径参数 > 顺序很重要",
+        "Issue #16254: [security] Debug mode (debug=True) leaks internal file paths, line numbers, and function names via ResponseValidationErr",
+        "Issue #16254: [security] Debug mode (debug=True) leaks internal file paths, line numbers, and function names via ResponseValidationErr"
+      ],
+      "gold_title": "path params > 路径参数 > 顺序很重要"
+    },
+    {
+      "id": "S19",
+      "type": "single",
+      "question": "如果 orjson 或 ujson 安装失败，import fastapi.responses 会报错吗？",
+      "query": "如果 orjson 或 ujson 安装失败，import fastapi.responses 会报错吗？",
+      "answer": "\n是的，如果 `orjson` 或 `ujson` 安装失败（特别是无法加载其二进制扩展或平台依赖时），`import fastapi.responses` 会报错 [1]。",
+      "ref": "会报错，因为导入响应模块时会尝试加载这些可选依赖，即使还没用到 JSONResponse。需捕获 ImportError 来避免失败。",
+      "hit": true,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答正确指出了安装失败会导致导入报错，与参考答案一致。"
+      },
+      "top_titles": [
+        "Issue #15535: Broken optional orjson/ujson install can break importing fastapi.responses"
+      ],
+      "gold_title": "Issue #15535: Broken optional orjson/ujson install can break importing fastapi.responses"
+    },
+    {
+      "id": "S20",
+      "type": "single",
+      "question": "FastAPI 的 Swagger UI 里，怎么防止 root_path 被注入脚本？",
+      "query": "FastAPI 的 Swagger UI 里，怎么防止 root_path 被注入脚本？",
+      "answer": "\n根据现有资料无法回答。",
+      "ref": "通过防止未转义的 root_path、title 和资产 URL 注入 HTML，确保安全，比如使用 HTML 实体转义。",
+      "hit": true,
+      "coverage": 0.0,
+      "judge": {
+        "verdict": "wrong",
+        "score": 0.0,
+        "reason": "系统回答未提供任何有效信息，直接声称无法回答，而参考答案明确给出了防止注入的方法，因此系统回答错误。"
+      },
+      "top_titles": [
+        "Issue #16253: [security] Unescaped interpolation of untrusted values (root_path, title, asset URLs) into Swagger UI / ReDoc HTML enabl",
+        "Issue #16253: [security] Unescaped interpolation of untrusted values (root_path, title, asset URLs) into Swagger UI / ReDoc HTML enabl",
+        "Issue #16253: [security] Unescaped interpolation of untrusted values (root_path, title, asset URLs) into Swagger UI / ReDoc HTML enabl"
+      ],
+      "gold_title": "Issue #16253: [security] Unescaped interpolation of untrusted values (root_path, title, asset URLs) into Swagger UI / ReDoc HTML enabl"
+    },
+    {
+      "id": "S21",
+      "type": "single",
+      "question": "怎么保证缓存的准确性和失效机制正确？",
+      "query": "怎么保证缓存的准确性和失效机制正确？",
+      "answer": "\n根据现有资料无法回答。",
+      "ref": "通过测试40多个缓存场景和验证缓存准确性来保证准确性，通过测试失效机制正确性来确保失效机制正确。",
+      "hit": true,
+      "coverage": 0.0,
+      "judge": {
+        "verdict": "wrong",
+        "score": 0.0,
+        "reason": "系统回答未提供任何关于缓存准确性和失效机制保证的分析，直接声称无法回答，与参考答案内容相悖。"
+      },
+      "top_titles": [
+        "Issue #15713: Add automatic request/response caching with smart cache invalidation strategies",
+        "sql databases > SQL（关系型）数据库 > 使用多个模型更新应用 > 使用 `HeroPublic` 读取 Hero",
+        "dependencies with yield > 使用 yield 的依赖项 > 使用 `yield` 的子依赖项"
+      ],
+      "gold_title": "Issue #15713: Add automatic request/response caching with smart cache invalidation strategies"
+    },
+    {
+      "id": "S22",
+      "type": "single",
+      "question": "使用 Pydantic 验证时，如何实现跨字段验证？",
+      "query": "使用 Pydantic 验证时，如何实现跨字段验证？",
+      "answer": "\n根据现有资料无法回答。",
+      "ref": "在 FastAPI 中，可以通过 Pydantic 的 `root_validator` 或 `validator` 装饰器实现跨字段验证。",
+      "hit": true,
+      "coverage": 0.0,
+      "judge": {
+        "verdict": "wrong",
+        "score": 0.0,
+        "reason": "系统回答未提供正确答案，且错误地声称无法回答，而参考答案明确给出了实现方法。"
+      },
+      "top_titles": [
+        "Issue #15716: Implement advanced input validation with custom rule engine and cross-field validation support",
+        "query params str validations > 查询参数和字符串校验 > 自定义校验",
+        "Issue #15716: Implement advanced input validation with custom rule engine and cross-field validation support"
+      ],
+      "gold_title": "Issue #15716: Implement advanced input validation with custom rule engine and cross-field validation support"
+    },
+    {
+      "id": "M01",
+      "type": "multi",
+      "question": "这个怎么处理捕获的异常？",
+      "query": "如何处理在带有 yield 的依赖中捕获的异常",
+      "answer": "\n在带有 `yield` 的依赖中捕获异常时，你应该重新抛出另一个 `HTTPException` 或类似异常，而不是简单地忽略它。这样做可以让 FastAPI 正确地处理异常并返回给客户端适当的 HTTP 响应 [2, 4]。例如，你可以使用 `raise` 重新抛出同一个异常 [2]。\n\n代码示例：\n```python\ndef some_dependency():\n    try:\n        # 可能引发异常的代码\n        pass\n    except SomeException:\n        # 捕获异常并重新抛出 HTTPException\n        raise HTTPException(status_code=400, detail=\"自定义错误信息\")\n```\n\n如果你不重新抛出异常，FastAPI 将无法察觉发生过异常，客户端会看到一个 *HTTP 500 Internal Server Error* 响应，而服务器将没有任何日志或其他关于错误是什么的提示 [4]。",
+      "ref": "捕获的异常可以通过自定义异常处理器来处理，或在路径操作函数中抛出 HTTPException 生成响应。",
+      "hit": true,
+      "coverage": 0.333,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答正确指出了捕获异常后应重新抛出HTTPException以让FastAPI正确处理，与参考答案一致。"
+      },
+      "top_titles": [
+        "dependencies with yield > 使用 yield 的依赖项 > 同时使用 `yield` 和 `HTTPException` 的依赖项",
+        "dependencies with yield > 使用 yield 的依赖项 > 同时使用 `yield` 和 `except` 的依赖项 > 在带有 `yield` 和 `except` 的依赖中务必 `raise`",
+        "dependencies with yield > 使用 yield 的依赖项 > 同时使用 `yield` 和 `try` 的依赖项"
+      ],
+      "gold_title": "dependencies with yield > 使用 yield 的依赖项 > 同时使用 `yield` 和 `HTTPException` 的依赖项"
+    },
+    {
+      "id": "M02",
+      "type": "multi",
+      "question": "它必须包含哪个字段才能正确表示许可证名称？",
+      "query": "OpenAPI 规范 license_info 字段 必须包含哪个字段 才能正确表示许可证名称",
+      "answer": "\n`license_info` 字段必须包含 `name` 字段才能正确表示许可证名称 [1]。",
+      "ref": "它必须包含 `name` 字段，用于指定 API 的许可证名称。",
+      "hit": true,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确指出了必须包含 `name` 字段来正确表示许可证名称，与参考答案一致。"
+      },
+      "top_titles": [
+        "metadata > 元数据和文档 URL > API 元数据",
+        "metadata > 元数据和文档 URL > API 元数据",
+        "metadata > 元数据和文档 URL > 许可证标识符"
+      ],
+      "gold_title": "metadata > 元数据和文档 URL > API 元数据"
+    },
+    {
+      "id": "M03",
+      "type": "multi",
+      "question": "它返回的 HTTP 状态码是多少？",
+      "query": "UnicornException 返回的 HTTP 状态码是多少",
+      "answer": "\n根据参考资料[1]，当使用 `@app.exception_handler()` 添加自定义异常处理器处理 `UnicornException` 时，可以指定返回的 HTTP 状态码。例如，示例中的 `unicorn_exception_handler` 处理 `UnicornException` 时返回的 HTTP 状态码是 `418`。",
+      "ref": "它返回的 HTTP 状态码是 418。",
+      "hit": true,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确指出了HTTP状态码为418，与参考答案一致。"
+      },
+      "top_titles": [
+        "handling errors > 处理错误 > 安装自定义异常处理器",
+        "handling errors > 处理错误 > 使用 `HTTPException` > 响应结果",
+        "index > 教程 - 用户指南 > 运行代码"
+      ],
+      "gold_title": "handling errors > 处理错误 > 安装自定义异常处理器"
+    },
+    {
+      "id": "M04",
+      "type": "multi",
+      "question": "它在处理请求头时会如何排序？",
+      "query": "FastAPI 处理重复请求头时如何排序",
+      "answer": "\nFastAPI 在处理重复请求头时，会按照请求头出现的顺序来排序和接收它们的值 [1]。例如，如果请求中包含多个 `X-Token` 头，FastAPI 会将它们按顺序存储，并在响应中返回相同的顺序 [1]。",
+      "ref": "它会按照请求头在请求中出现的顺序返回值，因此在示例中，'X-Token' 的值按 'bar'、'foo' 的顺序返回。",
+      "hit": true,
+      "coverage": 0.333,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确描述了FastAPI按请求头出现顺序处理和返回值的行为，与参考答案一致。"
+      },
+      "top_titles": [
+        "header params > Header 参数 > 重复的请求头",
+        "path params > 路径参数 > 顺序很重要",
+        "header params > Header 参数 > 小结"
+      ],
+      "gold_title": "header params > Header 参数 > 重复的请求头"
+    },
+    {
+      "id": "M05",
+      "type": "multi",
+      "question": "它在没有发送任何参数时会是什么值？",
+      "query": "在 FastAPI 中声明一个可选的查询参数模型时，如果没有发送任何参数，它的值会是什么",
+      "answer": "\n如果没有发送任何参数，可选的查询参数模型的值会是 `None` [1]。",
+      "ref": "它在未发送任何参数时会是 `None`，因为默认值被设置为 `None` 且使用了 `| None` 声明。",
+      "hit": true,
+      "coverage": 0.333,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答正确指出了未发送参数时值为None，与参考答案一致。"
+      },
+      "top_titles": [
+        "query param models > 查询参数模型 > 可选查询参数模型",
+        "request form models > 表单模型 > 可选表单模型",
+        "cookie param models > Cookie 参数模型 > 可选 Cookie 参数模型"
+      ],
+      "gold_title": "query param models > 查询参数模型 > 可选查询参数模型"
+    },
+    {
+      "id": "M06",
+      "type": "multi",
+      "question": "它会怎么报告测试结果？",
+      "query": "pytest 如何报告测试结果",
+      "answer": "\npytest 会自动检测文件和测试，执行测试，然后向你报告结果 [1]。例如，执行测试后，你会看到类似以下的输出：\n\n```console\n================ test session starts ================\nplatform linux -- Python 3.6.9, pytest-5.3.5, py-1.8.1, pluggy-0.13.1\nrootdir: /home/user/code/superawesome-cli/app\nplugins: forked-1.1.3, xdist-1.31.0, cov-2.8.1\ncollected 6 items\n\n---> 100%\n\ntest_main.py <span style=\"color: green; white-space: pre;\">......                            [100%]</span>\n\n<span style=\"color: green;\">================= 1 passed in 0.03s =================</span>\n```\n\n这个输出显示了测试会话的开始信息、收集到的测试项数量、每个测试的执行结果以及测试的总执行时间。",
+      "ref": "它会显示测试会话的开始信息，包括平台、Python 版本和插件，然后列出收集到的测试文件，并在执行完成后报告通过或失败的测试数量和耗时。",
+      "hit": true,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确描述了pytest报告测试结果的方式，包括会话开始信息、测试文件收集、执行结果和耗时，与参考答案一致。"
+      },
+      "top_titles": [
+        "testing > 测试 > 运行起来",
+        "testing > 测试 > 使用 `TestClient`",
+        "testing > 测试 > 分离测试 > 测试文件"
+      ],
+      "gold_title": "testing > 测试 > 运行起来"
+    },
+    {
+      "id": "M07",
+      "type": "multi",
+      "question": "它在响应发出后会执行什么操作？",
+      "query": "BackgroundTasks 在 FastAPI 响应发出后执行什么操作",
+      "answer": "\n后台任务在 FastAPI 响应发出后会执行 [1]。例如，发送电子邮件通知或处理数据 [1]。",
+      "ref": "它会在响应发出后将信息写入log.txt文件，包括请求中的查询和路径参数email的信息。",
+      "hit": true,
+      "coverage": 0.0,
+      "judge": {
+        "verdict": "wrong",
+        "score": 0.0,
+        "reason": "系统回答未提及将信息写入log.txt文件或包含查询和路径参数email的信息，与参考答案关键内容不符。"
+      },
+      "top_titles": [
+        "background tasks > 后台任务",
+        "background tasks > 后台任务 > 技术细节",
+        "background tasks > 后台任务 > 告诫"
+      ],
+      "gold_title": "background tasks > 后台任务 > 依赖注入"
+    },
+    {
+      "id": "M08",
+      "type": "multi",
+      "question": "它在什么情况下会抛出错误？",
+      "query": "FastAPI 在什么情况下对前端构建目录缺失会抛出错误",
+      "answer": "\nFastAPI 在以下情况下会对前端构建目录缺失抛出错误：\n\n1. 当 `FASTAPI_ENV` 环境变量设置为 `development` 时，如果前端构建输出目录缺失，FastAPI 只会显示警告，不会抛出错误 [1]。\n2. 在其他任何环境中，FastAPI 会在创建应用时抛出错误 [1]。\n3. 如果 `check_dir=True`，FastAPI 也会在创建应用时始终检查目录，如果目录缺失会抛出错误 [1]。\n\n如果 `check_dir=False`，FastAPI 不会在应用创建时检查目录，而是在处理请求时如果目录仍然缺失，会抛出错误 [1]。",
+      "ref": "它在非开发环境中，即没有设置 FASTAPI_ENV 为 development 时，会在创建应用时抛出错误。",
+      "hit": true,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确指出了FastAPI在非开发环境（即FASTAPI_ENV不为development）时会抛出错误，且补充了check_dir参数的影响，关键结论与参考答案一致。"
+      },
+      "top_titles": [
+        "frontend > 前端 > 检查目录",
+        "frontend > 前端 > 自定义 404 页面"
+      ],
+      "gold_title": "frontend > 前端 > 检查目录"
+    }
+  ],
+  "summary": {
+    "n": 30,
+    "n_single": 22,
+    "n_multi": 8,
+    "accuracy": 0.833,
+    "fully_correct_rate": 0.833,
+    "keyword_coverage": 0.645,
+    "section_hit@5": 0.933,
+    "latency": {
+      "first_token_ms": null
+    }
+  },
+  "elapsed_s": 263
+}

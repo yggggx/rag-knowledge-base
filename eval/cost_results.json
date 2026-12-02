@@ -1,0 +1,5467 @@
+{
+  "models": {
+    "chat": "THUDM/GLM-4-9B-0414",
+    "embed": "BAAI/bge-m3",
+    "rerank": "BAAI/bge-reranker-v2-m3"
+  },
+  "cache_threshold": 0.95,
+  "paid_model_for_estimate": "deepseek-ai/DeepSeek-V4-Flash",
+  "cold": {
+    "n": 30,
+    "hits": 0,
+    "hit_rate": 0.0,
+    "avg_total_tokens": 1293.2,
+    "avg_tokens_by_stage": {
+      "rewrite": 49.6,
+      "query_embed": 38.5,
+      "rerank": 0.0,
+      "answer": 987.0,
+      "summary": 218.1
+    },
+    "avg_first_token_ms": 1767.0,
+    "median_first_token_ms": 1551.5,
+    "avg_total_ms": 4852.2
+  },
+  "cold_single": {
+    "n": 22,
+    "hits": 0,
+    "hit_rate": 0.0,
+    "avg_total_tokens": 1243.8,
+    "avg_tokens_by_stage": {
+      "rewrite": 0.0,
+      "query_embed": 38.5,
+      "rerank": 0.0,
+      "answer": 979.1,
+      "summary": 226.1
+    },
+    "avg_first_token_ms": 1522.3,
+    "median_first_token_ms": 1481.5,
+    "avg_total_ms": 4723.5
+  },
+  "exact_repeat": {
+    "n": 30,
+    "hits": 30,
+    "hit_rate": 1.0,
+    "avg_total_tokens": 68.9,
+    "avg_tokens_by_stage": {
+      "rewrite": 49.6,
+      "query_embed": 19.2,
+      "rerank": 0.0,
+      "answer": 0.0,
+      "summary": 0.0
+    },
+    "avg_first_token_ms": 0,
+    "median_first_token_ms": 0,
+    "avg_total_ms": 553.1
+  },
+  "paraphrase": {
+    "n": 22,
+    "hits": 7,
+    "hit_rate": 0.318,
+    "avg_total_tokens": 746.5,
+    "avg_tokens_by_stage": {
+      "rewrite": 0.0,
+      "query_embed": 34.2,
+      "rerank": 0.0,
+      "answer": 559.7,
+      "summary": 152.6
+    },
+    "avg_first_token_ms": 1506.2,
+    "median_first_token_ms": 1456,
+    "avg_total_ms": 3244.0
+  },
+  "savings": {
+    "exact_repeat_token_reduction": 0.947,
+    "paraphrase_token_reduction": 0.4
+  },
+  "paid_estimate_yuan_per_qa": {
+    "cold": 0.004579,
+    "exact_repeat": 0.000181,
+    "paraphrase": 0.002727,
+    "actual_model_cold": 0.0
+  },
+  "threshold_sweep": {
+    "threshold": 0.95,
+    "table": [
+      {
+        "threshold": 0.8,
+        "hits": 22,
+        "hit_rate": 1.0,
+        "false_hits": 0,
+        "false_ids": []
+      },
+      {
+        "threshold": 0.85,
+        "hits": 21,
+        "hit_rate": 0.955,
+        "false_hits": 0,
+        "false_ids": []
+      },
+      {
+        "threshold": 0.9,
+        "hits": 17,
+        "hit_rate": 0.773,
+        "false_hits": 0,
+        "false_ids": []
+      },
+      {
+        "threshold": 0.95,
+        "hits": 7,
+        "hit_rate": 0.318,
+        "false_hits": 0,
+        "false_ids": []
+      },
+      {
+        "threshold": 0.98,
+        "hits": 1,
+        "hit_rate": 0.045,
+        "false_hits": 0,
+        "false_ids": []
+      }
+    ],
+    "rows": [
+      {
+        "id": "S01",
+        "paraphrase": "如何配置 FastAPI 以使其能够接受源自特定端口的跨域 HTTP 请求？",
+        "best_score": 0.9599,
+        "same_question": true
+      },
+      {
+        "id": "S02",
+        "paraphrase": "Body 和 Query 参数能否在同一个请求体中联合使用？",
+        "best_score": 0.9534,
+        "same_question": true
+      },
+      {
+        "id": "S03",
+        "paraphrase": "在通过 uvicorn 执行脚本时，为何 __name__ 变量的值为 '__main__'，而在进行模块导入时却不是这样？",
+        "best_score": 0.9182,
+        "same_question": true
+      },
+      {
+        "id": "S04",
+        "paraphrase": "如何将多个表单模型与Form参数进行整合？",
+        "best_score": 0.9653,
+        "same_question": true
+      },
+      {
+        "id": "S05",
+        "paraphrase": "在 FastAPI 中实现服务器发送事件（SSE）的流式传输应该怎么做？在这个过程中，需要配置哪些特定的参数？",
+        "best_score": 0.9499,
+        "same_question": true
+      },
+      {
+        "id": "S06",
+        "paraphrase": "如何将查询参数设置为必需项？是否可以不为其指定默认值？",
+        "best_score": 0.9364,
+        "same_question": true
+      },
+      {
+        "id": "S07",
+        "paraphrase": "如何通过 docstring 来说明路径操作的具体内容？",
+        "best_score": 0.945,
+        "same_question": true
+      },
+      {
+        "id": "S08",
+        "paraphrase": "在 FastAPI 框架中，如何将子模型设定为请求体字段的数据类型？",
+        "best_score": 0.9281,
+        "same_question": true
+      },
+      {
+        "id": "S09",
+        "paraphrase": "在通过 Form 来设定表单参数的过程中，如何保证参数是以表单格式而非 JSON 格式呈现？",
+        "best_score": 0.9529,
+        "same_question": true
+      },
+      {
+        "id": "S10",
+        "paraphrase": "FastAPI 在运行时，其默认的监听端口是哪一个？",
+        "best_score": 0.9643,
+        "same_question": true
+      },
+      {
+        "id": "S11",
+        "paraphrase": "当类被视为依赖时，其调用机制是什么？",
+        "best_score": 0.8997,
+        "same_question": true
+      },
+      {
+        "id": "S12",
+        "paraphrase": "如何确保通过 Query 机制校验查询参数 q 的字符数量不超过 50 个？",
+        "best_score": 0.913,
+        "same_question": true
+      },
+      {
+        "id": "S13",
+        "paraphrase": "如何阻止接收额外的头信息？",
+        "best_score": 0.885,
+        "same_question": true
+      },
+      {
+        "id": "S14",
+        "paraphrase": "在路径操作装饰器中添加 dependencies 的作用是什么？",
+        "best_score": 0.9854,
+        "same_question": true
+      },
+      {
+        "id": "S15",
+        "paraphrase": "在多个中间件被配置的情况下，它们是按照什么顺序来被调用的？是否是按照它们被添加的先后次序来执行？",
+        "best_score": 0.8841,
+        "same_question": true
+      },
+      {
+        "id": "S16",
+        "paraphrase": "当 FastAPI 返回 HTTP 201 状态码时，是否需要包含响应内容体？",
+        "best_score": 0.9264,
+        "same_question": true
+      },
+      {
+        "id": "S17",
+        "paraphrase": "怎样在 Pydantic 模型里为 JSON Schema 增加请求示例",
+        "best_score": 0.9781,
+        "same_question": true
+      },
+      {
+        "id": "S18",
+        "paraphrase": "在定义路由时，为何需要先声明 `/users/me`，再声明 `/users/{user_id}`？",
+        "best_score": 0.8807,
+        "same_question": true
+      },
+      {
+        "id": "S19",
+        "paraphrase": "若 orjson 或 ujson 的安装过程不成功，尝试导入 fastapi.responses 时是否会产生异常？",
+        "best_score": 0.9496,
+        "same_question": true
+      },
+      {
+        "id": "S20",
+        "paraphrase": "在 FastAPI 生成的 Swagger UI 中，如何避免根路径遭受脚本注入的攻击？",
+        "best_score": 0.9104,
+        "same_question": true
+      },
+      {
+        "id": "S21",
+        "paraphrase": "如何确保缓存数据的有效性以及失效策略能够正确执行？",
+        "best_score": 0.9193,
+        "same_question": true
+      },
+      {
+        "id": "S22",
+        "paraphrase": "在运用 Pydantic 进行数据校验的过程中，怎样达成字段间的交叉校验功能？",
+        "best_score": 0.8397,
+        "same_question": true
+      }
+    ]
+  },
+  "rows": {
+    "cold": [
+      {
+        "id": "S01",
+        "type": "single",
+        "question": "怎么让 FastAPI 允许来自特定端口的跨域请求？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 2119,
+        "total_ms": 6605,
+        "total_tokens": 1767,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 1254,
+            "completion_tokens": 172,
+            "total_tokens": 1426
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 36,
+            "completion_tokens": 0,
+            "total_tokens": 36
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 263,
+            "completion_tokens": 42,
+            "total_tokens": 305
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 355,
+            "prompt_tokens": 18,
+            "completion_tokens": 0,
+            "total_tokens": 18,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 276,
+            "prompt_tokens": 18,
+            "completion_tokens": 0,
+            "total_tokens": 18,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 414,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 3550,
+            "prompt_tokens": 1254,
+            "completion_tokens": 172,
+            "total_tokens": 1426,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1851,
+            "prompt_tokens": 263,
+            "completion_tokens": 42,
+            "total_tokens": 305
+          }
+        ],
+        "answer": "\n要让 FastAPI 允许来自特定端口的跨域请求，你需要配置 `CORSMiddleware` 的 `allow_origins` 参数，指定允许的源列表，包括特定端口的 URL。例如，如果你要允许来自 `http://localhost:3000` 的跨域请求，可以这样配置：\n\n```python\nfrom fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\n\napp = FastAPI()\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"http://localhost:3000\"],  # 允许来自 http://localhost:3000 的跨域请求\n    allow_credentials=True,\n    allow_methods=[\"*\"],  # 允许所有 HTTP 方法\n    allow_headers=[\"*\"],  # 允许所有 HTTP 请求头\n)\n```\n\n[1]"
+      },
+      {
+        "id": "S02",
+        "type": "single",
+        "question": "我能不能在请求体里同时用 Body 和 Query 参数？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 1508,
+        "total_ms": 5740,
+        "total_tokens": 1129,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 682,
+            "completion_tokens": 144,
+            "total_tokens": 826
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 36,
+            "completion_tokens": 0,
+            "total_tokens": 36
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 234,
+            "completion_tokens": 33,
+            "total_tokens": 267
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 317,
+            "prompt_tokens": 18,
+            "completion_tokens": 0,
+            "total_tokens": 18,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 300,
+            "prompt_tokens": 18,
+            "completion_tokens": 0,
+            "total_tokens": 18,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 452,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 3482,
+            "prompt_tokens": 682,
+            "completion_tokens": 144,
+            "total_tokens": 826,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1091,
+            "prompt_tokens": 234,
+            "completion_tokens": 33,
+            "total_tokens": 267
+          }
+        ],
+        "answer": "\n可以。你可以同时使用 `Body` 和 `Query` 参数 [1, 2, 3]。FastAPI 会根据参数的默认值 `= None` 来判断 `Body` 参数是否可选 [1, 3]。例如：\n\n```Python\nfrom fastapi import FastAPI, Query\n\napp = FastAPI()\n\n@app.post(\"/items/\")\nasync def create_item(item: str = Body(None), q: str | None = Query(None)):\n    return {\"item\": item, \"q\": q}\n```\n\n在这个例子中，`item` 是一个可选的 `Body` 参数，而 `q` 是一个可选的 `Query` 参数 [1, 2, 3]。"
+      },
+      {
+        "id": "S03",
+        "type": "single",
+        "question": "为什么用 uvicorn 运行脚本时 __name__ 是 '__main__'，但导入就不行？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 1622,
+        "total_ms": 9165,
+        "total_tokens": 1347,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 595,
+            "completion_tokens": 249,
+            "total_tokens": 844
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 62,
+            "completion_tokens": 0,
+            "total_tokens": 62
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 349,
+            "completion_tokens": 92,
+            "total_tokens": 441
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 301,
+            "prompt_tokens": 31,
+            "completion_tokens": 0,
+            "total_tokens": 31,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 392,
+            "prompt_tokens": 31,
+            "completion_tokens": 0,
+            "total_tokens": 31,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 388,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 5886,
+            "prompt_tokens": 595,
+            "completion_tokens": 249,
+            "total_tokens": 844,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 2110,
+            "prompt_tokens": 349,
+            "completion_tokens": 92,
+            "total_tokens": 441
+          }
+        ],
+        "answer": "\n结论：当使用 `uvicorn` 直接运行脚本时，Python 会将内部变量 `__name__` 设置为 `\"__main__\"`，从而执行脚本中的特定代码块；而当你从其他文件导入该脚本时，`__name__` 不会被设置为 `\"__main__\"`，因此不会执行那些特定代码块。\n\n代码示例：\n在 `myapp.py` 中：\n```Python\nif __name__ == \"__main__\":\n    uvicorn.run(app, host=\"0.0.0.0\", port=8000)\n```\n\n当直接运行 `uv run python myapp.py` 时，`__name__` 被设置为 `\"__main__\"`，因此 `uvicorn.run(app, host=\"0.0.0.0\", port=8000)` 会被执行 [1, 2]。\n\n而在其他文件（如 `importer.py`）中导入 `myapp` 时：\n```Python\nfrom myapp import app\n```\n`__name__` 不会被设置为 `\"__main__\"`，因此 `uvicorn.run(app, host=\"0.0.0.0\", port=8000)` 不会被执行 [3]。"
+      },
+      {
+        "id": "S04",
+        "type": "single",
+        "question": "怎么组合多个表单模型和Form参数？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 1455,
+        "total_ms": 3699,
+        "total_tokens": 1112,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 834,
+            "completion_tokens": 68,
+            "total_tokens": 902
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 26,
+            "completion_tokens": 0,
+            "total_tokens": 26
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 155,
+            "completion_tokens": 29,
+            "total_tokens": 184
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 327,
+            "prompt_tokens": 13,
+            "completion_tokens": 0,
+            "total_tokens": 13,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 288,
+            "prompt_tokens": 13,
+            "completion_tokens": 0,
+            "total_tokens": 13,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 384,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1843,
+            "prompt_tokens": 834,
+            "completion_tokens": 68,
+            "total_tokens": 902,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 779,
+            "prompt_tokens": 155,
+            "completion_tokens": 29,
+            "total_tokens": 184
+          }
+        ],
+        "answer": "\n你可以将多个表单模型与单独的 `Form` 参数组合使用 [1]。每个模型独立验证表单字段 [1]。使用 `extra=\"forbid\"` 时，该模型之外的任何字段都会被拒绝；使用 `extra=\"allow\"` 时，这些字段会作为模型的额外数据被包含进来 [1]。"
+      },
+      {
+        "id": "S05",
+        "type": "single",
+        "question": "如何用 FastAPI 流式传输 SSE？需要设置哪些参数？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 1348,
+        "total_ms": 6527,
+        "total_tokens": 1173,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 587,
+            "completion_tokens": 206,
+            "total_tokens": 793
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 38,
+            "completion_tokens": 0,
+            "total_tokens": 38
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 293,
+            "completion_tokens": 49,
+            "total_tokens": 342
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 259,
+            "prompt_tokens": 19,
+            "completion_tokens": 0,
+            "total_tokens": 19,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 310,
+            "prompt_tokens": 19,
+            "completion_tokens": 0,
+            "total_tokens": 19,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 436,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 4104,
+            "prompt_tokens": 587,
+            "completion_tokens": 206,
+            "total_tokens": 793,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1338,
+            "prompt_tokens": 293,
+            "completion_tokens": 49,
+            "total_tokens": 342
+          }
+        ],
+        "answer": "\n要在 FastAPI 中流式传输 SSE，需要在路径操作函数中使用 `yield`，并设置 `response_class=EventSourceResponse` [1]。每个被 `yield` 的项会被编码为 JSON，并放入 SSE 事件的 `data:` 字段发送 [1]。\n\n对于异步路径操作函数，返回类型应声明为 `AsyncIterable[Item]` [1]。对于非异步路径操作函数，返回类型应为 `Iterable[Item]` [3]。\n\n示例代码：\n```python\nfrom fastapi import FastAPI, EventSourceResponse\nfrom fastapi.sse import EventSourceResponse\n\napp = FastAPI()\n\n@app.get(\"/events\")\nasync def stream_events():\n    for data in get_data():\n        yield {\"data\": data}\n    # 设置响应类为 EventSourceResponse\n    return EventSourceResponse()\n```\n\n如果返回类型声明为 `AsyncIterable[Item]`，FastAPI 将使用 Pydantic 对数据进行校验、文档化和序列化 [1]。"
+      },
+      {
+        "id": "S06",
+        "type": "single",
+        "question": "怎么让查询参数变成必填的？不设默认值行吗？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 1596,
+        "total_ms": 4081,
+        "total_tokens": 1259,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 969,
+            "completion_tokens": 63,
+            "total_tokens": 1032
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 40,
+            "completion_tokens": 0,
+            "total_tokens": 40
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 156,
+            "completion_tokens": 31,
+            "total_tokens": 187
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 282,
+            "prompt_tokens": 20,
+            "completion_tokens": 0,
+            "total_tokens": 20,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 322,
+            "prompt_tokens": 20,
+            "completion_tokens": 0,
+            "total_tokens": 20,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 463,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1602,
+            "prompt_tokens": 969,
+            "completion_tokens": 63,
+            "total_tokens": 1032,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1335,
+            "prompt_tokens": 156,
+            "completion_tokens": 31,
+            "total_tokens": 187
+          }
+        ],
+        "answer": "\n是的，不设默认值可以让查询参数变成必填的 [2]。例如：\n\n```Python\nq: str\n```\n\n而不是：\n\n```Python\nq: str | None = None\n```\n\n使用 `Query` 时，同样只需不声明默认值即可让参数必填 [1]。"
+      },
+      {
+        "id": "S07",
+        "type": "single",
+        "question": "怎么用 docstring 写路径操作的描述？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 1429,
+        "total_ms": 6069,
+        "total_tokens": 909,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 477,
+            "completion_tokens": 146,
+            "total_tokens": 623
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 28,
+            "completion_tokens": 0,
+            "total_tokens": 28
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 232,
+            "completion_tokens": 26,
+            "total_tokens": 258
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 337,
+            "prompt_tokens": 14,
+            "completion_tokens": 0,
+            "total_tokens": 14,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 288,
+            "prompt_tokens": 14,
+            "completion_tokens": 0,
+            "total_tokens": 14,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 425,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 4190,
+            "prompt_tokens": 477,
+            "completion_tokens": 146,
+            "total_tokens": 623,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 738,
+            "prompt_tokens": 232,
+            "completion_tokens": 26,
+            "total_tokens": 258
+          }
+        ],
+        "answer": "\n使用文档字符串（docstring）可以声明路径操作的描述。描述内容如果比较长且占用多行时，可以在函数的文档字符串中声明，FastAPI 会从中读取 [1]。文档字符串支持 Markdown，能正确解析和显示 Markdown 的内容，但要注意文档字符串的缩进 [1]。\n\n示例代码：\n```python\ndef my_endpoint():\n    \"\"\"\n    这是路径操作的详细描述。\n    可以使用多行来详细说明。\n    \n    支持 **Markdown** 格式。\n    \"\"\"\n    pass\n```\n\n也可以使用 `description` 参数来添加描述 [2]：\n```python\n@app.get(\"/items\", description=\"这是路径操作的描述\")\ndef read_items():\n    pass\n```"
+      },
+      {
+        "id": "S08",
+        "type": "single",
+        "question": "如何在 FastAPI 中使用子模型作为请求体的属性类型？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 1340,
+        "total_ms": 8846,
+        "total_tokens": 1571,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 895,
+            "completion_tokens": 271,
+            "total_tokens": 1166
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 38,
+            "completion_tokens": 0,
+            "total_tokens": 38
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 313,
+            "completion_tokens": 54,
+            "total_tokens": 367
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 233,
+            "prompt_tokens": 19,
+            "completion_tokens": 0,
+            "total_tokens": 19,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 254,
+            "prompt_tokens": 19,
+            "completion_tokens": 0,
+            "total_tokens": 19,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 404,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 6524,
+            "prompt_tokens": 895,
+            "completion_tokens": 271,
+            "total_tokens": 1166,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1335,
+            "prompt_tokens": 313,
+            "completion_tokens": 54,
+            "total_tokens": 367
+          }
+        ],
+        "answer": "\n在 FastAPI 中，可以使用子模型作为请求体的属性类型。具体做法是声明一个 Pydantic 模型，并将其用作属性的类型。这样，FastAPI 将期望请求体包含与该模型相对应的数据，并提供数据转换、数据校验、自动生成文档等功能 [1]。\n\n例如，可以定义一个子模型 `Image`，并将其用作另一个模型中的属性类型：\n\n```python\nfrom pydantic import BaseModel\n\nclass Image(BaseModel):\n    url: str\n    name: str\n\nclass Item(BaseModel):\n    name: str\n    description: str\n    price: float\n    tax: float\n    tags: list\n    image: Image\n```\n\n这样，FastAPI 将期望请求体包含类似于以下内容的 JSON 数据：\n\n```JSON\n{\n    \"name\": \"Foo\",\n    \"description\": \"The pretender\",\n    \"price\": 42.0,\n    \"tax\": 3.2,\n    \"tags\": [\"rock\", \"metal\", \"bar\"],\n    \"image\": {\n        \"url\": \"http://example.com/baz.jpg\",\n        \"name\": \"The Foo live\"\n    }\n}\n```\n\n通过这种方式，你可以利用 FastAPI 提供的编辑器支持、数据转换、数据校验和自动生成文档等功能 [1]。"
+      },
+      {
+        "id": "S09",
+        "type": "single",
+        "question": "用 Form 定义表单参数时，怎么确保字段是表单形式而不是 JSON？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 2020,
+        "total_ms": 3481,
+        "total_tokens": 1376,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 1113,
+            "completion_tokens": 42,
+            "total_tokens": 1155
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 48,
+            "completion_tokens": 0,
+            "total_tokens": 48
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 137,
+            "completion_tokens": 36,
+            "total_tokens": 173
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 294,
+            "prompt_tokens": 24,
+            "completion_tokens": 0,
+            "total_tokens": 24,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 264,
+            "prompt_tokens": 24,
+            "completion_tokens": 0,
+            "total_tokens": 24,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 396,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1450,
+            "prompt_tokens": 1113,
+            "completion_tokens": 42,
+            "total_tokens": 1155,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 975,
+            "prompt_tokens": 137,
+            "completion_tokens": 36,
+            "total_tokens": 173
+          }
+        ],
+        "answer": "\n要确保字段是表单形式而不是 JSON，必须显式使用 `Form` 来声明表单请求体，否则这些参数会被当作查询参数或请求体（JSON）参数 [1]。"
+      },
+      {
+        "id": "S10",
+        "type": "single",
+        "question": "FastAPI 启动后默认监听哪个端口？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 1578,
+        "total_ms": 2394,
+        "total_tokens": 1274,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 1121,
+            "completion_tokens": 7,
+            "total_tokens": 1128
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 30,
+            "completion_tokens": 0,
+            "total_tokens": 30
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 95,
+            "completion_tokens": 21,
+            "total_tokens": 116
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 267,
+            "prompt_tokens": 15,
+            "completion_tokens": 0,
+            "total_tokens": 15,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 292,
+            "prompt_tokens": 15,
+            "completion_tokens": 0,
+            "total_tokens": 15,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 437,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 676,
+            "prompt_tokens": 1121,
+            "completion_tokens": 7,
+            "total_tokens": 1128,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 644,
+            "prompt_tokens": 95,
+            "completion_tokens": 21,
+            "total_tokens": 116
+          }
+        ],
+        "answer": "\n根据现有资料无法回答。"
+      },
+      {
+        "id": "S11",
+        "type": "single",
+        "question": "类作为依赖项时，为什么能被调用？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 1330,
+        "total_ms": 3722,
+        "total_tokens": 1051,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 744,
+            "completion_tokens": 74,
+            "total_tokens": 818
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 30,
+            "completion_tokens": 0,
+            "total_tokens": 30
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 162,
+            "completion_tokens": 41,
+            "total_tokens": 203
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 282,
+            "prompt_tokens": 15,
+            "completion_tokens": 0,
+            "total_tokens": 15,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 265,
+            "prompt_tokens": 15,
+            "completion_tokens": 0,
+            "total_tokens": 15,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 404,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1610,
+            "prompt_tokens": 744,
+            "completion_tokens": 74,
+            "total_tokens": 818,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1083,
+            "prompt_tokens": 162,
+            "completion_tokens": 41,
+            "total_tokens": 203
+          }
+        ],
+        "answer": "\n类作为依赖项时能被调用，因为 Python 类是 **可调用对象** [1]。FastAPI 检查依赖项是否为 \"可调用对象\"（包括函数、类等）并分析其参数 [1]。通过调用类的 `__init__` 方法，可以创建类的实例，并将参数传递给该方法 [1]。"
+      },
+      {
+        "id": "S12",
+        "type": "single",
+        "question": "怎么用 Query 校验查询参数 q 的长度不超过 50？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 1431,
+        "total_ms": 4320,
+        "total_tokens": 1245,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 877,
+            "completion_tokens": 102,
+            "total_tokens": 979
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 40,
+            "completion_tokens": 0,
+            "total_tokens": 40
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 193,
+            "completion_tokens": 33,
+            "total_tokens": 226
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 283,
+            "prompt_tokens": 20,
+            "completion_tokens": 0,
+            "total_tokens": 20,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 281,
+            "prompt_tokens": 20,
+            "completion_tokens": 0,
+            "total_tokens": 20,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 474,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 2185,
+            "prompt_tokens": 877,
+            "completion_tokens": 102,
+            "total_tokens": 979,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1012,
+            "prompt_tokens": 193,
+            "completion_tokens": 33,
+            "total_tokens": 226
+          }
+        ],
+        "answer": "\n结论：使用 `Query(max_length=50)` 来校验查询参数 `q` 的长度不超过 50 个字符 [1, 2]。\n\n代码示例：\n```Python\nfrom typing import Annotated\n\nq: Annotated[str, Query(max_length=50)] = Query(max_length=50)\n```\n\n或者使用旧的方式（早于 0.95.0 版本）：\n```Python\nq: str | None = Query(default=None, max_length=50)\n```"
+      },
+      {
+        "id": "S13",
+        "type": "single",
+        "question": "怎么禁止接收额外的 Header？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 1533,
+        "total_ms": 3276,
+        "total_tokens": 804,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 588,
+            "completion_tokens": 39,
+            "total_tokens": 627
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 22,
+            "completion_tokens": 0,
+            "total_tokens": 22
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 122,
+            "completion_tokens": 33,
+            "total_tokens": 155
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 329,
+            "prompt_tokens": 11,
+            "completion_tokens": 0,
+            "total_tokens": 11,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 304,
+            "prompt_tokens": 11,
+            "completion_tokens": 0,
+            "total_tokens": 11,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 430,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1158,
+            "prompt_tokens": 588,
+            "completion_tokens": 39,
+            "total_tokens": 627,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 944,
+            "prompt_tokens": 122,
+            "completion_tokens": 33,
+            "total_tokens": 155
+          }
+        ],
+        "answer": "\n可以使用 Pydantic 的模型配置来禁止（`forbid`）任何额外的（`extra`）字段。如果客户尝试发送额外的 headers，他们将收到错误响应 [1]。"
+      },
+      {
+        "id": "S14",
+        "type": "single",
+        "question": "在路径操作装饰器里加 dependencies 有什么用？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 1545,
+        "total_ms": 5916,
+        "total_tokens": 1134,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 633,
+            "completion_tokens": 172,
+            "total_tokens": 805
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 30,
+            "completion_tokens": 0,
+            "total_tokens": 30
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 261,
+            "completion_tokens": 38,
+            "total_tokens": 299
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 289,
+            "prompt_tokens": 15,
+            "completion_tokens": 0,
+            "total_tokens": 15,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 261,
+            "prompt_tokens": 15,
+            "completion_tokens": 0,
+            "total_tokens": 15,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 395,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 3724,
+            "prompt_tokens": 633,
+            "completion_tokens": 172,
+            "total_tokens": 805,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1163,
+            "prompt_tokens": 261,
+            "completion_tokens": 38,
+            "total_tokens": 299
+          }
+        ],
+        "answer": "\n在路径操作装饰器里添加 `dependencies` 参数有以下作用：\n\n1. **执行依赖项但不传递值**：路径操作装饰器依赖项的执行或解析方式和普通依赖项一样，但它们的值不会传递给路径操作函数 [1]。\n2. **避免编辑器报错**：使用 `dependencies` 参数可以确保在执行依赖项的同时，避免编辑器/工具报错，并且避免开发新人误会代码中包含无用的未使用参数 [1]。\n\n示例代码：\n```python\nfrom fastapi import Depends, FastAPI\n\napp = FastAPI()\n\ndef my_dependency():\n    # 执行一些操作，但不返回值\n    pass\n\n@app.get(\"/items/\")\nasync def read_items(dependencies=Depends(my_dependency)):\n    return {\"message\": \"Dependency executed but value not passed\"}\n```"
+      },
+      {
+        "id": "S15",
+        "type": "single",
+        "question": "多个中间件的执行顺序是怎样的？先加的先执行吗？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 1386,
+        "total_ms": 4574,
+        "total_tokens": 1236,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 818,
+            "completion_tokens": 130,
+            "total_tokens": 948
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 40,
+            "completion_tokens": 0,
+            "total_tokens": 40
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 221,
+            "completion_tokens": 27,
+            "total_tokens": 248
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 278,
+            "prompt_tokens": 20,
+            "completion_tokens": 0,
+            "total_tokens": 20,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 303,
+            "prompt_tokens": 20,
+            "completion_tokens": 0,
+            "total_tokens": 20,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 412,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 2583,
+            "prompt_tokens": 818,
+            "completion_tokens": 130,
+            "total_tokens": 948,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 916,
+            "prompt_tokens": 221,
+            "completion_tokens": 27,
+            "total_tokens": 248
+          }
+        ],
+        "answer": "\n多个中间件的执行顺序是栈式结构，最后添加的中间件是“最外层”的，最先添加的是“最内层”的 [1]。\n\n在请求路径上，最外层的中间件先运行 [1]。例如：\n\n```Python\napp.add_middleware(MiddlewareA)\napp.add_middleware(MiddlewareB)\n```\n\n这会产生如下执行顺序：\n\n* **请求**：MiddlewareB → MiddlewareA → 路由\n* **响应**：路由 → MiddlewareA → MiddlewareB\n\n所以，并非先加的先执行，而是后添加的中间件先执行 [1]。"
+      },
+      {
+        "id": "S16",
+        "type": "single",
+        "question": "FastAPI 返回 201 状态码时，是不是要返回响应体？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 1440,
+        "total_ms": 4122,
+        "total_tokens": 1336,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 1064,
+            "completion_tokens": 53,
+            "total_tokens": 1117
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 36,
+            "completion_tokens": 0,
+            "total_tokens": 36
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 147,
+            "completion_tokens": 36,
+            "total_tokens": 183
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 333,
+            "prompt_tokens": 18,
+            "completion_tokens": 0,
+            "total_tokens": 18,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 330,
+            "prompt_tokens": 18,
+            "completion_tokens": 0,
+            "total_tokens": 18,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 405,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1256,
+            "prompt_tokens": 1064,
+            "completion_tokens": 53,
+            "total_tokens": 1117,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1705,
+            "prompt_tokens": 147,
+            "completion_tokens": 36,
+            "total_tokens": 183
+          }
+        ],
+        "answer": "\nFastAPI 返回 201 状态码时，不需要返回响应体。根据参考资料[1]，`201` 表示“已创建”，通常在数据库中创建新记录后使用，并且这类状态码的响应不能包含响应体 [1]。"
+      },
+      {
+        "id": "S17",
+        "type": "single",
+        "question": "如何在 Pydantic 模型中添加请求示例数据到 JSON Schema？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 1558,
+        "total_ms": 5452,
+        "total_tokens": 1205,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 750,
+            "completion_tokens": 136,
+            "total_tokens": 886
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 44,
+            "completion_tokens": 0,
+            "total_tokens": 44
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 229,
+            "completion_tokens": 46,
+            "total_tokens": 275
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 344,
+            "prompt_tokens": 22,
+            "completion_tokens": 0,
+            "total_tokens": 22,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 294,
+            "prompt_tokens": 22,
+            "completion_tokens": 0,
+            "total_tokens": 22,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 432,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 3045,
+            "prompt_tokens": 750,
+            "completion_tokens": 136,
+            "total_tokens": 886,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1232,
+            "prompt_tokens": 229,
+            "completion_tokens": 46,
+            "total_tokens": 275
+          }
+        ],
+        "answer": "\n在 Pydantic 模型中添加请求示例数据到 JSON Schema 的方法有两种：\n\n1. 使用 `Field` 的 `examples` 参数：\n   ```python\n   class MyModel(BaseModel):\n       my_field: str = Field(examples=[\"example value\"])\n   ```\n\n2. 使用 `model_config` 的 `json_schema_extra` 参数：\n   ```python\n   class MyModel(BaseModel):\n       my_field: str\n\n       class Config:\n           json_schema_extra = {\"examples\": [{\"my_field\": \"example value\"}]}\n   ```\n\n这些示例会被添加到生成的 JSON Schema 中，并在 API 文档中使用 [1, 2]。"
+      },
+      {
+        "id": "S18",
+        "type": "single",
+        "question": "为什么 `/users/me` 必须在 `/users/{user_id}` 前面定义？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 1565,
+        "total_ms": 4453,
+        "total_tokens": 1350,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 1004,
+            "completion_tokens": 71,
+            "total_tokens": 1075
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 58,
+            "completion_tokens": 0,
+            "total_tokens": 58
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 169,
+            "completion_tokens": 48,
+            "total_tokens": 217
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 267,
+            "prompt_tokens": 29,
+            "completion_tokens": 0,
+            "total_tokens": 29,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 416,
+            "prompt_tokens": 29,
+            "completion_tokens": 0,
+            "total_tokens": 29,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 399,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1954,
+            "prompt_tokens": 1004,
+            "completion_tokens": 71,
+            "total_tokens": 1075,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1335,
+            "prompt_tokens": 169,
+            "completion_tokens": 48,
+            "total_tokens": 217
+          }
+        ],
+        "answer": "\n结论：`/users/me` 必须在 `/users/{user_id}` 前面定义，因为路径操作是按顺序依次运行的。如果顺序错误，`/users/{user_id}` 将会匹配 `/users/me`，FastAPI 会认为正在接收值为 `\"me\"` 的 `user_id` 参数 [1]。"
+      },
+      {
+        "id": "S19",
+        "type": "single",
+        "question": "如果 orjson 或 ujson 安装失败，import fastapi.responses 会报错吗？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 1311,
+        "total_ms": 3255,
+        "total_tokens": 655,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 401,
+            "completion_tokens": 40,
+            "total_tokens": 441
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 54,
+            "completion_tokens": 0,
+            "total_tokens": 54
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 135,
+            "completion_tokens": 25,
+            "total_tokens": 160
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 262,
+            "prompt_tokens": 27,
+            "completion_tokens": 0,
+            "total_tokens": 27,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 288,
+            "prompt_tokens": 27,
+            "completion_tokens": 0,
+            "total_tokens": 27,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 411,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1176,
+            "prompt_tokens": 401,
+            "completion_tokens": 40,
+            "total_tokens": 441,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1037,
+            "prompt_tokens": 135,
+            "completion_tokens": 25,
+            "total_tokens": 160
+          }
+        ],
+        "answer": "\n是的，如果 `orjson` 或 `ujson` 安装失败（特别是无法加载其二进制扩展或平台依赖），`import fastapi.responses` 会报错 [1]。"
+      },
+      {
+        "id": "S20",
+        "type": "single",
+        "question": "FastAPI 的 Swagger UI 里，怎么防止 root_path 被注入脚本？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 1519,
+        "total_ms": 3366,
+        "total_tokens": 2063,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 1882,
+            "completion_tokens": 7,
+            "total_tokens": 1889
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 46,
+            "completion_tokens": 0,
+            "total_tokens": 46
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 100,
+            "completion_tokens": 28,
+            "total_tokens": 128
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 300,
+            "prompt_tokens": 23,
+            "completion_tokens": 0,
+            "total_tokens": 23,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 293,
+            "prompt_tokens": 23,
+            "completion_tokens": 0,
+            "total_tokens": 23,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 426,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 580,
+            "prompt_tokens": 1882,
+            "completion_tokens": 7,
+            "total_tokens": 1889,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1686,
+            "prompt_tokens": 100,
+            "completion_tokens": 28,
+            "total_tokens": 128
+          }
+        ],
+        "answer": "\n根据现有资料无法回答。"
+      },
+      {
+        "id": "S21",
+        "type": "single",
+        "question": "怎么保证缓存的准确性和失效机制正确？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 1414,
+        "total_ms": 2456,
+        "total_tokens": 1159,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 1005,
+            "completion_tokens": 7,
+            "total_tokens": 1012
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 30,
+            "completion_tokens": 0,
+            "total_tokens": 30
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 93,
+            "completion_tokens": 24,
+            "total_tokens": 117
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 273,
+            "prompt_tokens": 15,
+            "completion_tokens": 0,
+            "total_tokens": 15,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 343,
+            "prompt_tokens": 15,
+            "completion_tokens": 0,
+            "total_tokens": 15,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 398,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 465,
+            "prompt_tokens": 1005,
+            "completion_tokens": 7,
+            "total_tokens": 1012,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 890,
+            "prompt_tokens": 93,
+            "completion_tokens": 24,
+            "total_tokens": 117
+          }
+        ],
+        "answer": "\n根据现有资料无法回答。"
+      },
+      {
+        "id": "S22",
+        "type": "single",
+        "question": "使用 Pydantic 验证时，如何实现跨字段验证？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 1444,
+        "total_ms": 2399,
+        "total_tokens": 1208,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 1042,
+            "completion_tokens": 7,
+            "total_tokens": 1049
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 36,
+            "completion_tokens": 0,
+            "total_tokens": 36
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 98,
+            "completion_tokens": 25,
+            "total_tokens": 123
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 268,
+            "prompt_tokens": 18,
+            "completion_tokens": 0,
+            "total_tokens": 18,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 287,
+            "prompt_tokens": 18,
+            "completion_tokens": 0,
+            "total_tokens": 18,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 400,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 574,
+            "prompt_tokens": 1042,
+            "completion_tokens": 7,
+            "total_tokens": 1049,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 789,
+            "prompt_tokens": 98,
+            "completion_tokens": 25,
+            "total_tokens": 123
+          }
+        ],
+        "answer": "\n根据现有资料无法回答。"
+      },
+      {
+        "id": "M01",
+        "type": "multi",
+        "question": "这个怎么处理捕获的异常？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 2471,
+        "total_ms": 9344,
+        "total_tokens": 1492,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 820,
+            "completion_tokens": 172,
+            "total_tokens": 992
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 36,
+            "completion_tokens": 0,
+            "total_tokens": 36
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "rewrite": {
+            "calls": 1,
+            "prompt_tokens": 157,
+            "completion_tokens": 17,
+            "total_tokens": 174
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 255,
+            "completion_tokens": 35,
+            "total_tokens": 290
+          }
+        },
+        "calls": [
+          {
+            "stage": "rewrite",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 882,
+            "prompt_tokens": 157,
+            "completion_tokens": 17,
+            "total_tokens": 174
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 395,
+            "prompt_tokens": 18,
+            "completion_tokens": 0,
+            "total_tokens": 18,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 316,
+            "prompt_tokens": 18,
+            "completion_tokens": 0,
+            "total_tokens": 18,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 447,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 5335,
+            "prompt_tokens": 820,
+            "completion_tokens": 172,
+            "total_tokens": 992,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1883,
+            "prompt_tokens": 255,
+            "completion_tokens": 35,
+            "total_tokens": 290
+          }
+        ],
+        "answer": "\n在带有 `yield` 的依赖中捕获异常时，你应该重新抛出另一个 `HTTPException` 或类似异常，而不是简单地忽略它。这样做可以让 FastAPI 正确地处理异常并返回适当的 HTTP 响应给客户端。以下是处理步骤：\n\n1. 使用 `except` 捕获异常。\n2. 使用 `raise` 重新抛出 `HTTPException` 或其他自定义异常。\n\n示例代码：\n```python\ndef dependency():\n    try:\n        # 你的代码逻辑\n        yield \"some data\"\n    except SomeException as e:\n        raise HTTPException(status_code=400, detail=\"Custom error message\")\n```\n\n如果不重新抛出异常，FastAPI 将无法察觉到异常，客户端将收到一个 *HTTP 500 Internal Server Error* 响应，但服务器日志中不会有任何错误信息。"
+      },
+      {
+        "id": "M02",
+        "type": "multi",
+        "question": "它必须包含哪个字段才能正确表示许可证名称？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 3415,
+        "total_ms": 4529,
+        "total_tokens": 1344,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 941,
+            "completion_tokens": 22,
+            "total_tokens": 963
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 48,
+            "completion_tokens": 0,
+            "total_tokens": 48
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "rewrite": {
+            "calls": 1,
+            "prompt_tokens": 175,
+            "completion_tokens": 28,
+            "total_tokens": 203
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 110,
+            "completion_tokens": 20,
+            "total_tokens": 130
+          }
+        },
+        "calls": [
+          {
+            "stage": "rewrite",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1967,
+            "prompt_tokens": 175,
+            "completion_tokens": 28,
+            "total_tokens": 203
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 291,
+            "prompt_tokens": 24,
+            "completion_tokens": 0,
+            "total_tokens": 24,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 277,
+            "prompt_tokens": 24,
+            "completion_tokens": 0,
+            "total_tokens": 24,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 434,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 861,
+            "prompt_tokens": 941,
+            "completion_tokens": 22,
+            "total_tokens": 963,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 611,
+            "prompt_tokens": 110,
+            "completion_tokens": 20,
+            "total_tokens": 130
+          }
+        ],
+        "answer": "\n`license_info` 字段必须包含 `name` 字段才能正确表示许可证名称 [1]。"
+      },
+      {
+        "id": "M03",
+        "type": "multi",
+        "question": "它返回的 HTTP 状态码是多少？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 2081,
+        "total_ms": 4359,
+        "total_tokens": 1784,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 1315,
+            "completion_tokens": 68,
+            "total_tokens": 1383
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 32,
+            "completion_tokens": 0,
+            "total_tokens": 32
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "rewrite": {
+            "calls": 1,
+            "prompt_tokens": 158,
+            "completion_tokens": 17,
+            "total_tokens": 175
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 153,
+            "completion_tokens": 41,
+            "total_tokens": 194
+          }
+        },
+        "calls": [
+          {
+            "stage": "rewrite",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 701,
+            "prompt_tokens": 158,
+            "completion_tokens": 17,
+            "total_tokens": 175
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 284,
+            "prompt_tokens": 16,
+            "completion_tokens": 0,
+            "total_tokens": 16,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 253,
+            "prompt_tokens": 16,
+            "completion_tokens": 0,
+            "total_tokens": 16,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 442,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1549,
+            "prompt_tokens": 1315,
+            "completion_tokens": 68,
+            "total_tokens": 1383,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1047,
+            "prompt_tokens": 153,
+            "completion_tokens": 41,
+            "total_tokens": 194
+          }
+        ],
+        "answer": "\n根据参考资料[1]，当使用 `@app.exception_handler()` 添加自定义异常处理器来处理 `UnicornException` 时，可以指定返回的 HTTP 状态码。例如，在示例中，`unicorn_exception_handler` 处理 `UnicornException` 时返回了 HTTP 状态码 `418`。"
+      },
+      {
+        "id": "M04",
+        "type": "multi",
+        "question": "它在处理请求头时会如何排序？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 2228,
+        "total_ms": 4328,
+        "total_tokens": 1290,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 856,
+            "completion_tokens": 57,
+            "total_tokens": 913
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 26,
+            "completion_tokens": 0,
+            "total_tokens": 26
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "rewrite": {
+            "calls": 1,
+            "prompt_tokens": 169,
+            "completion_tokens": 17,
+            "total_tokens": 186
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 142,
+            "completion_tokens": 23,
+            "total_tokens": 165
+          }
+        },
+        "calls": [
+          {
+            "stage": "rewrite",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 712,
+            "prompt_tokens": 169,
+            "completion_tokens": 17,
+            "total_tokens": 186
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 277,
+            "prompt_tokens": 13,
+            "completion_tokens": 0,
+            "total_tokens": 13,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 327,
+            "prompt_tokens": 13,
+            "completion_tokens": 0,
+            "total_tokens": 13,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 413,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1520,
+            "prompt_tokens": 856,
+            "completion_tokens": 57,
+            "total_tokens": 913,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 999,
+            "prompt_tokens": 142,
+            "completion_tokens": 23,
+            "total_tokens": 165
+          }
+        ],
+        "answer": "\nFastAPI 在处理重复请求头时，会按照请求头出现的顺序来排序和接收它们的值 [1]。例如，如果请求中包含多个 `X-Token` 头，FastAPI 会将它们按顺序存储，并在响应中返回相同的顺序 [1]。"
+      },
+      {
+        "id": "M05",
+        "type": "multi",
+        "question": "它在没有发送任何参数时会是什么值？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 2390,
+        "total_ms": 3558,
+        "total_tokens": 1291,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 867,
+            "completion_tokens": 21,
+            "total_tokens": 888
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 52,
+            "completion_tokens": 0,
+            "total_tokens": 52
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "rewrite": {
+            "calls": 1,
+            "prompt_tokens": 191,
+            "completion_tokens": 27,
+            "total_tokens": 218
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 107,
+            "completion_tokens": 26,
+            "total_tokens": 133
+          }
+        },
+        "calls": [
+          {
+            "stage": "rewrite",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 790,
+            "prompt_tokens": 191,
+            "completion_tokens": 27,
+            "total_tokens": 218
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 284,
+            "prompt_tokens": 26,
+            "completion_tokens": 0,
+            "total_tokens": 26,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 303,
+            "prompt_tokens": 26,
+            "completion_tokens": 0,
+            "total_tokens": 26,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 412,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 897,
+            "prompt_tokens": 867,
+            "completion_tokens": 21,
+            "total_tokens": 888,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 787,
+            "prompt_tokens": 107,
+            "completion_tokens": 26,
+            "total_tokens": 133
+          }
+        ],
+        "answer": "\n如果一个可选的查询参数模型没有发送任何参数，它的值会是 `None` [1]。"
+      },
+      {
+        "id": "M06",
+        "type": "multi",
+        "question": "它会怎么报告测试结果？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 2186,
+        "total_ms": 6430,
+        "total_tokens": 1747,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 1045,
+            "completion_tokens": 204,
+            "total_tokens": 1249
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 18,
+            "completion_tokens": 0,
+            "total_tokens": 18
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "rewrite": {
+            "calls": 1,
+            "prompt_tokens": 153,
+            "completion_tokens": 11,
+            "total_tokens": 164
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 286,
+            "completion_tokens": 30,
+            "total_tokens": 316
+          }
+        },
+        "calls": [
+          {
+            "stage": "rewrite",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 551,
+            "prompt_tokens": 153,
+            "completion_tokens": 11,
+            "total_tokens": 164
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 297,
+            "prompt_tokens": 9,
+            "completion_tokens": 0,
+            "total_tokens": 9,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 328,
+            "prompt_tokens": 9,
+            "completion_tokens": 0,
+            "total_tokens": 9,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 413,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 3920,
+            "prompt_tokens": 1045,
+            "completion_tokens": 204,
+            "total_tokens": 1249,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 826,
+            "prompt_tokens": 286,
+            "completion_tokens": 30,
+            "total_tokens": 316
+          }
+        ],
+        "answer": "\npytest 会自动检测文件和测试，执行测试，然后向你报告结果 [1]。执行测试的示例输出如下：\n\n```console\n$ uv run pytest\n\n================ test session starts ================\nplatform linux -- Python 3.6.9, pytest-5.3.5, py-1.8.1, pluggy-0.13.1\nrootdir: /home/user/code/superawesome-cli/app\nplugins: forked-1.1.3, xdist-1.31.0, cov-2.8.1\ncollected 6 items\n\n---> 100%\n\ntest_main.py <span style=\"color: green; white-space: pre;\">......                            [100%]</span>\n\n<span style=\"color: green;\">================= 1 passed in 0.03s =================</span>\n```\n\n这个输出显示了测试会话的开始信息、收集的测试项数量、每个测试用例的执行结果以及测试的总运行时间。"
+      },
+      {
+        "id": "M07",
+        "type": "multi",
+        "question": "它在响应发出后会执行什么操作？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 2462,
+        "total_ms": 4365,
+        "total_tokens": 1233,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 784,
+            "completion_tokens": 55,
+            "total_tokens": 839
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 42,
+            "completion_tokens": 0,
+            "total_tokens": 42
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "rewrite": {
+            "calls": 1,
+            "prompt_tokens": 161,
+            "completion_tokens": 20,
+            "total_tokens": 181
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 140,
+            "completion_tokens": 31,
+            "total_tokens": 171
+          }
+        },
+        "calls": [
+          {
+            "stage": "rewrite",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 804,
+            "prompt_tokens": 161,
+            "completion_tokens": 20,
+            "total_tokens": 181
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 315,
+            "prompt_tokens": 21,
+            "completion_tokens": 0,
+            "total_tokens": 21,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 275,
+            "prompt_tokens": 21,
+            "completion_tokens": 0,
+            "total_tokens": 21,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 435,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1432,
+            "prompt_tokens": 784,
+            "completion_tokens": 55,
+            "total_tokens": 839,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 990,
+            "prompt_tokens": 140,
+            "completion_tokens": 31,
+            "total_tokens": 171
+          }
+        ],
+        "answer": "\n在FastAPI中，`BackgroundTasks` 在响应发出后会执行后台任务 [1, 3]。例如，可以在请求处理完成后发送电子邮件通知或处理数据 [1]。FastAPI 会将所有后台任务合并并随后在后台运行它们 [3]。"
+      },
+      {
+        "id": "M08",
+        "type": "multi",
+        "question": "它在什么情况下会抛出错误？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 2286,
+        "total_ms": 4735,
+        "total_tokens": 1252,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 801,
+            "completion_tokens": 40,
+            "total_tokens": 841
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 52,
+            "completion_tokens": 0,
+            "total_tokens": 52
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "rewrite": {
+            "calls": 1,
+            "prompt_tokens": 164,
+            "completion_tokens": 24,
+            "total_tokens": 188
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 125,
+            "completion_tokens": 46,
+            "total_tokens": 171
+          }
+        },
+        "calls": [
+          {
+            "stage": "rewrite",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 793,
+            "prompt_tokens": 164,
+            "completion_tokens": 24,
+            "total_tokens": 188
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 286,
+            "prompt_tokens": 26,
+            "completion_tokens": 0,
+            "total_tokens": 26,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 339,
+            "prompt_tokens": 26,
+            "completion_tokens": 0,
+            "total_tokens": 26,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 436,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1427,
+            "prompt_tokens": 801,
+            "completion_tokens": 40,
+            "total_tokens": 841,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1338,
+            "prompt_tokens": 125,
+            "completion_tokens": 46,
+            "total_tokens": 171
+          }
+        ],
+        "answer": "\n当 `FASTAPI_ENV` 环境变量设置为 `development` 时，如果前端构建输出目录缺失，FastAPI 只会显示警告，而不会抛出错误 [1]。"
+      }
+    ],
+    "exact_repeat": [
+      {
+        "id": "S01",
+        "type": "single",
+        "question": "怎么让 FastAPI 允许来自特定端口的跨域请求？",
+        "cached": true,
+        "cache_score": 1.0,
+        "first_token_ms": 0,
+        "total_ms": 331,
+        "total_tokens": 18,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 18,
+            "completion_tokens": 0,
+            "total_tokens": 18
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 293,
+            "prompt_tokens": 18,
+            "completion_tokens": 0,
+            "total_tokens": 18,
+            "items": 1
+          }
+        ],
+        "answer": "\n要让 FastAPI 允许来自特定端口的跨域请求，你需要配置 `CORSMiddleware` 的 `allow_origins` 参数，指定允许的源列表，包括特定端口的 URL。例如，如果你要允许来自 `http://localhost:3000` 的跨域请求，可以这样配置：\n\n```python\nfrom fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\n\napp = FastAPI()\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"http://localhost:3000\"],  # 允许来自 http://localhost:3000 的跨域请求\n    allow_credentials=True,\n    allow_methods=[\"*\"],  # 允许所有 HTTP 方法\n    allow_headers=[\"*\"],  # 允许所有 HTTP 请求头\n)\n```\n\n[1]"
+      },
+      {
+        "id": "S02",
+        "type": "single",
+        "question": "我能不能在请求体里同时用 Body 和 Query 参数？",
+        "cached": true,
+        "cache_score": 1.0,
+        "first_token_ms": 0,
+        "total_ms": 318,
+        "total_tokens": 18,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 18,
+            "completion_tokens": 0,
+            "total_tokens": 18
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 287,
+            "prompt_tokens": 18,
+            "completion_tokens": 0,
+            "total_tokens": 18,
+            "items": 1
+          }
+        ],
+        "answer": "\n可以。你可以同时使用 `Body` 和 `Query` 参数 [1, 2, 3]。FastAPI 会根据参数的默认值 `= None` 来判断 `Body` 参数是否可选 [1, 3]。例如：\n\n```Python\nfrom fastapi import FastAPI, Query\n\napp = FastAPI()\n\n@app.post(\"/items/\")\nasync def create_item(item: str = Body(None), q: str | None = Query(None)):\n    return {\"item\": item, \"q\": q}\n```\n\n在这个例子中，`item` 是一个可选的 `Body` 参数，而 `q` 是一个可选的 `Query` 参数 [1, 2, 3]。"
+      },
+      {
+        "id": "S03",
+        "type": "single",
+        "question": "为什么用 uvicorn 运行脚本时 __name__ 是 '__main__'，但导入就不行？",
+        "cached": true,
+        "cache_score": 1.0,
+        "first_token_ms": 0,
+        "total_ms": 335,
+        "total_tokens": 31,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 31,
+            "completion_tokens": 0,
+            "total_tokens": 31
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 295,
+            "prompt_tokens": 31,
+            "completion_tokens": 0,
+            "total_tokens": 31,
+            "items": 1
+          }
+        ],
+        "answer": "\n结论：当使用 `uvicorn` 直接运行脚本时，Python 会将内部变量 `__name__` 设置为 `\"__main__\"`，从而执行脚本中的特定代码块；而当你从其他文件导入该脚本时，`__name__` 不会被设置为 `\"__main__\"`，因此不会执行那些特定代码块。\n\n代码示例：\n在 `myapp.py` 中：\n```Python\nif __name__ == \"__main__\":\n    uvicorn.run(app, host=\"0.0.0.0\", port=8000)\n```\n\n当直接运行 `uv run python myapp.py` 时，`__name__` 被设置为 `\"__main__\"`，因此 `uvicorn.run(app, host=\"0.0.0.0\", port=8000)` 会被执行 [1, 2]。\n\n而在其他文件（如 `importer.py`）中导入 `myapp` 时：\n```Python\nfrom myapp import app\n```\n`__name__` 不会被设置为 `\"__main__\"`，因此 `uvicorn.run(app, host=\"0.0.0.0\", port=8000)` 不会被执行 [3]。"
+      },
+      {
+        "id": "S04",
+        "type": "single",
+        "question": "怎么组合多个表单模型和Form参数？",
+        "cached": true,
+        "cache_score": 1.0,
+        "first_token_ms": 0,
+        "total_ms": 322,
+        "total_tokens": 13,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 13,
+            "completion_tokens": 0,
+            "total_tokens": 13
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 282,
+            "prompt_tokens": 13,
+            "completion_tokens": 0,
+            "total_tokens": 13,
+            "items": 1
+          }
+        ],
+        "answer": "\n你可以将多个表单模型与单独的 `Form` 参数组合使用 [1]。每个模型独立验证表单字段 [1]。使用 `extra=\"forbid\"` 时，该模型之外的任何字段都会被拒绝；使用 `extra=\"allow\"` 时，这些字段会作为模型的额外数据被包含进来 [1]。"
+      },
+      {
+        "id": "S05",
+        "type": "single",
+        "question": "如何用 FastAPI 流式传输 SSE？需要设置哪些参数？",
+        "cached": true,
+        "cache_score": 1.0,
+        "first_token_ms": 0,
+        "total_ms": 344,
+        "total_tokens": 19,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 19,
+            "completion_tokens": 0,
+            "total_tokens": 19
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 309,
+            "prompt_tokens": 19,
+            "completion_tokens": 0,
+            "total_tokens": 19,
+            "items": 1
+          }
+        ],
+        "answer": "\n要在 FastAPI 中流式传输 SSE，需要在路径操作函数中使用 `yield`，并设置 `response_class=EventSourceResponse` [1]。每个被 `yield` 的项会被编码为 JSON，并放入 SSE 事件的 `data:` 字段发送 [1]。\n\n对于异步路径操作函数，返回类型应声明为 `AsyncIterable[Item]` [1]。对于非异步路径操作函数，返回类型应为 `Iterable[Item]` [3]。\n\n示例代码：\n```python\nfrom fastapi import FastAPI, EventSourceResponse\nfrom fastapi.sse import EventSourceResponse\n\napp = FastAPI()\n\n@app.get(\"/events\")\nasync def stream_events():\n    for data in get_data():\n        yield {\"data\": data}\n    # 设置响应类为 EventSourceResponse\n    return EventSourceResponse()\n```\n\n如果返回类型声明为 `AsyncIterable[Item]`，FastAPI 将使用 Pydantic 对数据进行校验、文档化和序列化 [1]。"
+      },
+      {
+        "id": "S06",
+        "type": "single",
+        "question": "怎么让查询参数变成必填的？不设默认值行吗？",
+        "cached": true,
+        "cache_score": 1.0,
+        "first_token_ms": 0,
+        "total_ms": 301,
+        "total_tokens": 20,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 20,
+            "completion_tokens": 0,
+            "total_tokens": 20
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 264,
+            "prompt_tokens": 20,
+            "completion_tokens": 0,
+            "total_tokens": 20,
+            "items": 1
+          }
+        ],
+        "answer": "\n是的，不设默认值可以让查询参数变成必填的 [2]。例如：\n\n```Python\nq: str\n```\n\n而不是：\n\n```Python\nq: str | None = None\n```\n\n使用 `Query` 时，同样只需不声明默认值即可让参数必填 [1]。"
+      },
+      {
+        "id": "S07",
+        "type": "single",
+        "question": "怎么用 docstring 写路径操作的描述？",
+        "cached": true,
+        "cache_score": 1.0,
+        "first_token_ms": 0,
+        "total_ms": 348,
+        "total_tokens": 14,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 14,
+            "completion_tokens": 0,
+            "total_tokens": 14
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 315,
+            "prompt_tokens": 14,
+            "completion_tokens": 0,
+            "total_tokens": 14,
+            "items": 1
+          }
+        ],
+        "answer": "\n使用文档字符串（docstring）可以声明路径操作的描述。描述内容如果比较长且占用多行时，可以在函数的文档字符串中声明，FastAPI 会从中读取 [1]。文档字符串支持 Markdown，能正确解析和显示 Markdown 的内容，但要注意文档字符串的缩进 [1]。\n\n示例代码：\n```python\ndef my_endpoint():\n    \"\"\"\n    这是路径操作的详细描述。\n    可以使用多行来详细说明。\n    \n    支持 **Markdown** 格式。\n    \"\"\"\n    pass\n```\n\n也可以使用 `description` 参数来添加描述 [2]：\n```python\n@app.get(\"/items\", description=\"这是路径操作的描述\")\ndef read_items():\n    pass\n```"
+      },
+      {
+        "id": "S08",
+        "type": "single",
+        "question": "如何在 FastAPI 中使用子模型作为请求体的属性类型？",
+        "cached": true,
+        "cache_score": 1.0,
+        "first_token_ms": 0,
+        "total_ms": 297,
+        "total_tokens": 19,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 19,
+            "completion_tokens": 0,
+            "total_tokens": 19
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 259,
+            "prompt_tokens": 19,
+            "completion_tokens": 0,
+            "total_tokens": 19,
+            "items": 1
+          }
+        ],
+        "answer": "\n在 FastAPI 中，可以使用子模型作为请求体的属性类型。具体做法是声明一个 Pydantic 模型，并将其用作属性的类型。这样，FastAPI 将期望请求体包含与该模型相对应的数据，并提供数据转换、数据校验、自动生成文档等功能 [1]。\n\n例如，可以定义一个子模型 `Image`，并将其用作另一个模型中的属性类型：\n\n```python\nfrom pydantic import BaseModel\n\nclass Image(BaseModel):\n    url: str\n    name: str\n\nclass Item(BaseModel):\n    name: str\n    description: str\n    price: float\n    tax: float\n    tags: list\n    image: Image\n```\n\n这样，FastAPI 将期望请求体包含类似于以下内容的 JSON 数据：\n\n```JSON\n{\n    \"name\": \"Foo\",\n    \"description\": \"The pretender\",\n    \"price\": 42.0,\n    \"tax\": 3.2,\n    \"tags\": [\"rock\", \"metal\", \"bar\"],\n    \"image\": {\n        \"url\": \"http://example.com/baz.jpg\",\n        \"name\": \"The Foo live\"\n    }\n}\n```\n\n通过这种方式，你可以利用 FastAPI 提供的编辑器支持、数据转换、数据校验和自动生成文档等功能 [1]。"
+      },
+      {
+        "id": "S09",
+        "type": "single",
+        "question": "用 Form 定义表单参数时，怎么确保字段是表单形式而不是 JSON？",
+        "cached": true,
+        "cache_score": 1.0,
+        "first_token_ms": 0,
+        "total_ms": 265,
+        "total_tokens": 24,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 24,
+            "completion_tokens": 0,
+            "total_tokens": 24
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 239,
+            "prompt_tokens": 24,
+            "completion_tokens": 0,
+            "total_tokens": 24,
+            "items": 1
+          }
+        ],
+        "answer": "\n要确保字段是表单形式而不是 JSON，必须显式使用 `Form` 来声明表单请求体，否则这些参数会被当作查询参数或请求体（JSON）参数 [1]。"
+      },
+      {
+        "id": "S10",
+        "type": "single",
+        "question": "FastAPI 启动后默认监听哪个端口？",
+        "cached": true,
+        "cache_score": 1.0,
+        "first_token_ms": 0,
+        "total_ms": 362,
+        "total_tokens": 15,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 15,
+            "completion_tokens": 0,
+            "total_tokens": 15
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 327,
+            "prompt_tokens": 15,
+            "completion_tokens": 0,
+            "total_tokens": 15,
+            "items": 1
+          }
+        ],
+        "answer": "\n根据现有资料无法回答。"
+      },
+      {
+        "id": "S11",
+        "type": "single",
+        "question": "类作为依赖项时，为什么能被调用？",
+        "cached": true,
+        "cache_score": 1.0,
+        "first_token_ms": 0,
+        "total_ms": 363,
+        "total_tokens": 15,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 15,
+            "completion_tokens": 0,
+            "total_tokens": 15
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 326,
+            "prompt_tokens": 15,
+            "completion_tokens": 0,
+            "total_tokens": 15,
+            "items": 1
+          }
+        ],
+        "answer": "\n类作为依赖项时能被调用，因为 Python 类是 **可调用对象** [1]。FastAPI 检查依赖项是否为 \"可调用对象\"（包括函数、类等）并分析其参数 [1]。通过调用类的 `__init__` 方法，可以创建类的实例，并将参数传递给该方法 [1]。"
+      },
+      {
+        "id": "S12",
+        "type": "single",
+        "question": "怎么用 Query 校验查询参数 q 的长度不超过 50？",
+        "cached": true,
+        "cache_score": 1.0,
+        "first_token_ms": 0,
+        "total_ms": 343,
+        "total_tokens": 20,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 20,
+            "completion_tokens": 0,
+            "total_tokens": 20
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 316,
+            "prompt_tokens": 20,
+            "completion_tokens": 0,
+            "total_tokens": 20,
+            "items": 1
+          }
+        ],
+        "answer": "\n结论：使用 `Query(max_length=50)` 来校验查询参数 `q` 的长度不超过 50 个字符 [1, 2]。\n\n代码示例：\n```Python\nfrom typing import Annotated\n\nq: Annotated[str, Query(max_length=50)] = Query(max_length=50)\n```\n\n或者使用旧的方式（早于 0.95.0 版本）：\n```Python\nq: str | None = Query(default=None, max_length=50)\n```"
+      },
+      {
+        "id": "S13",
+        "type": "single",
+        "question": "怎么禁止接收额外的 Header？",
+        "cached": true,
+        "cache_score": 1.0,
+        "first_token_ms": 0,
+        "total_ms": 322,
+        "total_tokens": 11,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 11,
+            "completion_tokens": 0,
+            "total_tokens": 11
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 283,
+            "prompt_tokens": 11,
+            "completion_tokens": 0,
+            "total_tokens": 11,
+            "items": 1
+          }
+        ],
+        "answer": "\n可以使用 Pydantic 的模型配置来禁止（`forbid`）任何额外的（`extra`）字段。如果客户尝试发送额外的 headers，他们将收到错误响应 [1]。"
+      },
+      {
+        "id": "S14",
+        "type": "single",
+        "question": "在路径操作装饰器里加 dependencies 有什么用？",
+        "cached": true,
+        "cache_score": 1.0,
+        "first_token_ms": 0,
+        "total_ms": 364,
+        "total_tokens": 15,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 15,
+            "completion_tokens": 0,
+            "total_tokens": 15
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 327,
+            "prompt_tokens": 15,
+            "completion_tokens": 0,
+            "total_tokens": 15,
+            "items": 1
+          }
+        ],
+        "answer": "\n在路径操作装饰器里添加 `dependencies` 参数有以下作用：\n\n1. **执行依赖项但不传递值**：路径操作装饰器依赖项的执行或解析方式和普通依赖项一样，但它们的值不会传递给路径操作函数 [1]。\n2. **避免编辑器报错**：使用 `dependencies` 参数可以确保在执行依赖项的同时，避免编辑器/工具报错，并且避免开发新人误会代码中包含无用的未使用参数 [1]。\n\n示例代码：\n```python\nfrom fastapi import Depends, FastAPI\n\napp = FastAPI()\n\ndef my_dependency():\n    # 执行一些操作，但不返回值\n    pass\n\n@app.get(\"/items/\")\nasync def read_items(dependencies=Depends(my_dependency)):\n    return {\"message\": \"Dependency executed but value not passed\"}\n```"
+      },
+      {
+        "id": "S15",
+        "type": "single",
+        "question": "多个中间件的执行顺序是怎样的？先加的先执行吗？",
+        "cached": true,
+        "cache_score": 1.0,
+        "first_token_ms": 0,
+        "total_ms": 427,
+        "total_tokens": 20,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 20,
+            "completion_tokens": 0,
+            "total_tokens": 20
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 398,
+            "prompt_tokens": 20,
+            "completion_tokens": 0,
+            "total_tokens": 20,
+            "items": 1
+          }
+        ],
+        "answer": "\n多个中间件的执行顺序是栈式结构，最后添加的中间件是“最外层”的，最先添加的是“最内层”的 [1]。\n\n在请求路径上，最外层的中间件先运行 [1]。例如：\n\n```Python\napp.add_middleware(MiddlewareA)\napp.add_middleware(MiddlewareB)\n```\n\n这会产生如下执行顺序：\n\n* **请求**：MiddlewareB → MiddlewareA → 路由\n* **响应**：路由 → MiddlewareA → MiddlewareB\n\n所以，并非先加的先执行，而是后添加的中间件先执行 [1]。"
+      },
+      {
+        "id": "S16",
+        "type": "single",
+        "question": "FastAPI 返回 201 状态码时，是不是要返回响应体？",
+        "cached": true,
+        "cache_score": 1.0,
+        "first_token_ms": 0,
+        "total_ms": 353,
+        "total_tokens": 18,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 18,
+            "completion_tokens": 0,
+            "total_tokens": 18
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 315,
+            "prompt_tokens": 18,
+            "completion_tokens": 0,
+            "total_tokens": 18,
+            "items": 1
+          }
+        ],
+        "answer": "\nFastAPI 返回 201 状态码时，不需要返回响应体。根据参考资料[1]，`201` 表示“已创建”，通常在数据库中创建新记录后使用，并且这类状态码的响应不能包含响应体 [1]。"
+      },
+      {
+        "id": "S17",
+        "type": "single",
+        "question": "如何在 Pydantic 模型中添加请求示例数据到 JSON Schema？",
+        "cached": true,
+        "cache_score": 1.0,
+        "first_token_ms": 0,
+        "total_ms": 321,
+        "total_tokens": 22,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 22,
+            "completion_tokens": 0,
+            "total_tokens": 22
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 280,
+            "prompt_tokens": 22,
+            "completion_tokens": 0,
+            "total_tokens": 22,
+            "items": 1
+          }
+        ],
+        "answer": "\n在 Pydantic 模型中添加请求示例数据到 JSON Schema 的方法有两种：\n\n1. 使用 `Field` 的 `examples` 参数：\n   ```python\n   class MyModel(BaseModel):\n       my_field: str = Field(examples=[\"example value\"])\n   ```\n\n2. 使用 `model_config` 的 `json_schema_extra` 参数：\n   ```python\n   class MyModel(BaseModel):\n       my_field: str\n\n       class Config:\n           json_schema_extra = {\"examples\": [{\"my_field\": \"example value\"}]}\n   ```\n\n这些示例会被添加到生成的 JSON Schema 中，并在 API 文档中使用 [1, 2]。"
+      },
+      {
+        "id": "S18",
+        "type": "single",
+        "question": "为什么 `/users/me` 必须在 `/users/{user_id}` 前面定义？",
+        "cached": true,
+        "cache_score": 1.0,
+        "first_token_ms": 0,
+        "total_ms": 344,
+        "total_tokens": 29,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 29,
+            "completion_tokens": 0,
+            "total_tokens": 29
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 304,
+            "prompt_tokens": 29,
+            "completion_tokens": 0,
+            "total_tokens": 29,
+            "items": 1
+          }
+        ],
+        "answer": "\n结论：`/users/me` 必须在 `/users/{user_id}` 前面定义，因为路径操作是按顺序依次运行的。如果顺序错误，`/users/{user_id}` 将会匹配 `/users/me`，FastAPI 会认为正在接收值为 `\"me\"` 的 `user_id` 参数 [1]。"
+      },
+      {
+        "id": "S19",
+        "type": "single",
+        "question": "如果 orjson 或 ujson 安装失败，import fastapi.responses 会报错吗？",
+        "cached": true,
+        "cache_score": 1.0,
+        "first_token_ms": 0,
+        "total_ms": 333,
+        "total_tokens": 27,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 27,
+            "completion_tokens": 0,
+            "total_tokens": 27
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 295,
+            "prompt_tokens": 27,
+            "completion_tokens": 0,
+            "total_tokens": 27,
+            "items": 1
+          }
+        ],
+        "answer": "\n是的，如果 `orjson` 或 `ujson` 安装失败（特别是无法加载其二进制扩展或平台依赖），`import fastapi.responses` 会报错 [1]。"
+      },
+      {
+        "id": "S20",
+        "type": "single",
+        "question": "FastAPI 的 Swagger UI 里，怎么防止 root_path 被注入脚本？",
+        "cached": true,
+        "cache_score": 1.0,
+        "first_token_ms": 0,
+        "total_ms": 309,
+        "total_tokens": 23,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 23,
+            "completion_tokens": 0,
+            "total_tokens": 23
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 271,
+            "prompt_tokens": 23,
+            "completion_tokens": 0,
+            "total_tokens": 23,
+            "items": 1
+          }
+        ],
+        "answer": "\n根据现有资料无法回答。"
+      },
+      {
+        "id": "S21",
+        "type": "single",
+        "question": "怎么保证缓存的准确性和失效机制正确？",
+        "cached": true,
+        "cache_score": 1.0,
+        "first_token_ms": 0,
+        "total_ms": 326,
+        "total_tokens": 15,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 15,
+            "completion_tokens": 0,
+            "total_tokens": 15
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 286,
+            "prompt_tokens": 15,
+            "completion_tokens": 0,
+            "total_tokens": 15,
+            "items": 1
+          }
+        ],
+        "answer": "\n根据现有资料无法回答。"
+      },
+      {
+        "id": "S22",
+        "type": "single",
+        "question": "使用 Pydantic 验证时，如何实现跨字段验证？",
+        "cached": true,
+        "cache_score": 1.0,
+        "first_token_ms": 0,
+        "total_ms": 334,
+        "total_tokens": 18,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 18,
+            "completion_tokens": 0,
+            "total_tokens": 18
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 297,
+            "prompt_tokens": 18,
+            "completion_tokens": 0,
+            "total_tokens": 18,
+            "items": 1
+          }
+        ],
+        "answer": "\n根据现有资料无法回答。"
+      },
+      {
+        "id": "M01",
+        "type": "multi",
+        "question": "这个怎么处理捕获的异常？",
+        "cached": true,
+        "cache_score": 1.0,
+        "first_token_ms": 0,
+        "total_ms": 1253,
+        "total_tokens": 192,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 18,
+            "completion_tokens": 0,
+            "total_tokens": 18
+          },
+          "rewrite": {
+            "calls": 1,
+            "prompt_tokens": 157,
+            "completion_tokens": 17,
+            "total_tokens": 174
+          }
+        },
+        "calls": [
+          {
+            "stage": "rewrite",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 834,
+            "prompt_tokens": 157,
+            "completion_tokens": 17,
+            "total_tokens": 174
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 377,
+            "prompt_tokens": 18,
+            "completion_tokens": 0,
+            "total_tokens": 18,
+            "items": 1
+          }
+        ],
+        "answer": "\n在带有 `yield` 的依赖中捕获异常时，你应该重新抛出另一个 `HTTPException` 或类似异常，而不是简单地忽略它。这样做可以让 FastAPI 正确地处理异常并返回适当的 HTTP 响应给客户端。以下是处理步骤：\n\n1. 使用 `except` 捕获异常。\n2. 使用 `raise` 重新抛出 `HTTPException` 或其他自定义异常。\n\n示例代码：\n```python\ndef dependency():\n    try:\n        # 你的代码逻辑\n        yield \"some data\"\n    except SomeException as e:\n        raise HTTPException(status_code=400, detail=\"Custom error message\")\n```\n\n如果不重新抛出异常，FastAPI 将无法察觉到异常，客户端将收到一个 *HTTP 500 Internal Server Error* 响应，但服务器日志中不会有任何错误信息。"
+      },
+      {
+        "id": "M02",
+        "type": "multi",
+        "question": "它必须包含哪个字段才能正确表示许可证名称？",
+        "cached": true,
+        "cache_score": 1.0,
+        "first_token_ms": 0,
+        "total_ms": 1343,
+        "total_tokens": 227,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 24,
+            "completion_tokens": 0,
+            "total_tokens": 24
+          },
+          "rewrite": {
+            "calls": 1,
+            "prompt_tokens": 175,
+            "completion_tokens": 28,
+            "total_tokens": 203
+          }
+        },
+        "calls": [
+          {
+            "stage": "rewrite",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1022,
+            "prompt_tokens": 175,
+            "completion_tokens": 28,
+            "total_tokens": 203
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 280,
+            "prompt_tokens": 24,
+            "completion_tokens": 0,
+            "total_tokens": 24,
+            "items": 1
+          }
+        ],
+        "answer": "\n`license_info` 字段必须包含 `name` 字段才能正确表示许可证名称 [1]。"
+      },
+      {
+        "id": "M03",
+        "type": "multi",
+        "question": "它返回的 HTTP 状态码是多少？",
+        "cached": true,
+        "cache_score": 1.0,
+        "first_token_ms": 0,
+        "total_ms": 1029,
+        "total_tokens": 191,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 16,
+            "completion_tokens": 0,
+            "total_tokens": 16
+          },
+          "rewrite": {
+            "calls": 1,
+            "prompt_tokens": 158,
+            "completion_tokens": 17,
+            "total_tokens": 175
+          }
+        },
+        "calls": [
+          {
+            "stage": "rewrite",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 717,
+            "prompt_tokens": 158,
+            "completion_tokens": 17,
+            "total_tokens": 175
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 272,
+            "prompt_tokens": 16,
+            "completion_tokens": 0,
+            "total_tokens": 16,
+            "items": 1
+          }
+        ],
+        "answer": "\n根据参考资料[1]，当使用 `@app.exception_handler()` 添加自定义异常处理器来处理 `UnicornException` 时，可以指定返回的 HTTP 状态码。例如，在示例中，`unicorn_exception_handler` 处理 `UnicornException` 时返回了 HTTP 状态码 `418`。"
+      },
+      {
+        "id": "M04",
+        "type": "multi",
+        "question": "它在处理请求头时会如何排序？",
+        "cached": true,
+        "cache_score": 1.0,
+        "first_token_ms": 0,
+        "total_ms": 1011,
+        "total_tokens": 199,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 13,
+            "completion_tokens": 0,
+            "total_tokens": 13
+          },
+          "rewrite": {
+            "calls": 1,
+            "prompt_tokens": 169,
+            "completion_tokens": 17,
+            "total_tokens": 186
+          }
+        },
+        "calls": [
+          {
+            "stage": "rewrite",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 700,
+            "prompt_tokens": 169,
+            "completion_tokens": 17,
+            "total_tokens": 186
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 269,
+            "prompt_tokens": 13,
+            "completion_tokens": 0,
+            "total_tokens": 13,
+            "items": 1
+          }
+        ],
+        "answer": "\nFastAPI 在处理重复请求头时，会按照请求头出现的顺序来排序和接收它们的值 [1]。例如，如果请求中包含多个 `X-Token` 头，FastAPI 会将它们按顺序存储，并在响应中返回相同的顺序 [1]。"
+      },
+      {
+        "id": "M05",
+        "type": "multi",
+        "question": "它在没有发送任何参数时会是什么值？",
+        "cached": true,
+        "cache_score": 1.0,
+        "first_token_ms": 0,
+        "total_ms": 1183,
+        "total_tokens": 244,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 26,
+            "completion_tokens": 0,
+            "total_tokens": 26
+          },
+          "rewrite": {
+            "calls": 1,
+            "prompt_tokens": 191,
+            "completion_tokens": 27,
+            "total_tokens": 218
+          }
+        },
+        "calls": [
+          {
+            "stage": "rewrite",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 857,
+            "prompt_tokens": 191,
+            "completion_tokens": 27,
+            "total_tokens": 218
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 285,
+            "prompt_tokens": 26,
+            "completion_tokens": 0,
+            "total_tokens": 26,
+            "items": 1
+          }
+        ],
+        "answer": "\n如果一个可选的查询参数模型没有发送任何参数，它的值会是 `None` [1]。"
+      },
+      {
+        "id": "M06",
+        "type": "multi",
+        "question": "它会怎么报告测试结果？",
+        "cached": true,
+        "cache_score": 1.0,
+        "first_token_ms": 0,
+        "total_ms": 945,
+        "total_tokens": 173,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 9,
+            "completion_tokens": 0,
+            "total_tokens": 9
+          },
+          "rewrite": {
+            "calls": 1,
+            "prompt_tokens": 153,
+            "completion_tokens": 11,
+            "total_tokens": 164
+          }
+        },
+        "calls": [
+          {
+            "stage": "rewrite",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 631,
+            "prompt_tokens": 153,
+            "completion_tokens": 11,
+            "total_tokens": 164
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 273,
+            "prompt_tokens": 9,
+            "completion_tokens": 0,
+            "total_tokens": 9,
+            "items": 1
+          }
+        ],
+        "answer": "\npytest 会自动检测文件和测试，执行测试，然后向你报告结果 [1]。执行测试的示例输出如下：\n\n```console\n$ uv run pytest\n\n================ test session starts ================\nplatform linux -- Python 3.6.9, pytest-5.3.5, py-1.8.1, pluggy-0.13.1\nrootdir: /home/user/code/superawesome-cli/app\nplugins: forked-1.1.3, xdist-1.31.0, cov-2.8.1\ncollected 6 items\n\n---> 100%\n\ntest_main.py <span style=\"color: green; white-space: pre;\">......                            [100%]</span>\n\n<span style=\"color: green;\">================= 1 passed in 0.03s =================</span>\n```\n\n这个输出显示了测试会话的开始信息、收集的测试项数量、每个测试用例的执行结果以及测试的总运行时间。"
+      },
+      {
+        "id": "M07",
+        "type": "multi",
+        "question": "它在响应发出后会执行什么操作？",
+        "cached": true,
+        "cache_score": 1.0,
+        "first_token_ms": 0,
+        "total_ms": 1231,
+        "total_tokens": 202,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 21,
+            "completion_tokens": 0,
+            "total_tokens": 21
+          },
+          "rewrite": {
+            "calls": 1,
+            "prompt_tokens": 161,
+            "completion_tokens": 20,
+            "total_tokens": 181
+          }
+        },
+        "calls": [
+          {
+            "stage": "rewrite",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 819,
+            "prompt_tokens": 161,
+            "completion_tokens": 20,
+            "total_tokens": 181
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 370,
+            "prompt_tokens": 21,
+            "completion_tokens": 0,
+            "total_tokens": 21,
+            "items": 1
+          }
+        ],
+        "answer": "\n在FastAPI中，`BackgroundTasks` 在响应发出后会执行后台任务 [1, 3]。例如，可以在请求处理完成后发送电子邮件通知或处理数据 [1]。FastAPI 会将所有后台任务合并并随后在后台运行它们 [3]。"
+      },
+      {
+        "id": "M08",
+        "type": "multi",
+        "question": "它在什么情况下会抛出错误？",
+        "cached": true,
+        "cache_score": 1.0,
+        "first_token_ms": 0,
+        "total_ms": 1236,
+        "total_tokens": 214,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 26,
+            "completion_tokens": 0,
+            "total_tokens": 26
+          },
+          "rewrite": {
+            "calls": 1,
+            "prompt_tokens": 164,
+            "completion_tokens": 24,
+            "total_tokens": 188
+          }
+        },
+        "calls": [
+          {
+            "stage": "rewrite",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 891,
+            "prompt_tokens": 164,
+            "completion_tokens": 24,
+            "total_tokens": 188
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 304,
+            "prompt_tokens": 26,
+            "completion_tokens": 0,
+            "total_tokens": 26,
+            "items": 1
+          }
+        ],
+        "answer": "\n当 `FASTAPI_ENV` 环境变量设置为 `development` 时，如果前端构建输出目录缺失，FastAPI 只会显示警告，而不会抛出错误 [1]。"
+      }
+    ],
+    "paraphrase": [
+      {
+        "id": "S01",
+        "type": "single",
+        "question": "如何配置 FastAPI 以使其能够接受源自特定端口的跨域 HTTP 请求？",
+        "cached": true,
+        "cache_score": 0.96,
+        "first_token_ms": 0,
+        "total_ms": 361,
+        "total_tokens": 24,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 24,
+            "completion_tokens": 0,
+            "total_tokens": 24
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 331,
+            "prompt_tokens": 24,
+            "completion_tokens": 0,
+            "total_tokens": 24,
+            "items": 1
+          }
+        ],
+        "answer": "\n要让 FastAPI 允许来自特定端口的跨域请求，你需要配置 `CORSMiddleware` 的 `allow_origins` 参数，指定允许的源列表，包括特定端口的 URL。例如，如果你要允许来自 `http://localhost:3000` 的跨域请求，可以这样配置：\n\n```python\nfrom fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\n\napp = FastAPI()\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"http://localhost:3000\"],  # 允许来自 http://localhost:3000 的跨域请求\n    allow_credentials=True,\n    allow_methods=[\"*\"],  # 允许所有 HTTP 方法\n    allow_headers=[\"*\"],  # 允许所有 HTTP 请求头\n)\n```\n\n[1]"
+      },
+      {
+        "id": "S02",
+        "type": "single",
+        "question": "Body 和 Query 参数能否在同一个请求体中联合使用？",
+        "cached": true,
+        "cache_score": 0.953,
+        "first_token_ms": 0,
+        "total_ms": 335,
+        "total_tokens": 19,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 19,
+            "completion_tokens": 0,
+            "total_tokens": 19
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 304,
+            "prompt_tokens": 19,
+            "completion_tokens": 0,
+            "total_tokens": 19,
+            "items": 1
+          }
+        ],
+        "answer": "\n可以。你可以同时使用 `Body` 和 `Query` 参数 [1, 2, 3]。FastAPI 会根据参数的默认值 `= None` 来判断 `Body` 参数是否可选 [1, 3]。例如：\n\n```Python\nfrom fastapi import FastAPI, Query\n\napp = FastAPI()\n\n@app.post(\"/items/\")\nasync def create_item(item: str = Body(None), q: str | None = Query(None)):\n    return {\"item\": item, \"q\": q}\n```\n\n在这个例子中，`item` 是一个可选的 `Body` 参数，而 `q` 是一个可选的 `Query` 参数 [1, 2, 3]。"
+      },
+      {
+        "id": "S03",
+        "type": "single",
+        "question": "在通过 uvicorn 执行脚本时，为何 __name__ 变量的值为 '__main__'，而在进行模块导入时却不是这样？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 1383,
+        "total_ms": 7119,
+        "total_tokens": 1373,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 713,
+            "completion_tokens": 215,
+            "total_tokens": 928
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 78,
+            "completion_tokens": 0,
+            "total_tokens": 78
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 321,
+            "completion_tokens": 46,
+            "total_tokens": 367
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 281,
+            "prompt_tokens": 39,
+            "completion_tokens": 0,
+            "total_tokens": 39,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 287,
+            "prompt_tokens": 39,
+            "completion_tokens": 0,
+            "total_tokens": 39,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 421,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 4729,
+            "prompt_tokens": 713,
+            "completion_tokens": 215,
+            "total_tokens": 928,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1307,
+            "prompt_tokens": 321,
+            "completion_tokens": 46,
+            "total_tokens": 367
+          }
+        ],
+        "answer": "\n在通过 `uvicorn` 执行脚本时，Python 会将文件名作为 `__name__` 变量的值。当你运行 `uv run python myapp.py` 时，Python 会将 `__name__` 设置为 `\"__main__\"` [1]。这允许在文件中直接执行代码，例如 `uvicorn.run(app, host=\"0.0.0.0\", port=8000)` [1, 3]。\n\n而在进行模块导入时，例如在另一个文件 `importer.py` 中使用 `from myapp import app`，`__name__` 不会被设置为 `\"__main__\"` [2, 3]。因此，`uvicorn.run(app, host=\"0.0.0.0\", port=8000)` 这行代码不会被执行 [3]。\n\n总结来说，`__name__ == \"__main__\"` 的区别在于执行方式：直接运行脚本时 `__name__` 为 `\"__main__\"`，而作为模块导入时则不是。"
+      },
+      {
+        "id": "S04",
+        "type": "single",
+        "question": "如何将多个表单模型与Form参数进行整合？",
+        "cached": true,
+        "cache_score": 0.965,
+        "first_token_ms": 0,
+        "total_ms": 305,
+        "total_tokens": 15,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 15,
+            "completion_tokens": 0,
+            "total_tokens": 15
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 275,
+            "prompt_tokens": 15,
+            "completion_tokens": 0,
+            "total_tokens": 15,
+            "items": 1
+          }
+        ],
+        "answer": "\n你可以将多个表单模型与单独的 `Form` 参数组合使用 [1]。每个模型独立验证表单字段 [1]。使用 `extra=\"forbid\"` 时，该模型之外的任何字段都会被拒绝；使用 `extra=\"allow\"` 时，这些字段会作为模型的额外数据被包含进来 [1]。"
+      },
+      {
+        "id": "S05",
+        "type": "single",
+        "question": "在 FastAPI 中实现服务器发送事件（SSE）的流式传输应该怎么做？在这个过程中，需要配置哪些特定的参数？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 0,
+        "total_ms": 0,
+        "total_tokens": 0,
+        "stages": {},
+        "calls": [],
+        "answer": "你的问题里有「它」或「这个」，但这是对话的第一句，我还不知道它指的是什么。\n能补充一下具体是哪个功能或参数吗？例如先问「FastAPI 怎么声明一个请求头参数？」，再追问「它和普通参数有什么区别？」"
+      },
+      {
+        "id": "S06",
+        "type": "single",
+        "question": "如何将查询参数设置为必需项？是否可以不为其指定默认值？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 1918,
+        "total_ms": 3513,
+        "total_tokens": 1062,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 849,
+            "completion_tokens": 19,
+            "total_tokens": 868
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 44,
+            "completion_tokens": 0,
+            "total_tokens": 44
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 112,
+            "completion_tokens": 38,
+            "total_tokens": 150
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 304,
+            "prompt_tokens": 22,
+            "completion_tokens": 0,
+            "total_tokens": 22,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 297,
+            "prompt_tokens": 22,
+            "completion_tokens": 0,
+            "total_tokens": 22,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 441,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1247,
+            "prompt_tokens": 849,
+            "completion_tokens": 19,
+            "total_tokens": 868,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1134,
+            "prompt_tokens": 112,
+            "completion_tokens": 38,
+            "total_tokens": 150
+          }
+        ],
+        "answer": "\n将查询参数设置为必需项的方法是不为其指定默认值 [1, 2]。"
+      },
+      {
+        "id": "S07",
+        "type": "single",
+        "question": "如何通过 docstring 来说明路径操作的具体内容？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 1456,
+        "total_ms": 4780,
+        "total_tokens": 929,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 567,
+            "completion_tokens": 103,
+            "total_tokens": 670
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 30,
+            "completion_tokens": 0,
+            "total_tokens": 30
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 191,
+            "completion_tokens": 38,
+            "total_tokens": 229
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 253,
+            "prompt_tokens": 15,
+            "completion_tokens": 0,
+            "total_tokens": 15,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 305,
+            "prompt_tokens": 15,
+            "completion_tokens": 0,
+            "total_tokens": 15,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 402,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 2484,
+            "prompt_tokens": 567,
+            "completion_tokens": 103,
+            "total_tokens": 670,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1242,
+            "prompt_tokens": 191,
+            "completion_tokens": 38,
+            "total_tokens": 229
+          }
+        ],
+        "answer": "\n可以通过在函数的文档字符串（docstring）中声明路径操作的描述来说明路径操作的具体内容 [1]。文档字符串支持 Markdown，能正确解析和显示 Markdown 的内容，但要注意文档字符串的缩进 [1]。例如：\n\n```python\ndef my_endpoint():\n    \"\"\"\n    这是路径操作的描述。\n    可以使用多行来详细说明。\n    \"\"\"\n    pass\n```\n\nFastAPI 会从文档字符串中读取路径操作的描述，并在交互式文档中使用它 [1]。"
+      },
+      {
+        "id": "S08",
+        "type": "single",
+        "question": "在 FastAPI 框架中，如何将子模型设定为请求体字段的数据类型？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 4256,
+        "total_ms": 9265,
+        "total_tokens": 1277,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 754,
+            "completion_tokens": 169,
+            "total_tokens": 923
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 44,
+            "completion_tokens": 0,
+            "total_tokens": 44
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 267,
+            "completion_tokens": 43,
+            "total_tokens": 310
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 369,
+            "prompt_tokens": 22,
+            "completion_tokens": 0,
+            "total_tokens": 22,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 288,
+            "prompt_tokens": 22,
+            "completion_tokens": 0,
+            "total_tokens": 22,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 425,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 6826,
+            "prompt_tokens": 754,
+            "completion_tokens": 169,
+            "total_tokens": 923,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1261,
+            "prompt_tokens": 267,
+            "completion_tokens": 43,
+            "total_tokens": 310
+          }
+        ],
+        "answer": "\n在 FastAPI 框架中，可以通过将子模型用作类型来设定子模型为请求体字段的数据类型 [1]。例如，可以定义一个子模型并将其用作请求体中某个字段的数据类型，FastAPI 会期望请求体包含与该模型相对应的数据 [1]。\n\n代码示例：\n```JSON\n{\n    \"name\": \"Foo\",\n    \"description\": \"The pretender\",\n    \"price\": 42.0,\n    \"tax\": 3.2,\n    \"tags\": [\"rock\", \"metal\", \"bar\"],\n    \"image\": {\n        \"url\": \"http://example.com/baz.jpg\",\n        \"name\": \"The Foo live\"\n    }\n}\n```\n\n这样做的好处包括获得编辑器支持、数据转换、数据校验以及自动生成文档 [1]。"
+      },
+      {
+        "id": "S09",
+        "type": "single",
+        "question": "在通过 Form 来设定表单参数的过程中，如何保证参数是以表单格式而非 JSON 格式呈现？",
+        "cached": true,
+        "cache_score": 0.953,
+        "first_token_ms": 0,
+        "total_ms": 316,
+        "total_tokens": 27,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 27,
+            "completion_tokens": 0,
+            "total_tokens": 27
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 284,
+            "prompt_tokens": 27,
+            "completion_tokens": 0,
+            "total_tokens": 27,
+            "items": 1
+          }
+        ],
+        "answer": "\n要确保字段是表单形式而不是 JSON，必须显式使用 `Form` 来声明表单请求体，否则这些参数会被当作查询参数或请求体（JSON）参数 [1]。"
+      },
+      {
+        "id": "S10",
+        "type": "single",
+        "question": "FastAPI 在运行时，其默认的监听端口是哪一个？",
+        "cached": true,
+        "cache_score": 0.964,
+        "first_token_ms": 0,
+        "total_ms": 398,
+        "total_tokens": 20,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 20,
+            "completion_tokens": 0,
+            "total_tokens": 20
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 365,
+            "prompt_tokens": 20,
+            "completion_tokens": 0,
+            "total_tokens": 20,
+            "items": 1
+          }
+        ],
+        "answer": "\n根据现有资料无法回答。"
+      },
+      {
+        "id": "S11",
+        "type": "single",
+        "question": "当类被视为依赖时，其调用机制是什么？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 1413,
+        "total_ms": 8044,
+        "total_tokens": 1792,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 1075,
+            "completion_tokens": 290,
+            "total_tokens": 1365
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 30,
+            "completion_tokens": 0,
+            "total_tokens": 30
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 341,
+            "completion_tokens": 56,
+            "total_tokens": 397
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 285,
+            "prompt_tokens": 15,
+            "completion_tokens": 0,
+            "total_tokens": 15,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 286,
+            "prompt_tokens": 15,
+            "completion_tokens": 0,
+            "total_tokens": 15,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 424,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 5570,
+            "prompt_tokens": 1075,
+            "completion_tokens": 290,
+            "total_tokens": 1365,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1382,
+            "prompt_tokens": 341,
+            "completion_tokens": 56,
+            "total_tokens": 397
+          }
+        ],
+        "answer": "\n当类被视为依赖项时，FastAPI 会将其视为一个 \"可调用对象\" 并调用它。FastAPI 会分析该可调用对象的参数，并以处理路径操作函数的参数的方式来处理它们，包括子依赖项 [2]。具体调用机制如下：\n\n1. **类被视为可调用对象**：Python 类是可调用对象，可以通过调用类名来创建实例，例如 `Cat(name=\"Mr Fluffy\")` [2]。\n2. **参数处理**：FastAPI 会分析类的参数（如 `__init__` 方法的参数），并将这些参数与路径操作函数的参数一样进行处理，包括数据转换、验证等 [2]。\n3. **依赖项声明**：使用 `Depends` 来声明依赖项，FastAPI 会从依赖项中提取声明的参数进行调用。例如：\n   ```Python\n   commons: Annotated[CommonQueryParams, Depends(CommonQueryParams)]\n   ```\n   或\n   ```Python\n   commons: CommonQueryParams = Depends(CommonQueryParams)\n   ```\n   这里的 `Depends(CommonQueryParams)` 告诉 FastAPI 如何处理 `CommonQueryParams` 类的依赖项 [3]。\n\n总结来说，FastAPI 通过调用类的参数（如 `__init__` 方法）来处理类作为依赖项的情况，并通过 `Depends` 来提取和传递参数 [2, 3]。"
+      },
+      {
+        "id": "S12",
+        "type": "single",
+        "question": "如何确保通过 Query 机制校验查询参数 q 的字符数量不超过 50 个？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 1405,
+        "total_ms": 5066,
+        "total_tokens": 976,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 509,
+            "completion_tokens": 140,
+            "total_tokens": 649
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 50,
+            "completion_tokens": 0,
+            "total_tokens": 50
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 235,
+            "completion_tokens": 42,
+            "total_tokens": 277
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 309,
+            "prompt_tokens": 25,
+            "completion_tokens": 0,
+            "total_tokens": 25,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 251,
+            "prompt_tokens": 25,
+            "completion_tokens": 0,
+            "total_tokens": 25,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 412,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 2944,
+            "prompt_tokens": 509,
+            "completion_tokens": 140,
+            "total_tokens": 649,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1042,
+            "prompt_tokens": 235,
+            "completion_tokens": 42,
+            "total_tokens": 277
+          }
+        ],
+        "answer": "\n结论：通过在 `Annotated` 中添加 `Query(max_length=50)` 来确保查询参数 `q` 的字符数量不超过 50 个 [1]。\n\n示例代码：\n```python\nfrom typing import Annotated\n\n# 在 Annotated 中添加 Query(max_length=50)\nq: Annotated[str, Query(max_length=50)] = Query(max_length=50)\n```\n\nFastAPI 会进行以下操作：\n- 校验数据，确保最大长度为 50 个字符 [1]\n- 当数据无效时向客户端展示清晰的错误 [1]\n- 在 OpenAPI 模式的路径操作中记录该参数，并出现在自动文档 UI 中 [1]"
+      },
+      {
+        "id": "S13",
+        "type": "single",
+        "question": "如何阻止接收额外的头信息？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 1659,
+        "total_ms": 3353,
+        "total_tokens": 1177,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 948,
+            "completion_tokens": 42,
+            "total_tokens": 990
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 22,
+            "completion_tokens": 0,
+            "total_tokens": 22
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 126,
+            "completion_tokens": 39,
+            "total_tokens": 165
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 277,
+            "prompt_tokens": 11,
+            "completion_tokens": 0,
+            "total_tokens": 11,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 307,
+            "prompt_tokens": 11,
+            "completion_tokens": 0,
+            "total_tokens": 11,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 429,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1294,
+            "prompt_tokens": 948,
+            "completion_tokens": 42,
+            "total_tokens": 990,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 945,
+            "prompt_tokens": 126,
+            "completion_tokens": 39,
+            "total_tokens": 165
+          }
+        ],
+        "answer": "\n可以通过使用 Pydantic 的模型配置来禁止（`forbid`）任何额外的（`extra`）头信息。如果客户尝试发送额外的头信息，他们将收到错误响应 [1]。"
+      },
+      {
+        "id": "S14",
+        "type": "single",
+        "question": "在路径操作装饰器中添加 dependencies 的作用是什么？",
+        "cached": true,
+        "cache_score": 0.985,
+        "first_token_ms": 0,
+        "total_ms": 354,
+        "total_tokens": 15,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 15,
+            "completion_tokens": 0,
+            "total_tokens": 15
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 313,
+            "prompt_tokens": 15,
+            "completion_tokens": 0,
+            "total_tokens": 15,
+            "items": 1
+          }
+        ],
+        "answer": "\n在路径操作装饰器里添加 `dependencies` 参数有以下作用：\n\n1. **执行依赖项但不传递值**：路径操作装饰器依赖项的执行或解析方式和普通依赖项一样，但它们的值不会传递给路径操作函数 [1]。\n2. **避免编辑器报错**：使用 `dependencies` 参数可以确保在执行依赖项的同时，避免编辑器/工具报错，并且避免开发新人误会代码中包含无用的未使用参数 [1]。\n\n示例代码：\n```python\nfrom fastapi import Depends, FastAPI\n\napp = FastAPI()\n\ndef my_dependency():\n    # 执行一些操作，但不返回值\n    pass\n\n@app.get(\"/items/\")\nasync def read_items(dependencies=Depends(my_dependency)):\n    return {\"message\": \"Dependency executed but value not passed\"}\n```"
+      },
+      {
+        "id": "S15",
+        "type": "single",
+        "question": "在多个中间件被配置的情况下，它们是按照什么顺序来被调用的？是否是按照它们被添加的先后次序来执行？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 0,
+        "total_ms": 0,
+        "total_tokens": 0,
+        "stages": {},
+        "calls": [],
+        "answer": "你的问题里有「它」或「这个」，但这是对话的第一句，我还不知道它指的是什么。\n能补充一下具体是哪个功能或参数吗？例如先问「FastAPI 怎么声明一个请求头参数？」，再追问「它和普通参数有什么区别？」"
+      },
+      {
+        "id": "S16",
+        "type": "single",
+        "question": "当 FastAPI 返回 HTTP 201 状态码时，是否需要包含响应内容体？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 1486,
+        "total_ms": 2598,
+        "total_tokens": 1129,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 922,
+            "completion_tokens": 24,
+            "total_tokens": 946
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 42,
+            "completion_tokens": 0,
+            "total_tokens": 42
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 121,
+            "completion_tokens": 20,
+            "total_tokens": 141
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 276,
+            "prompt_tokens": 21,
+            "completion_tokens": 0,
+            "total_tokens": 21,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 336,
+            "prompt_tokens": 21,
+            "completion_tokens": 0,
+            "total_tokens": 21,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 434,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 818,
+            "prompt_tokens": 922,
+            "completion_tokens": 24,
+            "total_tokens": 946,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 628,
+            "prompt_tokens": 121,
+            "completion_tokens": 20,
+            "total_tokens": 141
+          }
+        ],
+        "answer": "\n不需要。当 FastAPI 返回 HTTP 201 状态码时，响应不应包含内容体 [1]。"
+      },
+      {
+        "id": "S17",
+        "type": "single",
+        "question": "怎样在 Pydantic 模型里为 JSON Schema 增加请求示例",
+        "cached": true,
+        "cache_score": 0.978,
+        "first_token_ms": 0,
+        "total_ms": 361,
+        "total_tokens": 21,
+        "stages": {
+          "query_embed": {
+            "calls": 1,
+            "prompt_tokens": 21,
+            "completion_tokens": 0,
+            "total_tokens": 21
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 320,
+            "prompt_tokens": 21,
+            "completion_tokens": 0,
+            "total_tokens": 21,
+            "items": 1
+          }
+        ],
+        "answer": "\n在 Pydantic 模型中添加请求示例数据到 JSON Schema 的方法有两种：\n\n1. 使用 `Field` 的 `examples` 参数：\n   ```python\n   class MyModel(BaseModel):\n       my_field: str = Field(examples=[\"example value\"])\n   ```\n\n2. 使用 `model_config` 的 `json_schema_extra` 参数：\n   ```python\n   class MyModel(BaseModel):\n       my_field: str\n\n       class Config:\n           json_schema_extra = {\"examples\": [{\"my_field\": \"example value\"}]}\n   ```\n\n这些示例会被添加到生成的 JSON Schema 中，并在 API 文档中使用 [1, 2]。"
+      },
+      {
+        "id": "S18",
+        "type": "single",
+        "question": "在定义路由时，为何需要先声明 `/users/me`，再声明 `/users/{user_id}`？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 1514,
+        "total_ms": 4355,
+        "total_tokens": 1229,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 869,
+            "completion_tokens": 72,
+            "total_tokens": 941
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 68,
+            "completion_tokens": 0,
+            "total_tokens": 68
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 172,
+            "completion_tokens": 48,
+            "total_tokens": 220
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 286,
+            "prompt_tokens": 34,
+            "completion_tokens": 0,
+            "total_tokens": 34,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 326,
+            "prompt_tokens": 34,
+            "completion_tokens": 0,
+            "total_tokens": 34,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 417,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1754,
+            "prompt_tokens": 869,
+            "completion_tokens": 72,
+            "total_tokens": 941,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1438,
+            "prompt_tokens": 172,
+            "completion_tokens": 48,
+            "total_tokens": 220
+          }
+        ],
+        "answer": "\n在定义路由时，需要先声明 `/users/me`，再声明 `/users/{user_id}`，因为路径操作是按顺序依次运行的 [1]。如果顺序错误，`/users/{user_id}` 将会匹配 `/users/me`，FastAPI 会认为正在接收值为 `\"me\"` 的 `user_id` 参数 [1]。"
+      },
+      {
+        "id": "S19",
+        "type": "single",
+        "question": "若 orjson 或 ujson 的安装过程不成功，尝试导入 fastapi.responses 时是否会产生异常？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 1626,
+        "total_ms": 4925,
+        "total_tokens": 996,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 588,
+            "completion_tokens": 97,
+            "total_tokens": 685
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 66,
+            "completion_tokens": 0,
+            "total_tokens": 66
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 195,
+            "completion_tokens": 50,
+            "total_tokens": 245
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 319,
+            "prompt_tokens": 33,
+            "completion_tokens": 0,
+            "total_tokens": 33,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 357,
+            "prompt_tokens": 33,
+            "completion_tokens": 0,
+            "total_tokens": 33,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 443,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 2264,
+            "prompt_tokens": 588,
+            "completion_tokens": 97,
+            "total_tokens": 685,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1395,
+            "prompt_tokens": 195,
+            "completion_tokens": 50,
+            "total_tokens": 245
+          }
+        ],
+        "answer": "\n若 `orjson` 或 `ujson` 的安装过程不成功，尝试导入 `fastapi.responses` 时可能会产生异常。具体来说，如果 `orjson` 或 `ujson` 存在但无法加载其二进制扩展或平台依赖，`importlib.import_module(\"orjson\")` 或 `importlib.import_module(\"ujson\")` 会引发 `ImportError`，导致导入 `fastapi.responses` 失败 [1]。"
+      },
+      {
+        "id": "S20",
+        "type": "single",
+        "question": "在 FastAPI 生成的 Swagger UI 中，如何避免根路径遭受脚本注入的攻击？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 1631,
+        "total_ms": 6834,
+        "total_tokens": 2055,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 1397,
+            "completion_tokens": 231,
+            "total_tokens": 1628
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 50,
+            "completion_tokens": 0,
+            "total_tokens": 50
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 327,
+            "completion_tokens": 50,
+            "total_tokens": 377
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 283,
+            "prompt_tokens": 25,
+            "completion_tokens": 0,
+            "total_tokens": 25,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 300,
+            "prompt_tokens": 25,
+            "completion_tokens": 0,
+            "total_tokens": 25,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 432,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 4536,
+            "prompt_tokens": 1397,
+            "completion_tokens": 231,
+            "total_tokens": 1628,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1165,
+            "prompt_tokens": 327,
+            "completion_tokens": 50,
+            "total_tokens": 377
+          }
+        ],
+        "answer": "\n在 FastAPI 生成的 Swagger UI 中，避免根路径遭受脚本注入的攻击，可以通过以下方法：\n\n1. **避免使用 `eval` 表达式**：不要在 URL 中使用 `eval` 表达式，因为这容易被攻击者利用进行脚本注入 [2]。\n2. **正确设置 `root_path`**：确保 `root_path` 设置正确，避免使用来自 URL 的未验证或未转义值 [2]。\n3. **转义特殊字符**：对插入到 HTML 中的值进行转义，以防止脚本注入 [1]。\n\n示例代码：\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/docs\")\nasync def docs():\n    # 正确设置 root_path\n    root_path = \"/api\"\n    # 转义特殊字符\n    safe_root_path = root_path.replace(\"<\", \"&lt;\").replace(\">\", \"&gt;\")\n    return {\"openapi_url\": f\"/{safe_root_path}/openapi.json\"}\n```\n\n以上方法可以有效避免根路径遭受脚本注入的攻击 [1, 2]。"
+      },
+      {
+        "id": "S21",
+        "type": "single",
+        "question": "如何确保缓存数据的有效性以及失效策略能够正确执行？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 1425,
+        "total_ms": 6370,
+        "total_tokens": 1233,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 635,
+            "completion_tokens": 216,
+            "total_tokens": 851
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 38,
+            "completion_tokens": 0,
+            "total_tokens": 38
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 306,
+            "completion_tokens": 38,
+            "total_tokens": 344
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 297,
+            "prompt_tokens": 19,
+            "completion_tokens": 0,
+            "total_tokens": 19,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 303,
+            "prompt_tokens": 19,
+            "completion_tokens": 0,
+            "total_tokens": 19,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 440,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 4089,
+            "prompt_tokens": 635,
+            "completion_tokens": 216,
+            "total_tokens": 851,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1120,
+            "prompt_tokens": 306,
+            "completion_tokens": 38,
+            "total_tokens": 344
+          }
+        ],
+        "answer": "\n确保缓存数据的有效性以及失效策略能够正确执行，可以通过以下方式：\n\n1. **智能缓存失效策略**：设计并实现智能缓存失效策略，确保缓存数据在适当的时候被更新或失效 [3]。\n2. **依赖跟踪**：建立依赖跟踪系统，以便在依赖项发生变化时更新或失效相关的缓存数据 [3]。\n3. **缓存装饰器**：使用缓存装饰器来管理缓存逻辑，确保缓存数据的有效性和失效策略的正确执行 [3]。\n4. **后端适配器**：支持多种后端（如 Redis、Memcached、内存），并为每种后端实现适配器，确保缓存失效策略在不同后端上的一致性 [3]。\n\n具体实现步骤包括：\n1. 设计缓存装饰器 API [3]。\n2. 实现缓存键生成逻辑 [3]。\n3. 建立依赖跟踪系统 [3]。\n4. 添加后端适配器 [3]。\n5. 创建示例代码以展示如何使用 [3]。"
+      },
+      {
+        "id": "S22",
+        "type": "single",
+        "question": "在运用 Pydantic 进行数据校验的过程中，怎样达成字段间的交叉校验功能？",
+        "cached": false,
+        "cache_score": null,
+        "first_token_ms": 1421,
+        "total_ms": 2715,
+        "total_tokens": 1054,
+        "stages": {
+          "answer": {
+            "calls": 1,
+            "prompt_tokens": 862,
+            "completion_tokens": 7,
+            "total_tokens": 869
+          },
+          "query_embed": {
+            "calls": 2,
+            "prompt_tokens": 50,
+            "completion_tokens": 0,
+            "total_tokens": 50
+          },
+          "rerank": {
+            "calls": 1,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "summary": {
+            "calls": 1,
+            "prompt_tokens": 103,
+            "completion_tokens": 32,
+            "total_tokens": 135
+          }
+        },
+        "calls": [
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 313,
+            "prompt_tokens": 25,
+            "completion_tokens": 0,
+            "total_tokens": 25,
+            "items": 1
+          },
+          {
+            "stage": "query_embed",
+            "kind": "embed",
+            "model": "BAAI/bge-m3",
+            "ms": 306,
+            "prompt_tokens": 25,
+            "completion_tokens": 0,
+            "total_tokens": 25,
+            "items": 1
+          },
+          {
+            "stage": "rerank",
+            "kind": "rerank",
+            "model": "BAAI/bge-reranker-v2-m3",
+            "ms": 410,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "documents": 20
+          },
+          {
+            "stage": "answer",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 489,
+            "prompt_tokens": 862,
+            "completion_tokens": 7,
+            "total_tokens": 869,
+            "stream": true
+          },
+          {
+            "stage": "summary",
+            "kind": "chat",
+            "model": "THUDM/GLM-4-9B-0414",
+            "ms": 1081,
+            "prompt_tokens": 103,
+            "completion_tokens": 32,
+            "total_tokens": 135
+          }
+        ],
+        "answer": "\n根据现有资料无法回答。"
+      }
+    ]
+  },
+  "elapsed_s": 241,
+  "storage": {
+    "index": "PgVectorIndex",
+    "cache": "redis"
+  }
+}

@@ -1,0 +1,8 @@
+# 构建镜像时不需要的内容
+data/
+__pycache__/
+*.pyc
+*.sqlite*
+*.npy
+*.tar.gz
+.Dockerfile

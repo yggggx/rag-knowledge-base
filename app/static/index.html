@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG 知识库 · 检索增强问答</title>
+<style>
+  :root {
+    --bg:#f3f4f9; --card:#fff; --line:#e6e8f1; --line-2:#eef0f7; --text:#161a26; --muted:#6b7186; --muted-2:#9aa0b4;
+    --accent:#2563eb; --accent-soft:#eef2ff; --accent-line:#c7d7fe;
+    --teal:#0e9aa8; --teal-soft:#e3f6f8; --amber:#d98a06; --amber-soft:#fff4dd;
+    --ok:#0e9a6c; --ok-soft:#e2f6ee; --warn:#c97a06; --warn-soft:#fff3df; --danger:#d83a3a; --danger-soft:#fdeceb;
+    --radius:16px; --shadow:0 1px 2px rgba(22,26,50,.04), 0 10px 30px -14px rgba(22,26,50,.16);
+    --font:"PingFang SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"Cascadia Code","JetBrains Mono",Consolas,monospace;
+  }
+  * { box-sizing:border-box; }
+  html, body { height:100%; }
+  body { margin:0; font:14px/1.6 var(--font); color:var(--text); background:var(--bg); overflow:hidden;
+    background-image:radial-gradient(900px 420px at 0% -10%, rgba(37,99,235,.13), transparent 60%), radial-gradient(800px 380px at 100% -10%, rgba(14,154,168,.12), transparent 60%); background-attachment:fixed; }
+  ::-webkit-scrollbar { width:8px; height:8px; } ::-webkit-scrollbar-thumb { background:#d4d7e4; border-radius:8px; }
+  svg.i { width:16px; height:16px; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+
+  header { height:62px; padding:0 22px; display:flex; align-items:center; gap:14px; background:rgba(255,255,255,.72); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+  .logo { width:34px; height:34px; border-radius:11px; display:grid; place-items:center; color:#fff; background:linear-gradient(135deg,#2563eb 0%,#0ea5a5 100%); box-shadow:0 6px 14px -6px rgba(37,99,235,.7); }
+  .logo svg { width:18px; height:18px; }
+  header h1 { font-size:16px; margin:0; font-weight:700; letter-spacing:.2px; }
+  header .sub { font-size:12px; color:var(--muted); }
+  .spacer { flex:1; }
+  .pill { display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); background:#fff; border:1px solid var(--line); border-radius:999px; padding:4px 11px; white-space:nowrap; flex:none; }
+  .banner { background:var(--danger-soft); color:var(--danger); font-size:12.5px; padding:6px 14px; border-bottom:1px solid #f6c9c9; }
+
+  main { height:calc(100vh - 62px); padding:16px 22px 18px; display:grid; grid-template-columns:minmax(400px,36%) 1fr; gap:16px; min-height:0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); display:flex; flex-direction:column; min-height:0; overflow:hidden; }
+  .card-h { padding:10px 14px; border-bottom:1px solid var(--line-2); display:flex; align-items:center; gap:8px; flex:none; flex-wrap:wrap; }
+  .card-h h2 { font-size:13px; margin:0; font-weight:700; letter-spacing:.3px; display:flex; align-items:center; gap:8px; }
+  .card-h h2 .n { font:11px var(--mono); color:var(--muted-2); font-weight:500; }
+  .hint { font-size:12px; color:var(--muted); }
+  .btn { border:1px solid var(--line); background:#fff; color:var(--text); font:13px var(--font); border-radius:10px; padding:7px 14px; cursor:pointer; display:inline-flex; align-items:center; gap:6px; transition:.15s; white-space:nowrap; flex:none; }
+  .btn:hover:not(:disabled) { border-color:#c9cce0; background:#fafbff; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  .btn.pri { background:linear-gradient(135deg,#2563eb,#0ea5a5); color:#fff; border:0; font-weight:600; box-shadow:0 6px 14px -6px rgba(37,99,235,.7); }
+
+  /* 对话 */
+  #log { flex:1; overflow:auto; padding:16px; display:flex; flex-direction:column; gap:14px; }
+  .msg { display:flex; gap:10px; max-width:100%; animation:up .28s ease-out; }
+  @keyframes up { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+  .msg.user { flex-direction:row-reverse; }
+  .avatar { width:30px; height:30px; border-radius:10px; flex:none; display:grid; place-items:center; font-size:12px; font-weight:700; margin-top:2px; }
+  .msg.user .avatar { background:#e9ebf3; color:#4a5068; }
+  .msg.ai .avatar { background:linear-gradient(135deg,#2563eb,#0ea5a5); color:#fff; }
+  .bubble { max-width:calc(100% - 44px); border-radius:14px; padding:10px 13px; }
+  .msg.user .bubble { background:linear-gradient(135deg,#2563eb,#0ea5a5); color:#fff; border-bottom-right-radius:5px; box-shadow:0 6px 14px -8px rgba(37,99,235,.7); white-space:pre-wrap; }
+  .msg.ai .bubble { background:#f5f6fb; border:1px solid var(--line-2); border-bottom-left-radius:5px; }
+  .bubble .body { line-height:1.75; }
+  .bubble.error .body { color:var(--danger); }
+  .bubble pre { background:#1e2130; color:#e6e8f2; border-radius:9px; padding:10px 12px; overflow:auto; font:12.5px/1.6 var(--mono); margin:8px 0; }
+  .bubble code { font:12.5px var(--mono); background:#e9ebf5; border-radius:5px; padding:1px 5px; }
+  .bubble pre code { background:none; padding:0; color:inherit; font:inherit; }
+  .cite { display:inline-block; font:11px var(--mono); color:#2563eb; background:var(--accent-soft); border-radius:5px; padding:0 5px; margin:0 1px; vertical-align:1px; cursor:pointer; }
+  .meta { margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; }
+  .tag { font-size:11px; color:var(--muted); background:#fff; border:1px solid var(--line); border-radius:6px; padding:1px 7px; }
+  .tag.ok { color:var(--ok); background:var(--ok-soft); border-color:#c3ead9; } .tag.warn { color:var(--warn); background:var(--warn-soft); border-color:#f5dcae; }
+  .tag.teal { color:var(--teal); background:var(--teal-soft); border-color:#bfe6ea; } .tag.int { color:#2563eb; background:var(--accent-soft); border-color:var(--accent-line); }
+  .tag.bad { color:var(--danger); background:var(--danger-soft); border-color:#f6c9c9; }
+  .sources { margin-top:8px; font-size:12px; color:var(--muted); border-top:1px dashed var(--line); padding-top:6px; }
+  .sources div { padding:1px 0; }
+  .sources b { color:#2563eb; font-weight:600; margin-right:4px; font-family:var(--mono); }
+  .sources a { color:#2563eb; text-decoration:none; } .sources a:hover { text-decoration:underline; }
+  .typing { display:inline-flex; gap:4px; padding:4px 2px; }
+  .typing i { width:6px; height:6px; border-radius:50%; background:#b4b8d0; animation:b 1.1s infinite; }
+  .typing i:nth-child(2) { animation-delay:.15s; } .typing i:nth-child(3) { animation-delay:.3s; }
+  @keyframes b { 0%,60%,100% { transform:none; opacity:.4; } 30% { transform:translateY(-4px); opacity:1; } }
+  .composer { flex:none; border-top:1px solid var(--line-2); padding:10px 12px 12px; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:9px; }
+  .chip { font-size:12px; color:var(--muted); background:#fff; border:1px solid var(--line); border-radius:999px; padding:4px 11px; cursor:pointer; transition:.15s; }
+  .chip:hover:not(:disabled) { color:#2563eb; border-color:#c7d7fe; background:var(--accent-soft); }
+  .chip:disabled { opacity:.5; cursor:not-allowed; }
+  .input-row { display:flex; gap:8px; align-items:flex-end; }
+  .input-row textarea { flex:1; resize:none; font:14px var(--font); padding:10px 12px; border:1px solid var(--line); border-radius:12px; outline:none; background:#fafafd; height:44px; max-height:110px; transition:.15s; }
+  .input-row textarea:focus { border-color:#2563eb; background:#fff; box-shadow:0 0 0 3px rgba(37,99,235,.12); }
+  .input-row textarea:disabled { opacity:.6; }
+  .send { width:44px; height:44px; border-radius:12px; border:0; background:linear-gradient(135deg,#2563eb,#0ea5a5); color:#fff; cursor:pointer; display:grid; place-items:center; box-shadow:0 6px 14px -6px rgba(37,99,235,.7); transition:.15s; }
+  .send:disabled { background:#c5c8da; box-shadow:none; cursor:not-allowed; }
+
+  /* 右侧标签页 */
+  .tabs { display:flex; gap:4px; padding:8px 12px 0; border-bottom:1px solid var(--line-2); flex:none; align-items:center; }
+  .tab { font:13px var(--font); padding:8px 14px; border:0; background:none; color:var(--muted); cursor:pointer; border-radius:10px 10px 0 0; position:relative; }
+  .tab:hover { color:var(--text); background:#f7f8fc; }
+  .tab.on { color:#2563eb; font-weight:700; }
+  .tab.on::after { content:""; position:absolute; left:12px; right:12px; bottom:-1px; height:2px; background:#2563eb; border-radius:2px; }
+  .pane { flex:1; min-height:0; overflow:auto; display:none; }
+  .pane.on { display:block; }
+
+  /* 流程 */
+  .stepper { padding:16px 14px 10px; display:grid; grid-template-columns:repeat(5,1fr); gap:8px; }
+  .step { position:relative; text-align:center; }
+  .step .box { height:38px; border-radius:11px; border:1px dashed #d8dbe8; background:#fafafd; display:grid; place-items:center; color:var(--muted-2); font-weight:600; font-size:12px; transition:.25s; padding:0 6px; }
+  .step:not(:last-child)::after { content:""; position:absolute; right:-6px; top:18px; width:10px; height:2px; background:#d8dbe8; }
+  .step.active .box { border:1px solid:#2563eb; color:#2563eb; background:var(--accent-soft); animation:pulse 1.2s infinite; }
+  @keyframes pulse { 0%,100% { box-shadow:0 0 0 0 rgba(37,99,235,.25); } 50% { box-shadow:0 0 0 5px rgba(37,99,235,0); } }
+  .step.done .box { border:1px solid #c7d7fe; color:#2563eb; background:var(--accent-soft); }
+  .step.skip .box { border:1px solid #bfe6ea; color:var(--teal); background:var(--teal-soft); }
+  .step small { display:block; font:11px var(--mono); color:var(--muted-2); margin-top:4px; height:14px; }
+  .step.done small { color:#2563eb; } .step.skip small { color:var(--teal); }
+  .rewrite { margin:4px 16px 10px; padding:9px 12px; border-radius:10px; background:#f7f8fc; border:1px solid var(--line-2); font-size:12.5px; display:none; }
+  .rewrite.show { display:block; }
+  .rewrite .q { font-weight:600; } .rewrite .arr { color:var(--muted-2); margin:0 6px; } .rewrite .to { color:#2563eb; font-weight:600; }
+  .rewrite .sum { color:var(--muted); margin-top:3px; font-size:12px; }
+  .stages { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:4px 16px 10px; }
+  .stage { border:1px solid var(--line-2); border-radius:12px; padding:10px 12px; min-height:150px; }
+  .stage h3 { font-size:12.5px; margin:0 0 6px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .stage h3 small { color:var(--muted-2); font-weight:400; font-size:11px; }
+  .item { padding:4px 0; border-top:1px dashed var(--line-2); cursor:pointer; }
+  .item:first-of-type { border-top:0; }
+  .item .t { display:flex; justify-content:space-between; gap:8px; font-size:12.5px; }
+  .item .t span:first-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .item .sc { font:11.5px var(--mono); color:var(--muted); flex:none; }
+  .item .track { height:4px; background:#f0f1f6; border-radius:4px; margin-top:3px; overflow:hidden; }
+  .item .track i { display:block; height:100%; background:#2563eb; border-radius:4px; }
+  .stage.bm .item .track i { background:var(--amber); } .stage.vec .item .track i { background:var(--teal); } .stage.rrf .item .track i { background:#7b78f0; }
+  .item .fx { display:none; margin-top:4px; font-size:12px; color:var(--muted); background:#fafafd; border-radius:7px; padding:5px 8px; line-height:1.6; }
+  .item.open .fx { display:block; }
+  .from { font-size:10.5px; padding:0 5px; border-radius:999px; background:#f0f1f6; color:var(--muted); margin-left:4px; }
+  .final { padding:4px 16px 14px; }
+  .final h3 { font-size:12.5px; margin:4px 0 6px; }
+  .final .src { display:flex; gap:8px; padding:5px 0; border-top:1px dashed var(--line-2); font-size:12.5px; align-items:baseline; }
+  .final .src b { color:#2563eb; font-family:var(--mono); flex:none; }
+  .final .src a { color:var(--text); text-decoration:none; font-weight:600; }
+  .final .src a:hover { color:#2563eb; }
+  .final .src .cs { color:var(--muted); font-size:12px; }
+  .final .src.flash { animation:flash 1.4s ease-out; }
+  @keyframes flash { 0% { background:#fff3c4; } 100% { background:transparent; } }
+  .empty { color:var(--muted-2); font-size:12.5px; padding:14px 16px; }
+
+  /* 模式对比 */
+  .modes { padding:12px 16px; }
+  table.m { width:100%; border-collapse:collapse; font-size:12.5px; }
+  table.m th, table.m td { border:1px solid var(--line-2); padding:7px 9px; text-align:left; vertical-align:top; }
+  table.m th { background:#f7f8fc; font-weight:600; font-size:12px; }
+  table.m td.mono { font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  table.m tr.hl td { background:#f5f8ff; }
+  .hit { display:flex; justify-content:space-between; gap:10px; align-items:baseline; padding:2px 0; border-top:1px dashed var(--line-2); }
+  .hit:first-child { border-top:0; }
+  .hit .ht { min-width:0; }
+  .hit .ht b { display:block; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .hit .ht small { display:block; color:var(--muted); font-size:11.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .hit span:last-child { font-family:var(--mono); color:var(--muted); flex:none; }
+  .note { font-size:12.5px; color:var(--muted); background:#f7f8fc; border:1px solid var(--line-2); border-radius:10px; padding:9px 12px; margin-top:10px; line-height:1.7; }
+
+  /* 评测 */
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; padding:14px 16px 4px; }
+  .kpi { border:1px solid var(--line-2); border-radius:12px; padding:11px 13px; }
+  .kpi label { font-size:11.5px; color:var(--muted-2); display:block; letter-spacing:.3px; }
+  .kpi .v { font:700 24px/1.25 var(--font); font-variant-numeric:tabular-nums; }
+  .kpi .v small { font:500 12px var(--font); color:var(--muted); }
+  .sec { padding:8px 16px 4px; }
+  .sec h3 { font-size:13px; margin:8px 0 4px; }
+  .bars { display:grid; grid-template-columns:auto 1fr auto; gap:6px 12px; align-items:center; font-size:12.5px; padding:4px 0 10px; }
+  .bars .track { height:9px; background:#f0f1f6; border-radius:9px; overflow:hidden; }
+  .bars .track i { display:block; height:100%; background:linear-gradient(90deg,#2563eb,#0ea5a5); border-radius:9px; }
+  .bars .track i.warm { background:linear-gradient(90deg,#f59e0b,#ef4444); }
+  .bars .num { font-family:var(--mono); color:var(--muted); font-variant-numeric:tabular-nums; }
+  .qa { border-top:1px solid var(--line-2); padding:8px 16px; cursor:pointer; }
+  .qa .h { display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; }
+  .qa .id { font:11px var(--mono); color:var(--muted-2); flex:none; width:30px; }
+  .qa .q { font-size:13px; flex:1; min-width:200px; }
+  .qa .d { display:none; margin-top:6px; padding:8px 10px; background:#fafafd; border-radius:8px; font-size:12.5px; color:#3a3f52; }
+  .qa.open .d { display:block; }
+  .qa .d b { color:var(--muted); font-weight:600; }
+  .caveat { margin:8px 16px 16px; font-size:12.5px; color:#8a5200; background:var(--amber-soft); border:1px solid #f5dcae; border-radius:10px; padding:9px 12px; line-height:1.7; }
+
+  @media (max-width:1180px) { body { overflow:auto; } main { height:auto; grid-template-columns:1fr; } #log { min-height:360px; max-height:60vh; } .pane { overflow:visible; } .kpis { grid-template-columns:1fr 1fr; } .stages { grid-template-columns:1fr; } }
+  @media (max-width:640px) { header { height:auto; flex-wrap:wrap; padding:10px 16px; row-gap:8px; } header .sub, #corpus, #model { display:none; } .stepper { grid-template-columns:repeat(3,1fr); row-gap:10px; } .kpis { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+  <div><h1>RAG 知识库 · 检索增强问答</h1><div class="sub">查询改写 → BM25 + 向量双路召回 → RRF 融合 → bge-reranker 精排 → 带引用的流式回答</div></div>
+  <div class="spacer"></div>
+  <span class="pill" id="corpus">语料加载中…</span>
+  <span class="pill" id="model">模型加载中…</span>
+</header>
+<div class="banner" id="banner" style="display:none"></div>
+<main>
+  <section class="card">
+    <div class="card-h"><h2>对话 <span class="n">多仓库开发者文档 + GitHub Issues</span></h2><span class="spacer"></span><input id="api-key" placeholder="API Key（服务端启用鉴权时填写）" style="width:230px;padding:4px 8px;font-size:12px" autocomplete="off"><span class="hint" id="cache-stat"></span><button class="btn" id="clear" style="padding:5px 11px">清空对话</button></div>
+    <div id="log"><div class="empty">问一个 FastAPI 相关的问题。多轮追问时，右侧会显示查询是怎么被改写的。</div></div>
+    <div class="composer">
+      <div class="chips" id="chips"></div>
+      <div class="input-row">
+        <textarea id="q" placeholder="输入问题，回车发送（Shift+回车换行）" rows="1"></textarea>
+        <button class="send" id="send" title="发送"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="tabs">
+      <button class="tab on" data-pane="chain">检索链路</button>
+      <button class="tab" data-pane="modes">检索模式对比</button>
+      <button class="tab" data-pane="eval">评测结果</button>
+      <span class="spacer"></span>
+      <span class="hint" id="turn-ms" style="padding-right:6px"></span>
+    </div>
+    <div class="pane on" id="pane-chain">
+      <div class="stepper" id="stepper"></div>
+      <div class="rewrite" id="rewrite"></div>
+      <div class="stages">
+        <div class="stage bm"><h3>② BM25 关键词召回 <small>各取前 20，显示前 6</small></h3><div id="st-bm25"><div class="empty" style="padding:8px 0">等待提问</div></div></div>
+        <div class="stage vec"><h3>② 向量召回 <small>bge-m3 余弦相似度</small></h3><div id="st-vector"><div class="empty" style="padding:8px 0">等待提问</div></div></div>
+        <div class="stage rrf"><h3>③ RRF 融合 <small>两路按名次求和，取前 20 候选</small></h3><div id="st-rrf"><div class="empty" style="padding:8px 0">等待提问</div></div></div>
+        <div class="stage"><h3>④ bge-reranker 精排 <small>取前 10 子块，映射回父块去重</small></h3><div id="st-reranked"><div class="empty" style="padding:8px 0">等待提问</div></div></div>
+      </div>
+      <div class="final"><h3>⑤ 交给模型作参考的片段（点击可打开原文）</h3><div id="final"><div class="empty" style="padding:8px 0">等待提问</div></div></div>
+    </div>
+    <div class="pane" id="pane-modes">
+      <div class="modes">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <span class="hint">用最近一次的查询，分别用四种检索方式各跑一遍，看前 3 条召回有什么不同：</span><span class="spacer"></span>
+          <button class="btn pri" id="run-modes">开始对比</button>
+        </div>
+        <div id="modes-body" style="margin-top:10px"><div class="empty" style="padding:10px 0">先在左边问一个问题，再来这里对比。</div></div>
+        <div class="note"><b>怎么读：</b>四种模式在 30 道评测题上只差 1～2 道题，差距在噪声范围内——中文问题和文档用词高度重合，关键词匹配本来就很强。所以这个项目真正的收益在「多轮改写」和「能解释每一步」，而不是单纯堆检索组件。具体数字见「评测结果」标签。</div>
+      </div>
+    </div>
+    <div class="pane" id="pane-eval"><div id="eval-body"><div class="empty">加载中…</div></div></div>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CHIPS = ['FastAPI 怎么声明一个请求头参数？', '它和普通参数有什么区别？', '依赖注入是什么意思？', '怎么做文件上传？'];
+const STEPS = [['rewrite','① 查询改写'],['bm','② 双路召回'],['rrf','③ RRF 融合'],['rerank','④ 精排'],['gen','⑤ 生成回答']];
+const MODES = [['bm25','只用 BM25','关键词匹配，毫秒级'],['vector','只用向量','语义相似，bge-m3'],['hybrid','双路 + RRF','不重排'],['full','双路 + RRF + 重排','完整链路']];
+let history = [], summary = '', busy = false, lastQuery = '', st = {}, times = {};
+
+// API Key：服务端配置了 API_KEYS 后，受保护的接口要带 X-API-Key 请求头。密钥只保存在浏览器的 localStorage 里
+function apiKeyHeaders() { const k = (localStorage.getItem('rag_api_key') || '').trim(); return k ? {'X-API-Key': k} : {}; }
+function httpError(status, detail) {
+  if (status === 401) return '需要 API Key：请把服务端 .env 里 API_KEYS 中的密钥填到右上角的输入框';
+  if (status === 429) return '请求太频繁，已被限流，请稍后再试';
+  return detail || ('HTTP ' + status);
+}
+async function api(url, opts) {
+  opts = Object.assign({}, opts || {}); opts.headers = Object.assign({}, opts.headers || {}, apiKeyHeaders());
+  const r = await fetch(url, opts); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(httpError(r.status, j.detail)); return j;
+}
+
+/* ---------- 文本渲染：极简 markdown ---------- */
+function rich(text) {
+  const blocks = [];
+  let t = esc(text).replace(/```([\w-]*)\n?([\s\S]*?)```/g, (_, lang, code) => { blocks.push(`<pre><code>${code.replace(/\n$/, '')}</code></pre>`); return `\u0000${blocks.length - 1}\u0000`; });
+  t = t.replace(/`([^`\n]+)`/g, '<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/\[(\d+)\]/g, '<span class="cite" data-n="$1">[$1]</span>');
+  return t.replace(/\u0000(\d+)\u0000/g, (_, i) => blocks[+i]);
+}
+
+/* ---------- 流程 ---------- */
+function renderSteps() {
+  $('stepper').innerHTML = STEPS.map(([id, label]) => `<div class="step ${st[id] || ''}"><div class="box">${label}</div><small>${times[id] || ''}</small></div>`).join('');
+  $('turn-ms').textContent = times.total ? `总耗时 ${times.total}` : '';
+}
+function resetChain() {
+  st = {}; times = {}; $('rewrite').className = 'rewrite';
+  for (const id of ['st-bm25', 'st-vector', 'st-rrf', 'st-reranked', 'final']) $(id).innerHTML = '<div class="empty" style="padding:8px 0">等待提问</div>';
+  renderSteps();
+}
+function stageList(el, items, key) {
+  if (!items || !items.length) { el.innerHTML = '<div class="empty" style="padding:8px 0">没有结果</div>'; return; }
+  const mx = Math.max(...items.map(x => Number(x[key]) || 0), 1e-9);
+  el.innerHTML = items.map((x) => `<div class="item"><div class="t"><span>${esc(x.title.split(' > ').slice(-1)[0] || x.text.slice(0, 30))}${(x.from || []).map(f => `<span class="from">${f === 'bm25' ? 'BM25' : '向量'}</span>`).join('')}</span><span class="sc">${Number(x[key]).toFixed(key === 'rrf' ? 4 : 3)}</span></div><div class="track"><i style="width:${Math.round(Number(x[key]) / mx * 100)}%"></i></div><div class="fx">${esc(x.text)}</div></div>`).join('');
+  el.querySelectorAll('.item').forEach(it => it.onclick = () => it.classList.toggle('open'));
+}
+function renderDebug(d) {
+  if (!d || !Object.keys(d).length) return;
+  stageList($('st-bm25'), d.bm25, 'score'); stageList($('st-vector'), d.vector, 'score'); stageList($('st-rrf'), d.rrf, 'rrf'); stageList($('st-reranked'), d.reranked, 'score');
+}
+function renderSources(sources) {
+  if (!sources || !sources.length) return;
+  $('final').innerHTML = sources.map(s => `<div class="src"><b>[${s.n}]</b><a href="${esc(s.url)}" target="_blank" title="${esc(s.child_text)}">${esc(s.title)}</a><span class="cs">${Number(s.score).toFixed(3)}</span></div>`).join('');
+}
+function sourcesInline(sources) {
+  if (!sources || !sources.length) return '';
+  return `<div class="sources">${sources.map(s => `<div><b>[${s.n}]</b><a href="${esc(s.url)}" target="_blank">${esc(s.title)}</a></div>`).join('')}</div>`;
+}
+
+/* ---------- 对话 ---------- */
+function scrollLog() { $('log').scrollTop = $('log').scrollHeight; }
+function addUser(text) {
+  if ($('log').querySelector('.empty')) $('log').innerHTML = '';
+  $('log').insertAdjacentHTML('beforeend', `<div class="msg user"><div class="avatar">你</div><div class="bubble"></div></div>`);
+  $('log').lastElementChild.querySelector('.bubble').textContent = text; scrollLog();
+}
+function addAI() {
+  const el = document.createElement('div');
+  el.className = 'msg ai';
+  el.innerHTML = `<div class="avatar">AI</div><div class="bubble"><div class="body"><span class="typing"><i></i><i></i><i></i></span></div><div class="meta"></div></div>`;
+  $('log').appendChild(el); scrollLog();
+  return el;
+}
+function setBusy(v) { busy = v; $('send').disabled = v; $('q').disabled = v; document.querySelectorAll('.chip').forEach(c => c.disabled = v); if (!v) $('q').focus(); }
+async function loadCacheStat() {
+  try {
+    const s = await api('/api/stats'); const c = s.cache || {};
+    const all = s.usage || {}; const tok = Object.values(all).reduce((n, v) => n + (v.total_tokens || 0), 0);
+    $('cache-stat').textContent = `语义缓存：命中 ${c.hits || 0} 次 / 未命中 ${c.misses || 0} 次 · 本次运行累计 ${tok.toLocaleString()} tokens`;
+  } catch (_) {}
+}
+
+async function send(question) {
+  if (busy || !question.trim()) return;
+  setBusy(true); addUser(question); resetChain();
+  st.rewrite = 'active'; renderSteps();
+  const el = addAI(), body = el.querySelector('.body'), meta = el.querySelector('.meta');
+  try {
+    const res = await fetch('/api/chat', {method: 'POST', headers: Object.assign({'Content-Type': 'application/json'}, apiKeyHeaders()), body: JSON.stringify({question, history, summary})});
+    if (!res.ok) { body.textContent = httpError(res.status, (await res.json()).detail); el.querySelector('.bubble').classList.add('error'); return; }
+    let text = '', sources = [], q = question;
+    const reader = res.body.getReader(), dec = new TextDecoder(); let buf = '';
+    while (true) {
+      const {value, done} = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, {stream: true});
+      let idx;
+      while ((idx = buf.indexOf('\n\n')) >= 0) {
+        const line = buf.slice(0, idx); buf = buf.slice(idx + 2);
+        if (!line.startsWith('data:')) continue;
+        const ev = JSON.parse(line.slice(5));
+        if (ev.type === 'query') {
+          q = ev.query; st.rewrite = 'done'; times.rewrite = '完成'; renderSteps();
+          const rw = $('rewrite'); rw.className = 'rewrite show';
+          rw.innerHTML = `检索用的查询：<span class="q">${esc(question)}</span>${ev.rewritten ? `<span class="arr">→</span><span class="to">${esc(ev.query)}</span> <span class="tag int">已改写</span>` : ' <span class="tag">无需改写</span>'}` +
+            (summary ? `<div class="sum">用到的对话摘要：${esc(summary.slice(0, 160))}</div>` : '');
+        } else if (ev.type === 'sources') {
+          sources = ev.items; st.bm = 'done'; st.rrf = 'done'; st.rerank = 'done'; st.gen = 'active'; times.gen = '生成中'; renderSteps();
+          renderDebug(ev.debug); renderSources(sources);
+        } else if (ev.type === 'delta') {
+          text += ev.text; body.innerHTML = rich(text); scrollLog();
+        } else if (ev.type === 'done') {
+          sources = ev.sources || sources;
+          const u = ev.usage || {};
+          if (ev.cached) {
+            st = {rewrite: 'done', bm: 'skip', rrf: 'skip', rerank: 'skip', gen: 'skip'};
+            times = {rewrite: `${ev.rewrite_ms} ms`, bm: '缓存命中', rrf: '缓存命中', rerank: '缓存命中', gen: '直接复用', total: `${ev.total_ms} ms`};
+            renderDebug(ev.debug || {}); renderSources(sources);
+            $('st-reranked').innerHTML = '<div class="empty" style="padding:8px 0">这次没有重新检索：答案直接复用</div>';
+          } else {
+            st.gen = 'done';
+            times = {rewrite: `${ev.rewrite_ms} ms`, bm: '完成', rrf: '完成', rerank: '完成', gen: `首字 ${ev.first_token_ms} ms`, total: `${ev.total_ms} ms`};
+          }
+          renderSteps();
+          meta.innerHTML = (ev.cached ? `<span class="tag ok">语义缓存命中 · 相似度 ${Number(ev.cache_score).toFixed(3)}</span>` : '<span class="tag">缓存未命中</span>') +
+            (ev.cached ? '' : `<span class="tag">检索 ${ev.retrieve_ms} ms</span><span class="tag">首字 ${ev.first_token_ms} ms</span>`) +
+            `<span class="tag">总耗时 ${ev.total_ms} ms</span>` + (u.prompt_tokens ? `<span class="tag">tokens ${u.prompt_tokens} + ${u.completion_tokens}</span>` : '');
+          body.insertAdjacentHTML('afterend', sourcesInline(sources));
+          scrollLog();
+          if (ev.summary) summary = ev.summary;
+          history.push({role: 'user', content: question}, {role: 'assistant', content: text});
+          if (history.length > 8) history = history.slice(-8);
+          lastQuery = q; loadCacheStat();
+          if (!$('modes-body').dataset.done) $('modes-body').innerHTML = `<div class="hint" style="padding:10px 0">已就绪：将用查询「${esc(q)}」对比四种模式，点右上角「开始对比」。</div>`;
+        } else if (ev.type === 'error') { body.textContent = ev.message; el.querySelector('.bubble').classList.add('error'); }
+      }
+    }
+  } catch (err) { body.textContent = '请求失败：' + err; el.querySelector('.bubble').classList.add('error'); }
+  finally { setBusy(false); }
+}
+document.addEventListener('click', (e) => {   // 点回答里的 [n]：跳到右侧对应的来源
+  if (!e.target.classList.contains('cite')) return;
+  const n = e.target.dataset.n;
+  const row = [...document.querySelectorAll('#final .src')].find(r => r.querySelector('b')?.textContent === `[${n}]`);
+  if (row) { row.scrollIntoView({behavior: 'smooth', block: 'center'}); row.classList.remove('flash'); void row.offsetWidth; row.classList.add('flash'); }
+});
+
+/* ---------- 模式对比 ---------- */
+$('run-modes').onclick = async () => {
+  if (!lastQuery || $('run-modes').disabled) return;
+  $('run-modes').disabled = true; $('run-modes').textContent = '对比中…';
+  const out = {};
+  await Promise.all(MODES.map(async ([m]) => {
+    const t0 = performance.now();
+    try { const r = await api(`/api/search?q=${encodeURIComponent(lastQuery)}&mode=${m}`); out[m] = {...r, ms: Math.round(performance.now() - t0)}; }
+    catch (err) { out[m] = {error: err.message, hits: [], ms: 0}; }
+  }));
+  $('run-modes').disabled = false; $('run-modes').textContent = '重新对比'; $('modes-body').dataset.done = '1';
+  $('modes-body').innerHTML = `<div class="hint" style="margin-bottom:6px">查询：<b>${esc(lastQuery)}</b></div><table class="m"><thead><tr><th style="width:170px">模式</th><th>前 3 条召回（标题 · 分数）</th><th style="width:90px">耗时</th></tr></thead><tbody>` +
+    MODES.map(([m, name, desc]) => `<tr class="${m === 'full' ? 'hl' : ''}"><td><b>${name}</b><br><span class="hint">${desc}</span></td><td>${(out[m]?.hits || []).slice(0, 3).map(h => `<div class="hit"><span class="ht"><b title="${esc(h.title)}">${esc(h.title.split(' > ').slice(-1)[0])}</b><small title="${esc(h.child_text)}">${esc(h.child_text)}</small></span><span>${Number(h.score).toFixed(3)}</span></div>`).join('') || `<span class="hint">${esc(out[m]?.error || '无结果')}</span>`}</td><td class="mono">${out[m]?.ms} ms</td></tr>`).join('') + '</tbody></table>';
+};
+
+/* ---------- 评测 ---------- */
+let evalLoaded = false;
+async function loadEval() {
+  if (evalLoaded) return; evalLoaded = true;
+  try {
+    const e = await api('/api/eval'); const el = $('eval-body');
+    if (!e.ok) { el.innerHTML = `<div class="empty">${esc(e.note)}</div>`; return; }
+    const s = e.summary || {}, a = e.ablation || {}, rw = e.rewrite || {};
+    const pc = (v) => ((v || 0) * 100).toFixed(1);
+    const bar = (v, warm) => `<div class="track"><i class="${warm ? 'warm' : ''}" style="width:${Math.round((v || 0) * 100)}%"></i></div>`;
+    const rname = {raw: '不改写', rewrite: '只用最近几轮改写', 'summary+rewrite': '对话摘要 + 改写'};
+    el.innerHTML = `
+      <div class="kpis">
+        <div class="kpi"><label>答案准确率（裁判打分）</label><div class="v">${pc(s.accuracy)}<small>%</small></div><div class="hint">${s.n || 0} 题</div></div>
+        <div class="kpi"><label>章节命中 Hit@5</label><div class="v">${pc(s['section_hit@5'])}<small>%</small></div><div class="hint">完整链路</div></div>
+        <div class="kpi"><label>关键点覆盖率</label><div class="v">${pc(s.keyword_coverage)}<small>%</small></div><div class="hint">对照参考答案</div></div>
+        <div class="kpi"><label>评测题数</label><div class="v">${s.n_single || 0}<small> 单轮 + </small>${s.n_multi || 0}<small> 多轮</small></div><div class="hint">被测模型 ${esc((e.model || '').split('/').pop())}</div></div>
+      </div>
+      <div class="sec"><h3>A. 检索消融（单轮题，章节级命中）</h3><div class="bars">${MODES.map(([m, name]) => `<span>${name}</span>${bar(a[m]?.['section_hit@5'], m === 'full')}<span class="num">${pc(a[m]?.['section_hit@5'])}% · MRR ${(a[m]?.['mrr_section@5'] || 0).toFixed(3)} · ${a[m]?.latency_ms ?? '—'} ms</span>`).join('')}</div></div>
+      <div class="sec"><h3>B. 多轮指代改写（多轮追问，章节级命中）</h3><div class="bars">${['raw', 'rewrite', 'summary+rewrite'].map(k => `<span>${rname[k]}</span>${bar(rw[k]?.['section_hit@5'], k === 'summary+rewrite')}<span class="num">${pc(rw[k]?.['section_hit@5'])}% · ${rw[k]?.n ?? ''} 题</span>`).join('')}</div></div>
+      <div class="sec"><h3>C. 逐题明细（点击展开）</h3></div>
+      <div>${(e.answers || []).map(x => { const ok = x.judge?.verdict === 'correct'; return `<div class="qa"><div class="h"><span class="id">${esc(x.id)}</span><span class="q">${esc(x.question)}</span><span class="tag ${x.type === 'multi' ? 'teal' : ''}">${x.type === 'multi' ? '多轮' : '单轮'}</span><span class="tag ${x.hit ? 'ok' : 'bad'}">${x.hit ? '章节命中' : '未命中'}</span><span class="tag ${ok ? 'ok' : 'bad'}">${ok ? '回答正确' : '回答有误'}</span></div>
+        <div class="d"><div><b>实际检索的查询：</b>${esc(x.query)}</div><div><b>系统回答：</b>${esc((x.answer || '').trim().slice(0, 500))}</div><div><b>参考答案：</b>${esc(x.ref)}</div><div><b>裁判理由：</b>${esc(x.judge?.reason)}</div><div><b>召回的前 3 条：</b>${(x.top_titles || []).slice(0, 3).map(esc).join(' ｜ ')}　<b>标准章节：</b>${esc(x.gold_title)}</div></div></div>`; }).join('')}</div>
+      <div class="caveat"><b>这些数字要怎么说：</b>样本只有 30 题，模型出题、裁判也是模型，±1 道题就是 3～4 个百分点。换一套评测集，BM25 和完整链路的先后会反过来（合并两套 44 题后完整链路领先约 9 个百分点）。所以只讲趋势，并主动说明局限。</div>`;
+    el.querySelectorAll('.qa').forEach(q => q.onclick = () => q.classList.toggle('open'));
+  } catch (err) { $('eval-body').innerHTML = `<div class="empty">评测结果加载失败：${esc(err.message)}</div>`; evalLoaded = false; }
+}
+
+/* ---------- 标签页 ---------- */
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t));
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + t.dataset.pane));
+  if (t.dataset.pane === 'eval') loadEval();
+});
+
+$('chips').innerHTML = CHIPS.map(c => `<button class="chip">${esc(c)}</button>`).join('');
+document.querySelectorAll('.chip').forEach(c => c.onclick = () => send(c.textContent));
+$('send').onclick = () => { const v = $('q').value; $('q').value = ''; $('q').style.height = ''; send(v); };
+$('q').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('send').click(); } });
+$('q').addEventListener('input', () => { $('q').style.height = '44px'; $('q').style.height = Math.min(110, $('q').scrollHeight) + 'px'; });
+$('clear').onclick = () => {
+  history = []; summary = ''; lastQuery = '';
+  $('log').innerHTML = '<div class="empty">问一个 FastAPI 相关的问题。多轮追问时，右侧会显示查询是怎么被改写的。</div>';
+  $('modes-body').innerHTML = '<div class="empty" style="padding:10px 0">先在左边问一个问题，再来这里对比。</div>';
+  resetChain(); $('q').focus();
+};
+
+(async () => {
+  try {
+    const s = await api('/api/stats'); const c = s.corpus;
+    $('corpus').textContent = c.parents ? `语料 ${c.docs} 篇（文档 ${c.docs_by_kind.doc} + issue ${c.docs_by_kind.issue}）· 父块 ${c.parents} · 子块 ${c.children}` : '还没有索引：请先运行 python ingest.py';
+    $('model').textContent = `${s.models.chat.split('/').pop()} + ${s.models.embed.split('/').pop()} + ${s.models.rerank.split('/').pop()}`;
+    const w = s.index_status || {}, rb = w.last_rebuild;
+    $('corpus').title = w.interval_s ? `自动更新：每 ${w.interval_s}s 检查一次文档来源；上次检查 ${w.last_check || '—'}；上次重建 ${rb ? rb.at + '（' + rb.duration_s + 's，新算 ' + rb.embedded + ' 个向量）' : '尚未发生'}${w.error ? '；' + w.error : ''}` : '';
+    $('api-key').placeholder = s.auth_enabled ? 'API Key（服务端已启用鉴权，必填）' : 'API Key（服务端未启用鉴权，可留空）';
+    loadCacheStat(); renderSteps();
+  } catch (err) { $('banner').style.display = ''; $('banner').textContent = '连不上服务：' + err.message; }
+  $('api-key').value = localStorage.getItem('rag_api_key') || '';
+  $('api-key').addEventListener('input', () => localStorage.setItem('rag_api_key', $('api-key').value.trim()));
+  $('q').focus();
+})();
+</script>
+</body>
+</html>
