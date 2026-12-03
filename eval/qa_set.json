@@ -11,9 +11,9 @@
       "http://localhost:8080"
     ],
     "gold": {
-      "pid": "41a847c49c178436",
-      "title": "cors > CORS（跨域资源共享） > 步骤",
-      "doc_id": "doc:docs/zh/docs/tutorial/cors.md",
+      "pid": "a5fb59c6f71850ea",
+      "title": "fastapi > CORS（跨域资源共享） { #cors-cross-origin-resource-sharing } > CORS（跨域资源共享） > 使用 `CORSMiddleware`",
+      "doc_id": "doc:fastapi/fastapi/docs/zh/docs/tutorial/cors.md",
       "url": "https://github.com/fastapi/fastapi/blob/master/docs/zh/docs/tutorial/cors.md"
     }
   },
@@ -29,9 +29,9 @@
       "参数"
     ],
     "gold": {
-      "pid": "6b8efa9a2330f1ac",
-      "title": "body multiple params > 请求体 - 多个参数 > 多个请求体参数和查询参数",
-      "doc_id": "doc:docs/zh/docs/tutorial/body-multiple-params.md",
+      "pid": "04fbcad93d24d0e5",
+      "title": "fastapi > 请求体 - 多个参数 { #body-multiple-parameters } > 请求体 - 多个参数 > 混合使用 `Path`、`Query` 和请求体参数",
+      "doc_id": "doc:fastapi/fastapi/docs/zh/docs/tutorial/body-multiple-params.md",
       "url": "https://github.com/fastapi/fastapi/blob/master/docs/zh/docs/tutorial/body-multiple-params.md"
     }
   },
@@ -47,9 +47,9 @@
       "uvicorn.run"
     ],
     "gold": {
-      "pid": "60883f84902f91c8",
-      "title": "debugging > 调试 > 调用 `uvicorn` > 关于 `__name__ == \"__main__\"` > 更多细节",
-      "doc_id": "doc:docs/zh/docs/tutorial/debugging.md",
+      "pid": "a65c8d6d5cbef411",
+      "title": "fastapi > 调试 { #debugging } > 其他一些代码",
+      "doc_id": "doc:fastapi/fastapi/docs/zh/docs/tutorial/debugging.md",
       "url": "https://github.com/fastapi/fastapi/blob/master/docs/zh/docs/tutorial/debugging.md"
     }
   },
@@ -65,9 +65,9 @@
       "独立验证"
     ],
     "gold": {
-      "pid": "4fa6ebcc0d415a89",
-      "title": "request form models > 表单模型 > 组合表单模型",
-      "doc_id": "doc:docs/zh/docs/tutorial/request-form-models.md",
+      "pid": "2fee7f60a6f9dd60",
+      "title": "fastapi > 表单模型 { #form-models } > 表单模型 > 组合表单模型",
+      "doc_id": "doc:fastapi/fastapi/docs/zh/docs/tutorial/request-form-models.md",
       "url": "https://github.com/fastapi/fastapi/blob/master/docs/zh/docs/tutorial/request-form-models.md"
     }
   },
@@ -83,9 +83,9 @@
       "AsyncIterable"
     ],
     "gold": {
-      "pid": "124e8e357084e777",
-      "title": "server sent events > 服务器发送事件（SSE） > 使用 FastAPI 流式传输 SSE",
-      "doc_id": "doc:docs/zh/docs/tutorial/server-sent-events.md",
+      "pid": "cb96977f7f4fb562",
+      "title": "fastapi > 服务器发送事件（SSE） { #server-sent-events-sse } > 服务器发送事件（SSE） > 使用 FastAPI 流式传输 SSE",
+      "doc_id": "doc:fastapi/fastapi/docs/zh/docs/tutorial/server-sent-events.md",
       "url": "https://github.com/fastapi/fastapi/blob/master/docs/zh/docs/tutorial/server-sent-events.md"
     }
   },
@@ -101,9 +101,9 @@
       "默认值"
     ],
     "gold": {
-      "pid": "39dc88f507493a06",
-      "title": "query params > 查询参数 > 必选查询参数",
-      "doc_id": "doc:docs/zh/docs/tutorial/query-params.md",
+      "pid": "69bb399cb5f39a88",
+      "title": "fastapi > 查询参数 { #query-parameters } > 查询参数 > 必选查询参数",
+      "doc_id": "doc:fastapi/fastapi/docs/zh/docs/tutorial/query-params.md",
       "url": "https://github.com/fastapi/fastapi/blob/master/docs/zh/docs/tutorial/query-params.md"
     }
   },
@@ -119,27 +119,27 @@
       "Markdown"
     ],
     "gold": {
-      "pid": "d43a979c5c408ee6",
-      "title": "path operation configuration > 路径操作配置 > 从 docstring 获取描述",
-      "doc_id": "doc:docs/zh/docs/tutorial/path-operation-configuration.md",
+      "pid": "ae51f7e2ed73b13f",
+      "title": "fastapi > 路径操作配置 { #path-operation-configuration } > 路径操作配置 > 从 docstring 获取描述",
+      "doc_id": "doc:fastapi/fastapi/docs/zh/docs/tutorial/path-operation-configuration.md",
       "url": "https://github.com/fastapi/fastapi/blob/master/docs/zh/docs/tutorial/path-operation-configuration.md"
     }
   },
   {
     "id": "S08",
     "type": "single",
-    "question": "如何在 FastAPI 中使用子模型作为请求体的属性类型？",
+    "question": "怎么把子模型作为属性类型用在请求体里？",
     "history": [],
-    "answer": "你可以将一个模型定义作为另一个模型的属性类型，FastAPI 会自动处理嵌套数据的校验、转换和文档生成。",
+    "answer": "可以在请求体模型中定义子模型作为属性类型，FastAPI 会自动处理嵌套数据的校验和文档生成。",
     "keywords": [
       "子模型",
       "请求体",
-      "自动文档"
+      "FastAPI"
     ],
     "gold": {
-      "pid": "c44f0488bf79752e",
-      "title": "body nested models > 请求体 - 嵌套模型 > 嵌套模型 > 将子模型用作类型",
-      "doc_id": "doc:docs/zh/docs/tutorial/body-nested-models.md",
+      "pid": "dda2f895846c2de6",
+      "title": "fastapi > 请求体 - 嵌套模型 { #body-nested-models } > 请求体 - 嵌套模型 > 嵌套模型 > 将子模型用作类型",
+      "doc_id": "doc:fastapi/fastapi/docs/zh/docs/tutorial/body-nested-models.md",
       "url": "https://github.com/fastapi/fastapi/blob/master/docs/zh/docs/tutorial/body-nested-models.md"
     }
   },
@@ -155,9 +155,9 @@
       "Body"
     ],
     "gold": {
-      "pid": "f60bba73c4f62086",
-      "title": "request forms > 表单数据 > 定义 `Form` 参数",
-      "doc_id": "doc:docs/zh/docs/tutorial/request-forms.md",
+      "pid": "e1f708d0d2c03699",
+      "title": "fastapi > 表单数据 { #form-data } > 表单数据 > 定义 `Form` 参数",
+      "doc_id": "doc:fastapi/fastapi/docs/zh/docs/tutorial/request-forms.md",
       "url": "https://github.com/fastapi/fastapi/blob/master/docs/zh/docs/tutorial/request-forms.md"
     }
   },
@@ -173,9 +173,9 @@
       "Uvicorn"
     ],
     "gold": {
-      "pid": "619fbdf184aaf102",
-      "title": "index > 教程 - 用户指南 > 运行代码",
-      "doc_id": "doc:docs/zh/docs/tutorial/index.md",
+      "pid": "8a20a53dab88f5ea",
+      "title": "fastapi > 教程 - 用户指南 { #tutorial-user-guide } > 教程 - 用户指南 > 运行代码",
+      "doc_id": "doc:fastapi/fastapi/docs/zh/docs/tutorial/index.md",
       "url": "https://github.com/fastapi/fastapi/blob/master/docs/zh/docs/tutorial/index.md"
     }
   },
@@ -191,9 +191,9 @@
       "依赖项"
     ],
     "gold": {
-      "pid": "d92bf35211d27452",
-      "title": "classes as dependencies > 类作为依赖项 > 什么构成了依赖项",
-      "doc_id": "doc:docs/zh/docs/tutorial/dependencies/classes-as-dependencies.md",
+      "pid": "a42a2142787c46dd",
+      "title": "fastapi > 类作为依赖项 { #classes-as-dependencies } > 类作为依赖项 > 类作为依赖项",
+      "doc_id": "doc:fastapi/fastapi/docs/zh/docs/tutorial/dependencies/classes-as-dependencies.md",
       "url": "https://github.com/fastapi/fastapi/blob/master/docs/zh/docs/tutorial/dependencies/classes-as-dependencies.md"
     }
   },
@@ -209,9 +209,9 @@
       "50"
     ],
     "gold": {
-      "pid": "223871e677f2f558",
-      "title": "query params str validations > 查询参数和字符串校验 > 在 `q` 的 `Annotated` 中添加 `Query`",
-      "doc_id": "doc:docs/zh/docs/tutorial/query-params-str-validations.md",
+      "pid": "edcd9fd8902ccda0",
+      "title": "fastapi > 查询参数和字符串校验 { #query-parameters-and-string-validations } > 查询参数和字符串校验 > 在 `q` 的 `Annotated` 中添加 `Query`",
+      "doc_id": "doc:fastapi/fastapi/docs/zh/docs/tutorial/query-params-str-validations.md",
       "url": "https://github.com/fastapi/fastapi/blob/master/docs/zh/docs/tutorial/query-params-str-validations.md"
     }
   },
@@ -227,9 +227,9 @@
       "forbid"
     ],
     "gold": {
-      "pid": "14cfbaf056a86726",
-      "title": "header param models > Header 参数模型 > 禁止额外的 Headers",
-      "doc_id": "doc:docs/zh/docs/tutorial/header-param-models.md",
+      "pid": "c191663fb95566dc",
+      "title": "fastapi > Header 参数模型 { #header-parameter-models } > Header 参数模型 > 禁止额外的 Headers",
+      "doc_id": "doc:fastapi/fastapi/docs/zh/docs/tutorial/header-param-models.md",
       "url": "https://github.com/fastapi/fastapi/blob/master/docs/zh/docs/tutorial/header-param-models.md"
     }
   },
@@ -245,9 +245,9 @@
       "未使用参数"
     ],
     "gold": {
-      "pid": "336a204af3f73f15",
-      "title": "dependencies in path operation decorators > 路径操作装饰器依赖项 > 在*路径操作装饰器*中添加 `dependencies` 参数",
-      "doc_id": "doc:docs/zh/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+      "pid": "883e3f5f3b2294a8",
+      "title": "fastapi > 路径操作装饰器依赖项 { #dependencies-in-path-operation-decorators } > 路径操作装饰器依赖项 > 在*路径操作装饰器*中添加 `dependencies` 参数",
+      "doc_id": "doc:fastapi/fastapi/docs/zh/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md",
       "url": "https://github.com/fastapi/fastapi/blob/master/docs/zh/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md"
     }
   },
@@ -263,9 +263,9 @@
       "栈"
     ],
     "gold": {
-      "pid": "7496824259a8df4a",
-      "title": "middleware > 中间件 > 多个中间件的执行顺序",
-      "doc_id": "doc:docs/zh/docs/tutorial/middleware.md",
+      "pid": "707770e311e69d17",
+      "title": "fastapi > 中间件 { #middleware } > 中间件 > 多个中间件的执行顺序",
+      "doc_id": "doc:fastapi/fastapi/docs/zh/docs/tutorial/middleware.md",
       "url": "https://github.com/fastapi/fastapi/blob/master/docs/zh/docs/tutorial/middleware.md"
     }
   },
@@ -281,9 +281,9 @@
       "响应体"
     ],
     "gold": {
-      "pid": "8d8d64c3afb5352c",
-      "title": "response status code > 响应状态码 > 关于 HTTP 状态码",
-      "doc_id": "doc:docs/zh/docs/tutorial/response-status-code.md",
+      "pid": "6a26dc9d3a9bc03c",
+      "title": "fastapi > 响应状态码 { #response-status-code } > 响应状态码 > 关于 HTTP 状态码",
+      "doc_id": "doc:fastapi/fastapi/docs/zh/docs/tutorial/response-status-code.md",
       "url": "https://github.com/fastapi/fastapi/blob/master/docs/zh/docs/tutorial/response-status-code.md"
     }
   },
@@ -299,9 +299,9 @@
       "Pydantic"
     ],
     "gold": {
-      "pid": "a4f0b02c0d0381db",
-      "title": "schema extra example > 声明请求示例数据 > Pydantic 模型中的额外 JSON Schema 数据",
-      "doc_id": "doc:docs/zh/docs/tutorial/schema-extra-example.md",
+      "pid": "7c0bc1d3e0bb7cbd",
+      "title": "fastapi > 声明请求示例数据 { #declare-request-example-data } > 声明请求示例数据 > Pydantic 模型中的额外 JSON Schema 数据",
+      "doc_id": "doc:fastapi/fastapi/docs/zh/docs/tutorial/schema-extra-example.md",
       "url": "https://github.com/fastapi/fastapi/blob/master/docs/zh/docs/tutorial/schema-extra-example.md"
     }
   },
@@ -317,9 +317,9 @@
       "/users/{user_id}"
     ],
     "gold": {
-      "pid": "ef2478c46cfe1e94",
-      "title": "path params > 路径参数 > 顺序很重要",
-      "doc_id": "doc:docs/zh/docs/tutorial/path-params.md",
+      "pid": "0fee8f59ebf2b496",
+      "title": "fastapi > 路径参数 { #path-parameters } > 路径参数 > 顺序很重要",
+      "doc_id": "doc:fastapi/fastapi/docs/zh/docs/tutorial/path-params.md",
       "url": "https://github.com/fastapi/fastapi/blob/master/docs/zh/docs/tutorial/path-params.md"
     }
   },
@@ -335,9 +335,9 @@
       "ImportError"
     ],
     "gold": {
-      "pid": "55b0626148bb88e7",
+      "pid": "2534fc71b52b7a0b",
       "title": "Issue #15535: Broken optional orjson/ujson install can break importing fastapi.responses",
-      "doc_id": "issue:15535",
+      "doc_id": "issue:fastapi/fastapi#15535",
       "url": "https://github.com/fastapi/fastapi/issues/15535"
     }
   },
@@ -353,45 +353,45 @@
       "HTML 实体转义"
     ],
     "gold": {
-      "pid": "ebc7073166540b29",
+      "pid": "248878ac2c410d84",
       "title": "Issue #16253: [security] Unescaped interpolation of untrusted values (root_path, title, asset URLs) into Swagger UI / ReDoc HTML enabl",
-      "doc_id": "issue:16253",
+      "doc_id": "issue:fastapi/fastapi#16253",
       "url": "https://github.com/fastapi/fastapi/issues/16253"
     }
   },
   {
     "id": "S21",
     "type": "single",
-    "question": "怎么保证缓存的准确性和失效机制正确？",
+    "question": "如何用 FastAPI 的装饰器实现自动缓存和依赖项失效？",
     "history": [],
-    "answer": "通过测试40多个缓存场景和验证缓存准确性来保证准确性，通过测试失效机制正确性来确保失效机制正确。",
+    "answer": "使用新的缓存装饰器，可以自动缓存响应并基于依赖项变化智能失效，支持 Redis 等后端。",
     "keywords": [
-      "缓存",
-      "准确性",
-      "失效机制"
+      "缓存装饰器",
+      "依赖项",
+      "智能失效"
     ],
     "gold": {
-      "pid": "7d843541c72a85cd",
+      "pid": "79459aeb5fee41bd",
       "title": "Issue #15713: Add automatic request/response caching with smart cache invalidation strategies",
-      "doc_id": "issue:15713",
+      "doc_id": "issue:fastapi/fastapi#15713",
       "url": "https://github.com/fastapi/fastapi/issues/15713"
     }
   },
   {
     "id": "S22",
     "type": "single",
-    "question": "使用 Pydantic 验证时，如何实现跨字段验证？",
+    "question": "怎么在FastAPI里实现跨字段验证和自定义错误提示？",
     "history": [],
-    "answer": "在 FastAPI 中，可以通过 Pydantic 的 `root_validator` 或 `validator` 装饰器实现跨字段验证。",
+    "answer": "可以通过自定义验证规则引擎来支持跨字段验证，并通过规则组合系统实现条件验证，同时提供用户友好的错误信息。",
     "keywords": [
-      "Pydantic",
       "跨字段验证",
-      "validator"
+      "自定义错误消息",
+      "规则组合系统"
     ],
     "gold": {
-      "pid": "ddea054f9e2bdc95",
+      "pid": "9583a670e137d4c5",
       "title": "Issue #15716: Implement advanced input validation with custom rule engine and cross-field validation support",
-      "doc_id": "issue:15716",
+      "doc_id": "issue:fastapi/fastapi#15716",
       "url": "https://github.com/fastapi/fastapi/issues/15716"
     }
   },
@@ -416,9 +416,9 @@
       "自定义异常处理器"
     ],
     "gold": {
-      "pid": "238fd9198364091d",
-      "title": "dependencies with yield > 使用 yield 的依赖项 > 同时使用 `yield` 和 `HTTPException` 的依赖项",
-      "doc_id": "doc:docs/zh/docs/tutorial/dependencies/dependencies-with-yield.md",
+      "pid": "6b3c1532642e8149",
+      "title": "fastapi > 使用 yield 的依赖项 { #dependencies-with-yield } > 使用 yield 的依赖项 > 同时使用 `yield` 和 `HTTPException` 的依赖项",
+      "doc_id": "doc:fastapi/fastapi/docs/zh/docs/tutorial/dependencies/dependencies-with-yield.md",
       "url": "https://github.com/fastapi/fastapi/blob/master/docs/zh/docs/tutorial/dependencies/dependencies-with-yield.md"
     }
   },
@@ -443,9 +443,9 @@
       "许可证名称"
     ],
     "gold": {
-      "pid": "eb9f7d712e1e3068",
-      "title": "metadata > 元数据和文档 URL > API 元数据",
-      "doc_id": "doc:docs/zh/docs/tutorial/metadata.md",
+      "pid": "8a1c7bd93fb7183c",
+      "title": "fastapi > 元数据和文档 URL { #metadata-and-docs-urls } > 元数据和文档 URL > API 元数据",
+      "doc_id": "doc:fastapi/fastapi/docs/zh/docs/tutorial/metadata.md",
       "url": "https://github.com/fastapi/fastapi/blob/master/docs/zh/docs/tutorial/metadata.md"
     }
   },
@@ -470,36 +470,36 @@
       "异常处理器"
     ],
     "gold": {
-      "pid": "df3690126c44d751",
-      "title": "handling errors > 处理错误 > 安装自定义异常处理器",
-      "doc_id": "doc:docs/zh/docs/tutorial/handling-errors.md",
+      "pid": "ad80834e175042e2",
+      "title": "fastapi > 处理错误 { #handling-errors } > 处理错误 > 安装自定义异常处理器",
+      "doc_id": "doc:fastapi/fastapi/docs/zh/docs/tutorial/handling-errors.md",
       "url": "https://github.com/fastapi/fastapi/blob/master/docs/zh/docs/tutorial/handling-errors.md"
     }
   },
   {
     "id": "M04",
     "type": "multi",
-    "question": "它在处理请求头时会如何排序？",
+    "question": "它在响应中如何处理这些值？",
     "history": [
       {
         "role": "user",
-        "content": "如何在 FastAPI 中处理重复的请求头？"
+        "content": "如何在FastAPI中处理重复的请求头？"
       },
       {
         "role": "assistant",
-        "content": "可以通过在类型声明中使用 `list` 来接收重复的请求头，例如声明 `X-Token` 多次出现的请求头时，使用 `list` 类型来获取所有值。"
+        "content": "可以通过在类型声明中使用`list`来接收重复的请求头，例如定义X-Token的多个值。"
       }
     ],
-    "answer": "它会按照请求头在请求中出现的顺序返回值，因此在示例中，'X-Token' 的值按 'bar'、'foo' 的顺序返回。",
+    "answer": "它会将所有重复的请求头值收集到一个列表中，按接收顺序返回。",
     "keywords": [
       "重复请求头",
-      "list类型",
-      "顺序返回"
+      "list",
+      "X-Token"
     ],
     "gold": {
-      "pid": "118637af715795c1",
-      "title": "header params > Header 参数 > 重复的请求头",
-      "doc_id": "doc:docs/zh/docs/tutorial/header-params.md",
+      "pid": "a4b375fd63b856d0",
+      "title": "fastapi > Header 参数 { #header-parameters } > Header 参数 > 重复的请求头",
+      "doc_id": "doc:fastapi/fastapi/docs/zh/docs/tutorial/header-params.md",
       "url": "https://github.com/fastapi/fastapi/blob/master/docs/zh/docs/tutorial/header-params.md"
     }
   },
@@ -524,36 +524,36 @@
       "默认值"
     ],
     "gold": {
-      "pid": "96abec80c60d7771",
-      "title": "query param models > 查询参数模型 > 可选查询参数模型",
-      "doc_id": "doc:docs/zh/docs/tutorial/query-param-models.md",
+      "pid": "4b4f4b095ebd1a09",
+      "title": "fastapi > 查询参数模型 { #query-parameter-models } > 查询参数模型 > 可选查询参数模型",
+      "doc_id": "doc:fastapi/fastapi/docs/zh/docs/tutorial/query-param-models.md",
       "url": "https://github.com/fastapi/fastapi/blob/master/docs/zh/docs/tutorial/query-param-models.md"
     }
   },
   {
     "id": "M06",
     "type": "multi",
-    "question": "它会怎么报告测试结果？",
+    "question": "它怎么导入主模块中的 app 对象？",
     "history": [
       {
         "role": "user",
-        "content": "如何在项目中运行测试？"
+        "content": "在 FastAPI 测试中，测试文件应该放在哪里？"
       },
       {
         "role": "assistant",
-        "content": "你可以通过安装 `pytest` 并使用 `uv run pytest` 命令来运行测试，它会自动检测并执行测试文件。"
+        "content": "测试文件应该放在与主模块相同的包中，例如 `test_main.py` 应该放在 `app` 目录下。"
       }
     ],
-    "answer": "它会显示测试会话的开始信息，包括平台、Python 版本和插件，然后列出收集到的测试文件，并在执行完成后报告通过或失败的测试数量和耗时。",
+    "answer": "它通过相对导入从 main 模块导入 app 对象，例如使用 `from .main import app`。",
     "keywords": [
-      "测试结果",
-      "测试会话",
-      "执行时间"
+      "相对导入",
+      "main模块",
+      "app对象"
     ],
     "gold": {
-      "pid": "b619f82388e51a93",
-      "title": "testing > 测试 > 运行起来",
-      "doc_id": "doc:docs/zh/docs/tutorial/testing.md",
+      "pid": "e6f6ff44ae04c233",
+      "title": "fastapi > 测试 { #testing } > 测试 > 分离测试 > 测试文件",
+      "doc_id": "doc:fastapi/fastapi/docs/zh/docs/tutorial/testing.md",
       "url": "https://github.com/fastapi/fastapi/blob/master/docs/zh/docs/tutorial/testing.md"
     }
   },
@@ -578,9 +578,9 @@
       "log.txt"
     ],
     "gold": {
-      "pid": "d9eccb6b5b0edf4e",
-      "title": "background tasks > 后台任务 > 依赖注入",
-      "doc_id": "doc:docs/zh/docs/tutorial/background-tasks.md",
+      "pid": "1b9a0c756bfa4f7c",
+      "title": "fastapi > 后台任务 { #background-tasks } > 后台任务 > 依赖注入",
+      "doc_id": "doc:fastapi/fastapi/docs/zh/docs/tutorial/background-tasks.md",
       "url": "https://github.com/fastapi/fastapi/blob/master/docs/zh/docs/tutorial/background-tasks.md"
     }
   },
@@ -605,9 +605,9 @@
       "抛出错误"
     ],
     "gold": {
-      "pid": "a2d680c7ad02da8d",
-      "title": "frontend > 前端 > 检查目录",
-      "doc_id": "doc:docs/zh/docs/tutorial/frontend.md",
+      "pid": "3d129438a3417306",
+      "title": "fastapi > 前端 { #frontend } > 前端 > 检查目录",
+      "doc_id": "doc:fastapi/fastapi/docs/zh/docs/tutorial/frontend.md",
       "url": "https://github.com/fastapi/fastapi/blob/master/docs/zh/docs/tutorial/frontend.md"
     }
   },
@@ -699,9 +699,9 @@
       "leak"
     ],
     "gold": {
-      "pid": "7c92d03cbed46c35",
+      "pid": "0977d97ddbc5a4e6",
       "title": "Issue #16254: [security] Debug mode (debug=True) leaks internal file paths, line numbers, and function names via ResponseValidationErr",
-      "doc_id": "issue:16254",
+      "doc_id": "issue:fastapi/fastapi#16254",
       "url": "https://github.com/fastapi/fastapi/issues/16254"
     },
     "repo": "issues"
@@ -870,9 +870,9 @@
       "cache"
     ],
     "gold": {
-      "pid": "75425c9d26b5eab4",
+      "pid": "9624dc26b3802ee0",
       "title": "Issue #15974: Race condition in _IncludedRouter cache rebuild can 404 valid routes and permanently corrupt the candidate cache",
-      "doc_id": "issue:15974",
+      "doc_id": "issue:fastapi/fastapi#15974",
       "url": "https://github.com/fastapi/fastapi/issues/15974"
     },
     "repo": "issues"
@@ -1060,9 +1060,9 @@
       "Pydantic models"
     ],
     "gold": {
-      "pid": "2cef2a59a38f9a42",
+      "pid": "4ac6a4145382a0d4",
       "title": "Issue #16138: bug: jsonable_encoder does not propagate include/exclude to Pydantic models nested in dict values",
-      "doc_id": "issue:16138",
+      "doc_id": "issue:fastapi/fastapi#16138",
       "url": "https://github.com/fastapi/fastapi/issues/16138"
     },
     "repo": "issues"
@@ -1222,18 +1222,18 @@
   {
     "id": "S55",
     "type": "single",
-    "question": "使用translate模块时，如果翻译验证失败三次，最终还会写入磁盘吗？",
+    "question": "如果翻译验证失败3次，FastAPI 会还是写入磁盘吗？",
     "history": [],
-    "answer": "会，即使验证失败三次，翻译结果仍然会被写入磁盘。",
+    "answer": "是的，即使验证失败三次，翻译还是会写入磁盘，这是当前实现的缺陷。",
     "keywords": [
-      "translate",
-      "验证失败",
+      "验证",
+      "三次",
       "写入磁盘"
     ],
     "gold": {
-      "pid": "2e7af466fa7112a1",
+      "pid": "ffa580fff38298a5",
       "title": "Issue #16812: A translation that failed validation three times is written to disk anyway",
-      "doc_id": "issue:16812",
+      "doc_id": "issue:fastapi/fastapi#16812",
       "url": "https://github.com/fastapi/fastapi/issues/16812"
     },
     "repo": "issues"
@@ -1412,18 +1412,18 @@
   {
     "id": "S65",
     "type": "single",
-    "question": "在使用 FastAPI 时，如果 debug=True，响应中会泄露哪些敏感信息？",
+    "question": "在 debug 模式下，FastAPI 返回的错误信息会不会泄露源码文件路径？",
     "history": [],
-    "answer": "当 debug=True 时，响应中会泄露内部文件路径、行号和函数名等信息。",
+    "answer": "是的，debug 模式下会泄露内部文件路径、行号和函数名，建议在生产环境中关闭 debug。",
     "keywords": [
-      "debug=True",
+      "debug",
       "文件路径",
-      "函数名"
+      "错误信息"
     ],
     "gold": {
-      "pid": "5be0d967c33a565a",
+      "pid": "5e1258dc3820695e",
       "title": "Issue #16254: [security] Debug mode (debug=True) leaks internal file paths, line numbers, and function names via ResponseValidationErr",
-      "doc_id": "issue:16254",
+      "doc_id": "issue:fastapi/fastapi#16254",
       "url": "https://github.com/fastapi/fastapi/issues/16254"
     },
     "repo": "issues"
@@ -1572,27 +1572,27 @@
   {
     "id": "M12",
     "type": "multi",
-    "question": "这个泄露的信息中包含了哪些具体的代码位置信息？",
+    "question": "它在响应中具体泄露了什么内容？",
     "history": [
       {
         "role": "user",
-        "content": "在 Issue #16254 中，FastAPI 的调试模式下会泄露哪些敏感信息？"
+        "content": "在 FastAPI 中，当 debug 模式开启且响应验证失败时，会泄露哪些敏感信息？"
       },
       {
         "role": "assistant",
-        "content": "在 FastAPI 的调试模式下（debug=True），会泄露内部文件路径、行号和函数名等敏感信息，例如在异常响应中显示了文件路径 `/tmp/myapp/main.py` 和行号 11。"
+        "content": "当 debug=True 且响应验证失败时，会泄露内部文件路径、行号和函数名，例如在 _format_endpoint_context 中生成的完整堆栈跟踪信息。"
       }
     ],
-    "answer": "这个泄露的信息包含了文件路径、行号和函数名，例如 `/tmp/myapp/main.py` 的第 11 行，以及调用函数 `get_user` 的信息。",
+    "answer": "它泄露了完整的堆栈跟踪，包括绝对文件路径、行号、函数名和端点路径，这些信息会暴露在 500 错误响应中。",
     "keywords": [
+      "堆栈跟踪",
       "文件路径",
-      "行号",
       "函数名"
     ],
     "gold": {
-      "pid": "4412895ae7e5d6e1",
+      "pid": "67339dbe198b4aec",
       "title": "Issue #16254: [security] Debug mode (debug=True) leaks internal file paths, line numbers, and function names via ResponseValidationErr",
-      "doc_id": "issue:16254",
+      "doc_id": "issue:fastapi/fastapi#16254",
       "url": "https://github.com/fastapi/fastapi/issues/16254"
     },
     "repo": "issues"
@@ -1814,9 +1814,9 @@
       "openapi_url"
     ],
     "gold": {
-      "pid": "f2cb53ba9eccc94a",
+      "pid": "8a62277af9476616",
       "title": "Issue #16253: [security] Unescaped interpolation of untrusted values (root_path, title, asset URLs) into Swagger UI / ReDoc HTML enabl",
-      "doc_id": "issue:16253",
+      "doc_id": "issue:fastapi/fastapi#16253",
       "url": "https://github.com/fastapi/fastapi/issues/16253"
     },
     "repo": "issues"

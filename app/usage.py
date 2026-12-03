@@ -10,7 +10,7 @@ import time
 from contextlib import contextmanager
 from contextvars import ContextVar
 
-_current: ContextVar = ContextVar("usage_recorder", default=None)
+_current: ContextVar = ContextVar("usage_recorders", default=())   # 栈：所有正在生效的 recorder，嵌套时每一层都收得到
 
 
 class UsageRecorder:
@@ -43,9 +43,9 @@ session = UsageRecorder()
 
 @contextmanager
 def record():
-    """局部统计。在协程内部使用（同一个 asyncio task 里生效）。"""
+    """局部统计。在协程内部使用（同一个 asyncio task 里生效）。可以嵌套：里层的调用同时记进外层的 recorder。"""
     rec = UsageRecorder()
-    token = _current.set(rec)
+    token = _current.set(_current.get() + (rec,))
     try:
         yield rec
     finally:
@@ -60,7 +60,6 @@ def log(stage: str, kind: str, model: str, used: dict | None, t0: float, **extra
         "prompt_tokens": u.get("prompt_tokens"), "completion_tokens": u.get("completion_tokens"),
         "total_tokens": u.get("total_tokens"), **extra,
     }
-    rec = _current.get()
-    if rec is not None:
+    for rec in _current.get():
         rec.add(entry)
     session.add(entry)

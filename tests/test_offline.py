@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import numpy as np  # noqa: E402
 
-from app import cost, ratelimit, usage  # noqa: E402
+from app import cost, ratelimit, sources, usage  # noqa: E402
 from app.cache import MemorySemanticCache  # noqa: E402
 from app.chunker import chunk_document  # noqa: E402
 from app.config import settings  # noqa: E402
@@ -120,6 +120,37 @@ with tempfile.TemporaryDirectory() as tmp:
     Path(tmp, "b.md").write_text("world", "utf-8")
     f2 = local_fingerprint(tmp)
 check("本地文档指纹：目录内容变化后指纹改变", f1 != f2)
+check("本地文档指纹：目录不存在时返回空串而不是报错", local_fingerprint(tmp + "_missing") == "")
+
+# ---------- 追加语料目录（EXTRA_DOCS_DIR）：mcp-doc-extract 抽出来的表格 Markdown 并进语料 ----------
+async def _extra_docs(tmp):
+    saved_local, saved_extra = settings.local_docs_dir, settings.extra_docs_dir
+    saved_github = (settings.github_doc_repos, settings.github_repo, settings.github_issue_repos, settings.github_issue_limit)
+    try:
+        settings.local_docs_dir = ""
+        settings.github_doc_repos, settings.github_repo, settings.github_issue_repos, settings.github_issue_limit = "", "", "", 0
+        settings.extra_docs_dir = tmp
+        return await sources.load_corpus_async(log=lambda _: None)
+    finally:
+        settings.local_docs_dir, settings.extra_docs_dir = saved_local, saved_extra
+        settings.github_doc_repos, settings.github_repo, settings.github_issue_repos, settings.github_issue_limit = saved_github
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    Path(tmp, "scanned.md").write_text("# scanned\n\n| 订单号 |\n|---|\n| A1 |", "utf-8")
+    docs = asyncio.run(_extra_docs(tmp))
+check("追加语料目录：目录里的 Markdown 被并进语料", len(docs) == 1 and docs[0]["id"] == "local:scanned.md" and "A1" in docs[0]["text"])
+check("追加语料目录：目录不存在时语料为空而不报错", asyncio.run(_extra_docs(tmp + "_missing")) == [])
+
+# ---------- 用量记录嵌套：里层的调用同时记进外层 ----------
+async def _nested():
+    with usage.record() as outer:
+        usage.log("a", "chat", "m", {"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2}, 0.0)
+        with usage.record() as inner:
+            usage.log("b", "chat", "m", {"prompt_tokens": 3, "completion_tokens": 4, "total_tokens": 7}, 0.0)
+    return outer.tokens()["total_tokens"], inner.tokens()["total_tokens"]
+outer_total, inner_total = asyncio.run(_nested())
+check("用量记录：嵌套时外层收到全部 2 次调用、内层只收到自己的 1 次", (outer_total, inner_total) == (9, 7))
 
 failed = [n for n, ok_ in PASSED if not ok_]
 print(f"\n{len(PASSED) - len(failed)}/{len(PASSED)} 项通过" + (f"，未通过：{failed}" if failed else ""))

@@ -10,6 +10,7 @@ import hashlib
 import json
 import re
 import tarfile
+import time
 from pathlib import Path
 
 import httpx
@@ -104,7 +105,11 @@ def fetch_github_docs(repo: str, docs_path: str, max_files: int | None = None) -
 
 
 def fetch_github_issues(repo: str, limit: int = 100) -> list[dict]:
-    """拉取最近的 issue（不含 PR），标题 + 正文。"""
+    """拉取最近的 issue（不含 PR），标题 + 正文。
+
+    注意：fastapi 这类仓库最近几百个 issue 里绝大多数是 PR 或空正文，按 REST 一页 100 条翻页要翻三十多页，
+    很容易撞上 GitHub 的二级限流（返回 403 + 非列表响应体），结果只拿到几十条。
+    所以默认走下面的 search 接口：一次请求就能拿到 100 条带正文的 issue。"""
     issues: list[dict] = []
     with httpx.Client(headers=_headers(), timeout=30) as client:
         page = 1
@@ -115,7 +120,10 @@ def fetch_github_issues(repo: str, limit: int = 100) -> list[dict]:
             )
             _check_rate_limit(resp)
             items = resp.json()
-            if not isinstance(items, list) or not items:
+            if not isinstance(items, list):
+                # 二级限流等情况下返回的是 {"message": ...}，当「没有更多」处理会静默少抓，这里明确报错
+                raise RuntimeError(f"{repo} issues 翻到第 {page} 页返回异常：{str(items)[:80]}")
+            if not items:
                 break
             for it in items:
                 if "pull_request" in it or not it.get("body"):
@@ -126,7 +134,7 @@ def fetch_github_issues(repo: str, limit: int = 100) -> list[dict]:
                 _cache_write(key, sha, body)
                 issues.append(
                     {
-                        "id": f"issue:{it['number']}",
+                        "id": f"issue:{repo}#{it['number']}",
                         "title": f"Issue #{it['number']}: {it['title']}",
                         "url": it["html_url"],
                         "text": clean_markdown(body),
@@ -139,6 +147,54 @@ def fetch_github_issues(repo: str, limit: int = 100) -> list[dict]:
             if len(items) < 100:
                 break
             page += 1
+            time.sleep(1)  # 连续翻页太快会触发二级限流
+    return issues
+
+
+def fetch_github_issues_search(repo: str, limit: int = 100) -> list[dict]:
+    """用搜索接口一次拿 100 条「有正文的 issue」：`repo:x/y is:issue`。
+
+    好处是不占 core 配额（搜索配额是 10 次/分钟），一次请求就能凑够 100 条；
+    坏处是搜索接口的结果排序/字段和 REST 略有差别，所以只用来补正文，不依赖它的顺序。"""
+    issues: list[dict] = []
+    with httpx.Client(headers=_headers(), timeout=30) as client:
+        page = 1
+        while len(issues) < limit and page <= 10:
+            resp = client.get(
+                f"{API}/search/issues",
+                params={"q": f"repo:{repo} is:issue", "per_page": 100, "page": page, "sort": "created", "order": "desc"},
+            )
+            if resp.status_code in (403, 429):
+                raise RuntimeError(f"搜索接口限流（{resp.status_code}）")
+            if resp.status_code != 200:
+                raise RuntimeError(f"搜索接口返回 {resp.status_code}")
+            payload = resp.json()
+            items = payload.get("items") or []
+            if not items:
+                break
+            for it in items:
+                if not it.get("body"):
+                    continue
+                body = it["body"]
+                key = f"{repo.replace('/', '_')}_issue{it['number']}"
+                sha = hashlib.sha1(body.encode()).hexdigest()[:10]
+                _cache_write(key, sha, body)
+                issues.append(
+                    {
+                        "id": f"issue:{repo}#{it['number']}",
+                        "title": f"Issue #{it['number']}: {it['title']}",
+                        "url": it["html_url"],
+                        "text": clean_markdown(body),
+                        "kind": "issue",
+                        "sha": sha,
+                    }
+                )
+                if len(issues) >= limit:
+                    break
+            if len(items) < 100:
+                break
+            page += 1
+            time.sleep(7)  # 搜索配额 10 次/分钟
     return issues
 
 
@@ -300,20 +356,45 @@ async def fetch_issues_all(log=print) -> list[dict]:
     out: list[dict] = []
     for repo, limit in parse_issue_repos():
         cache = RAW_DIR / "issues" / (repo.replace("/", "__") + ".json")
+        issues = None
         try:
-            issues = await asyncio.to_thread(fetch_github_issues, repo, limit)
+            issues = await asyncio.to_thread(fetch_github_issues_search, repo, limit)
+            if len(issues) < limit:
+                log(f"  {repo}: 搜索接口只拿到 {len(issues)} 条，改用 REST 翻页补齐")
+                rest = await asyncio.to_thread(fetch_github_issues, repo, limit)
+                if len(rest) > len(issues):
+                    issues = rest
         except (RuntimeError, httpx.HTTPError) as exc:
-            if cache.exists():
-                issues = json.loads(cache.read_text("utf-8"))
-                LAST_ERRORS.append(f"{repo}: issues 抓取失败（{str(exc)[:60]}），沿用上次缓存的 {len(issues)} 条")
-                log(f"  {repo}: 接口不可用，沿用缓存的 {len(issues)} 条 issue")
-            else:
-                issues = []
-                LAST_ERRORS.append(f"{repo}: issues 抓取失败且没有缓存（{str(exc)[:60]}）")
-                log(f"  {repo}: issues 抓取失败（{str(exc)[:80]}）")
-            out.extend(issues)
-            continue
+            log(f"  {repo}: 搜索接口不可用（{str(exc)[:60]}），改用 REST 翻页")
+            try:
+                issues = await asyncio.to_thread(fetch_github_issues, repo, limit)
+            except (RuntimeError, httpx.HTTPError) as exc2:
+                if cache.exists():
+                    issues = json.loads(cache.read_text("utf-8"))
+                    LAST_ERRORS.append(f"{repo}: issues 抓取失败（{str(exc2)[:60]}），沿用上次缓存的 {len(issues)} 条")
+                    log(f"  {repo}: 接口不可用，沿用缓存的 {len(issues)} 条 issue")
+                else:
+                    issues = []
+                    LAST_ERRORS.append(f"{repo}: issues 抓取失败且没有缓存（{str(exc2)[:60]}）")
+                    log(f"  {repo}: issues 抓取失败（{str(exc2)[:80]}）")
+                out.extend(issues)
+                continue
         cache.parent.mkdir(parents=True, exist_ok=True)
+        # 与旧缓存取并集：issue 是随时间累积的知识，旧 issue 不应因为掉出「最近 N 条」就被清出索引
+        # （评测集的 gold 引用着旧 issue，清掉会让题目失效）。按 id 去重，新抓的优先；总量封顶防止无限增长。
+        if cache.exists():
+            try:
+                old = json.loads(cache.read_text("utf-8"))
+                # 旧缓存可能是旧 id 格式（issue:编号），统一成当前格式（issue:repo#编号），避免同一条 issue 以两种 id 重复入库
+                for i in old:
+                    m = re.match(r"^issue:(\d+)$", i.get("id", ""))
+                    if m:
+                        i["id"] = f"issue:{repo}#{m.group(1)}"
+                fresh_ids = {i["id"] for i in issues}
+                issues = issues + [i for i in old if i["id"] not in fresh_ids]
+            except (json.JSONDecodeError, OSError):
+                pass
+        issues = issues[: max(limit * 3, 300)]
         cache.write_text(json.dumps(issues, ensure_ascii=False), "utf-8")
         out.extend(issues)
         log(f"  {repo}: {len(issues)} 条 issue")
@@ -326,17 +407,24 @@ async def load_corpus_async(log=print) -> list[dict]:
     调用后请检查 LAST_ERRORS：非空说明有来源没能完整读到。"""
     LAST_ERRORS.clear()
     if settings.local_docs_dir:
-        return load_local_docs(settings.local_docs_dir)
-    docs: list[dict] = []
-    if settings.github_doc_repos:
-        more, _ = await load_repo_corpus(log=log)
-        docs.extend(more)
-    if settings.github_repo and not settings.github_doc_repos:
-        docs.extend(fetch_github_docs(settings.github_repo, settings.github_docs_path))
-    if settings.github_issue_repos:
-        docs.extend(await fetch_issues_all(log=log))
-    elif settings.github_repo and settings.github_issue_limit:
-        docs.extend(fetch_github_issues(settings.github_repo, settings.github_issue_limit))
+        docs = load_local_docs(settings.local_docs_dir)
+    else:
+        docs = []
+        if settings.github_doc_repos:
+            more, _ = await load_repo_corpus(log=log)
+            docs.extend(more)
+        if settings.github_repo and not settings.github_doc_repos:
+            docs.extend(fetch_github_docs(settings.github_repo, settings.github_docs_path))
+        if settings.github_issue_repos:
+            docs.extend(await fetch_issues_all(log=log))
+        elif settings.github_repo and settings.github_issue_limit:
+            docs.extend(fetch_github_issues(settings.github_repo, settings.github_issue_limit))
+    # 追加目录（EXTRA_DOCS_DIR）：本地文档抽取的结果等，和上面的语料取并集
+    if settings.extra_docs_dir and Path(settings.extra_docs_dir).expanduser().exists():
+        extra = load_local_docs(settings.extra_docs_dir)
+        if extra:
+            log(f"追加本地文档 {len(extra)} 篇（EXTRA_DOCS_DIR）")
+        docs.extend(extra)
     return _dedupe(docs)
 
 
@@ -355,8 +443,10 @@ def _dedupe(docs: list[dict]) -> list[dict]:
 
 
 def local_fingerprint(folder: str) -> str:
-    """本地文档目录的指纹：任何文件新增 / 修改 / 删除都会变。watcher 用它判断要不要重建索引。"""
+    """本地文档目录的指纹：任何文件新增 / 修改 / 删除都会变。watcher 用它判断要不要重建索引。目录不存在返回空串。"""
     root = Path(folder).expanduser()
+    if not root.exists():
+        return ""
     h = hashlib.sha1()
     for p in sorted(root.rglob("*")):
         if p.is_file() and p.suffix.lower() in (".md", ".txt", ".pdf", ".rst", ".mdx"):

@@ -54,8 +54,17 @@ async def _post_with_retry(
                 return response
             body = response.text
             # 这类错误重试也没用，直接抛出
-            if response.status_code in (400, 401, 403, 404):
+            if response.status_code in (401, 403, 404):
                 raise LLMError(_friendly(response.status_code, body))
+            if response.status_code == 400:
+                # 硅基流动偶发把正常请求判成「参数不合法」（code 20015），同一条请求重发就好；
+                # 模型名填错这类真错误重试两次后照样抛出来
+                if attempt >= 2:
+                    raise LLMError(_friendly(response.status_code, body))
+                last_error = _friendly(response.status_code, body)
+                await response.aclose()
+                await asyncio.sleep(1.0)
+                continue
             last_error = _friendly(response.status_code, body)
             await response.aclose()
         except (httpx.TimeoutException, httpx.TransportError) as exc:
@@ -237,3 +246,44 @@ async def vision_json(image_base64: str, prompt: str, stage: str = "vision") -> 
         # OCR 类模型可能直接吐文字而不是 JSON：当作纯文本值。
         # 模型没有自报置信度，这里给一个固定的中高值（想拿到真实的逐格置信分，换会输出 JSON 的 VL 模型）
         return {"value": text, "confidence": 0.7}
+
+
+async def vision_json_list(image_base64: str, prompt: str, stage: str = "vision") -> list:
+    """给视觉模型一张图（base64 PNG），要求返回 JSON 数组（按行批量读值用）。数组解析失败抛 LLMError，不猜。"""
+    payload = {
+        "model": settings.vl_model,
+        "messages": [
+            {
+                "role": "user",
+                "content": [
+                    {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{image_base64}"}},
+                    {"type": "text", "text": prompt},
+                ],
+            }
+        ],
+        "temperature": 0.0,
+        "max_tokens": 1024,
+    }
+    t0 = time.perf_counter()
+    with tracing.observation(stage, "generation", [{"prompt": prompt}], settings.vl_model) as gen:
+        async with _client() as client:
+            response = await _post_with_retry(client, f"{settings.base_url}/chat/completions", payload)
+        data = response.json()
+        usage.log(stage, "chat", settings.vl_model, data.get("usage"), t0, vision=True)
+        text = data["choices"][0]["message"]["content"].strip()
+        gen.finish(text, data.get("usage"))
+    text = text.strip()
+    if text.startswith("```"):
+        text = text.strip("`")
+        if text.lower().startswith("json"):
+            text = text[4:]
+    start, end = text.find("["), text.rfind("]")
+    if start == -1 or end <= start:
+        raise LLMError(f"模型没有返回 JSON 数组：{text[:200]}")
+    try:
+        result = json.loads(text[start : end + 1])
+    except json.JSONDecodeError as exc:
+        raise LLMError(f"模型输出的 JSON 数组不合法：{exc.msg}；开头：{text[:80]}") from exc
+    if not isinstance(result, list):
+        raise LLMError(f"模型返回的不是数组：{text[:200]}")
+    return result

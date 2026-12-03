@@ -5,6 +5,7 @@
   - 本地文件夹（LOCAL_DOCS_DIR）：对文件的路径、修改时间、大小取指纹，任何新增 / 修改 / 删除都会改变指纹
   - GitHub 仓库：对每个仓库查询最新一次提交，带上 If-None-Match（ETag）。没有新提交时服务器返回 304，
     这类请求不计入 GitHub 接口的每小时配额
+  - 追加目录（EXTRA_DOCS_DIR）：mcp-doc-extract 抽出来的表格 Markdown 写在这里，同样按文件指纹检测变化
 发现变化后做一次增量重建：重新下载有变化的仓库压缩包、重新切块，内容没变的块复用已有的向量，
 只给新增或修改的块算向量。所以几万个块的语料，更新一篇文档也只需要给那一篇文档的块算向量。
 
@@ -39,28 +40,32 @@ class IndexWatcher:
 
     # ---------- 变化检测 ----------
     async def source_fingerprint(self) -> str:
+        """所有语料来源的指纹：GitHub 仓库（或 LOCAL_DOCS_DIR）+ 追加目录 EXTRA_DOCS_DIR。任何一处变化都会让指纹变。"""
+        parts: list[str] = []
         if settings.local_docs_dir:
-            return await asyncio.to_thread(local_fingerprint, settings.local_docs_dir)
-        headers = {"Accept": "application/vnd.github+json", "User-Agent": "rag-demo"}
-        if settings.github_token:
-            headers["Authorization"] = f"Bearer {settings.github_token}"
-        parts = []
-        async with httpx.AsyncClient(timeout=20, headers=headers, follow_redirects=True) as client:
-            for repo, branch, _ in [_parse_repo_spec(s) for s in settings.github_doc_repos.split(";") if s.strip()]:
-                url = f"https://api.github.com/repos/{repo}/commits?sha={branch}&per_page=1"
-                extra = {"If-None-Match": self.etags[repo]} if repo in self.etags else {}
-                try:
-                    resp = await client.get(url, headers=extra)
-                except httpx.HTTPError as exc:
-                    self.state["error"] = f"{repo}: {exc!r}"[:200]
-                    parts.append(f"{repo}={self.etags.get(repo, '')}")   # 查不到就沿用上次的值
-                    continue
-                if resp.status_code in (200, 304):
-                    self.etags[repo] = resp.headers.get("etag", "")
-                    self.state["error"] = None
-                else:
-                    self.state["error"] = f"{repo}: HTTP {resp.status_code}" + ("（接口配额用完，稍后自动重试）" if resp.status_code in (403, 429) else "")
-                parts.append(f"{repo}={self.etags.get(repo, '')}")
+            parts.append(await asyncio.to_thread(local_fingerprint, settings.local_docs_dir))
+        else:
+            headers = {"Accept": "application/vnd.github+json", "User-Agent": "rag-demo"}
+            if settings.github_token:
+                headers["Authorization"] = f"Bearer {settings.github_token}"
+            async with httpx.AsyncClient(timeout=20, headers=headers, follow_redirects=True) as client:
+                for repo, branch, _ in [_parse_repo_spec(s) for s in settings.github_doc_repos.split(";") if s.strip()]:
+                    url = f"https://api.github.com/repos/{repo}/commits?sha={branch}&per_page=1"
+                    extra = {"If-None-Match": self.etags[repo]} if repo in self.etags else {}
+                    try:
+                        resp = await client.get(url, headers=extra)
+                    except httpx.HTTPError as exc:
+                        self.state["error"] = f"{repo}: {exc!r}"[:200]
+                        parts.append(f"{repo}={self.etags.get(repo, '')}")   # 查不到就沿用上次的值
+                        continue
+                    if resp.status_code in (200, 304):
+                        self.etags[repo] = resp.headers.get("etag", "")
+                        self.state["error"] = None
+                    else:
+                        self.state["error"] = f"{repo}: HTTP {resp.status_code}" + ("（接口配额用完，稍后自动重试）" if resp.status_code in (403, 429) else "")
+                    parts.append(f"{repo}={self.etags.get(repo, '')}")
+        if settings.extra_docs_dir:
+            parts.append("extra=" + await asyncio.to_thread(local_fingerprint, settings.extra_docs_dir))
         return hashlib.sha1(";".join(parts).encode("utf-8")).hexdigest()
 
     # ---------- 重建 ----------

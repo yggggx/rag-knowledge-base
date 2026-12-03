@@ -1,54 +1,60 @@
 {
   "model": "THUDM/GLM-4-9B-0414",
   "corpus": {
-    "docs": 87,
+    "docs": 2676,
     "docs_by_kind": {
-      "doc": 45,
-      "issue": 42
+      "doc": 2486,
+      "issue": 190
     },
-    "parents": 607,
-    "children": 1783
+    "parents": 28909,
+    "children": 82607,
+    "backend": "PgVectorIndex",
+    "tables": {
+      "parents": 28909,
+      "children": 82607,
+      "child_vectors": 82607
+    }
   },
   "ablation": {
     "bm25": {
-      "n": 22,
-      "section_hit@5": 0.682,
-      "doc_hit@5": 0.818,
-      "mrr_section@5": 0.549,
-      "mrr_doc@5": 0.761,
-      "latency_ms": 2
+      "n": 88,
+      "section_hit@5": 0.443,
+      "doc_hit@5": 0.477,
+      "mrr_section@5": 0.292,
+      "mrr_doc@5": 0.366,
+      "latency_ms": 310
     },
     "vector": {
-      "n": 22,
-      "section_hit@5": 0.818,
-      "doc_hit@5": 0.955,
-      "mrr_section@5": 0.712,
-      "mrr_doc@5": 0.833,
-      "latency_ms": 329
+      "n": 88,
+      "section_hit@5": 0.773,
+      "doc_hit@5": 0.818,
+      "mrr_section@5": 0.664,
+      "mrr_doc@5": 0.738,
+      "latency_ms": 712
     },
     "hybrid": {
-      "n": 22,
-      "section_hit@5": 0.773,
-      "doc_hit@5": 0.864,
-      "mrr_section@5": 0.61,
-      "mrr_doc@5": 0.807,
-      "latency_ms": 320
+      "n": 88,
+      "section_hit@5": 0.727,
+      "doc_hit@5": 0.795,
+      "mrr_section@5": 0.524,
+      "mrr_doc@5": 0.626,
+      "latency_ms": 674
     },
     "full": {
-      "n": 22,
-      "section_hit@5": 0.909,
-      "doc_hit@5": 0.955,
-      "mrr_section@5": 0.795,
-      "mrr_doc@5": 0.932,
-      "latency_ms": 778
+      "n": 88,
+      "section_hit@5": 0.795,
+      "doc_hit@5": 0.864,
+      "mrr_section@5": 0.69,
+      "mrr_doc@5": 0.775,
+      "latency_ms": 1144
     }
   },
   "rewrite": {
     "raw": {
-      "n": 8,
-      "section_hit@5": 0.875,
-      "doc_hit@5": 1.0,
-      "mrr_section@5": 0.719,
+      "n": 32,
+      "section_hit@5": 0.188,
+      "doc_hit@5": 0.219,
+      "mrr_section@5": 0.135,
       "queries": [
         {
           "id": "M01",
@@ -64,7 +70,7 @@
         },
         {
           "id": "M04",
-          "query": "它在处理请求头时会如何排序？"
+          "query": "它在响应中如何处理这些值？"
         },
         {
           "id": "M05",
@@ -72,7 +78,7 @@
         },
         {
           "id": "M06",
-          "query": "它会怎么报告测试结果？"
+          "query": "它怎么导入主模块中的 app 对象？"
         },
         {
           "id": "M07",
@@ -81,14 +87,110 @@
         {
           "id": "M08",
           "query": "它在什么情况下会抛出错误？"
+        },
+        {
+          "id": "M09",
+          "query": "这个功能支持哪些扩展的发现和创建？"
+        },
+        {
+          "id": "M10",
+          "query": "这个在多端如何实现？"
+        },
+        {
+          "id": "M11",
+          "query": "它默认会考虑所有检索到的文档吗？"
+        },
+        {
+          "id": "M12",
+          "query": "它在响应中具体泄露了什么内容？"
+        },
+        {
+          "id": "M13",
+          "query": "它在恢复聊天时还能继续使用吗？"
+        },
+        {
+          "id": "M14",
+          "query": "它如何帮助减少代码重复？"
+        },
+        {
+          "id": "M15",
+          "query": "这个按钮在不同部署中如何保持一致？"
+        },
+        {
+          "id": "M16",
+          "query": "这个命令支持指定数据库路径吗？"
+        },
+        {
+          "id": "M17",
+          "query": "这个工具调用的名称是什么？"
+        },
+        {
+          "id": "M18",
+          "query": "这个配置会代理所有子域名的请求吗？"
+        },
+        {
+          "id": "M19",
+          "query": "它是什么类型的对象？"
+        },
+        {
+          "id": "M20",
+          "query": "这个操作具体在哪个文件的哪一行？"
+        },
+        {
+          "id": "M21",
+          "query": "这个组会如何处理消息的打印？"
+        },
+        {
+          "id": "M22",
+          "query": "它在检索时如何处理关系路径？"
+        },
+        {
+          "id": "M23",
+          "query": "它在数据库中是如何被刷新的？"
+        },
+        {
+          "id": "M24",
+          "query": "它在推荐系统中表现如何？"
+        },
+        {
+          "id": "M25",
+          "query": "它在处理响应时如何实现逐块读取？"
+        },
+        {
+          "id": "M26",
+          "query": "它有哪些属性可以用来获取文件信息？"
+        },
+        {
+          "id": "M27",
+          "query": "它在处理多语言输入时如何工作？"
+        },
+        {
+          "id": "M28",
+          "query": "它支持哪些后端和量化优化？"
+        },
+        {
+          "id": "M29",
+          "query": "它支持哪些选项？"
+        },
+        {
+          "id": "M30",
+          "query": "它如何实现对视频内容的特征提取？"
+        },
+        {
+          "id": "M31",
+          "query": "它在每次用户请求时如何启动？"
+        },
+        {
+          "id": "M32",
+          "query": "它能处理哪些操作？"
         }
       ]
     },
     "rewrite": {
-      "n": 8,
-      "section_hit@5": 1.0,
-      "doc_hit@5": 1.0,
-      "mrr_section@5": 0.917,
+      "n": 32,
+      "section_hit@5": 0.688,
+      "doc_hit@5": 0.812,
+      "mrr_section@5": 0.612,
       "queries": [
         {
           "id": "M01",
@@ -104,7 +206,7 @@
         },
         {
           "id": "M04",
-          "query": "FastAPI 处理重复请求头时如何排序"
+          "query": "在FastAPI中如何处理响应中的重复请求头值"
         },
         {
           "id": "M05",
@@ -112,7 +214,7 @@
         },
         {
           "id": "M06",
-          "query": "pytest 如何报告测试结果"
+          "query": "在 FastAPI 测试中，如何导入主模块中的 app 对象"
         },
         {
           "id": "M07",
@@ -121,14 +223,110 @@
         {
           "id": "M08",
           "query": "当 FASTAPI_ENV 设置为 development 时，FastAPI 在什么情况下会抛出错误"
+        },
+        {
+          "id": "M09",
+          "query": "AutoGen扩展功能支持哪些扩展的发现和创建"
+        },
+        {
+          "id": "M10",
+          "query": "在 SQLModel 中，如何在多端设置级联删除"
+        },
+        {
+          "id": "M11",
+          "query": "DocumentRecallEvaluator 默认会考虑所有检索到的文档吗"
+        },
+        {
+          "id": "M12",
+          "query": "在 FastAPI 中，当 debug 模式开启且响应验证失败时，会泄露哪些内容"
+        },
+        {
+          "id": "M13",
+          "query": "autogen group_chat run_stream 方法 恢复聊天 继续使用"
+        },
+        {
+          "id": "M14",
+          "query": "ModelX 如何帮助减少代码重复"
+        },
+        {
+          "id": "M15",
+          "query": "@a2ui_action 按钮在不同部署中如何保持一致"
+        },
+        {
+          "id": "M16",
+          "query": "chroma copy --from-cloud 命令 支持指定数据库路径吗"
+        },
+        {
+          "id": "M17",
+          "query": "这个工具调用的名称是什么？"
+        },
+        {
+          "id": "M18",
+          "query": "配置 httpx 代理所有指向 example.com 域名的请求 会代理所有子域名的请求吗"
+        },
+        {
+          "id": "M19",
+          "query": "train_ds[0][\"image\"]是什么类型的对象"
+        },
+        {
+          "id": "M20",
+          "query": "docs.py:168"
+        },
+        {
+          "id": "M21",
+          "query": "autogen v0.4 中如何处理消息的打印"
+        },
+        {
+          "id": "M22",
+          "query": "LLMSynonymRetriever 在检索时如何处理关系路径"
+        },
+        {
+          "id": "M23",
+          "query": "SQLModel 中如何刷新数据库中的数据"
+        },
+        {
+          "id": "M24",
+          "query": "欧几里得距离 在推荐系统中的表现"
+        },
+        {
+          "id": "M25",
+          "query": "在httpx中，如何使用异步客户端逐块读取流式响应"
+        },
+        {
+          "id": "M26",
+          "query": "UploadFile 属性"
+        },
+        {
+          "id": "M27",
+          "query": "X-MOD 模型在处理多语言输入时如何工作"
+        },
+        {
+          "id": "M28",
+          "query": "BAAI/bge-small-en-v1.5 支持哪些后端和量化优化"
+        },
+        {
+          "id": "M29",
+          "query": "RetrieverQueryEngine.from_args 方法支持哪些选项"
+        },
+        {
+          "id": "M30",
+          "query": "X-CLIP方法如何实现对视频内容的特征提取"
+        },
+        {
+          "id": "M31",
+          "query": "autogen v0.2 中工具调用的聊天机器人在每次用户请求时如何启动"
+        },
+        {
+          "id": "M32",
+          "query": "FunctionAgent 能处理哪些操作"
         }
       ]
     },
     "summary+rewrite": {
-      "n": 8,
-      "section_hit@5": 1.0,
-      "doc_hit@5": 1.0,
-      "mrr_section@5": 0.906,
+      "n": 32,
+      "section_hit@5": 0.625,
+      "doc_hit@5": 0.781,
+      "mrr_section@5": 0.552,
       "queries": [
         {
           "id": "M01",
@@ -144,7 +342,7 @@
         },
         {
           "id": "M04",
-          "query": "FastAPI 处理重复请求头时如何排序"
+          "query": "在FastAPI中如何处理响应中的重复请求头值"
         },
         {
           "id": "M05",
@@ -152,7 +350,7 @@
         },
         {
           "id": "M06",
-          "query": "pytest 如何报告测试结果"
+          "query": "在 FastAPI 测试中，如何导入主模块中的 app 对象？"
         },
         {
           "id": "M07",
@@ -161,6 +359,102 @@
         {
           "id": "M08",
           "query": "FastAPI 在什么情况下对前端构建目录缺失会抛出错误"
+        },
+        {
+          "id": "M09",
+          "query": "autogen-ext[openai] 支持哪些扩展的发现和创建"
+        },
+        {
+          "id": "M10",
+          "query": "在 SQLModel 中，如何使用 Field(ondelete=\"CASCADE\") 设置级联删除"
+        },
+        {
+          "id": "M11",
+          "query": "DocumentRecallEvaluator 默认会考虑所有检索到的文档吗"
+        },
+        {
+          "id": "M12",
+          "query": "在 FastAPI 中，当 debug 模式开启且响应验证失败时，会泄露哪些内容"
+        },
+        {
+          "id": "M13",
+          "query": "autogen group_chat run_stream 方法 恢复聊天 继续使用"
+        },
+        {
+          "id": "M14",
+          "query": "ModelX 如何帮助减少代码重复"
+        },
+        {
+          "id": "M15",
+          "query": "@a2ui_action 按钮在不同部署中如何保持一致"
+        },
+        {
+          "id": "M16",
+          "query": "chroma copy --from-cloud 命令 支持指定数据库路径吗"
+        },
+        {
+          "id": "M17",
+          "query": "这个工具调用的名称是什么？"
+        },
+        {
+          "id": "M18",
+          "query": "配置 httpx 代理所有指向 example.com 域名的请求 会代理所有子域名的请求吗"
+        },
+        {
+          "id": "M19",
+          "query": "train_ds[0][\"image\"]是什么类型的对象"
+        },
+        {
+          "id": "M20",
+          "query": "这个操作具体在哪个文件的哪一行"
+        },
+        {
+          "id": "M21",
+          "query": "autogen v0.4 RoundRobinGroupChat 如何处理消息打印"
+        },
+        {
+          "id": "M22",
+          "query": "LLMSynonymRetriever 检索时如何处理关系路径"
+        },
+        {
+          "id": "M23",
+          "query": "SQLModel 中如何刷新数据库中的数据"
+        },
+        {
+          "id": "M24",
+          "query": "欧几里得距离 在推荐系统中的表现"
+        },
+        {
+          "id": "M25",
+          "query": "在httpx中如何使用AsyncClient.stream()方法逐块读取响应内容"
+        },
+        {
+          "id": "M26",
+          "query": "UploadFile 有哪些属性可以用来获取文件信息"
+        },
+        {
+          "id": "M27",
+          "query": "X-MOD 模型在处理多语言输入时如何工作"
+        },
+        {
+          "id": "M28",
+          "query": "BAAI/bge-small-en-v1.5 支持哪些后端和量化优化"
+        },
+        {
+          "id": "M29",
+          "query": "RetrieverQueryEngine.from_args 方法支持哪些 response_mode 选项"
+        },
+        {
+          "id": "M30",
+          "query": "X-CLIP方法如何实现对视频内容的特征提取"
+        },
+        {
+          "id": "M31",
+          "query": "autogen v0.2 中 tool_caller 和 tool_executor 在每次用户请求时如何启动"
+        },
+        {
+          "id": "M32",
+          "query": "FunctionAgent 类能处理哪些操作"
         }
       ]
     }
@@ -169,392 +463,464 @@
     {
       "id": "S01",
       "type": "single",
+      "repo": "fastapi/fastapi",
       "question": "怎么让 FastAPI 允许来自特定端口的跨域请求？",
       "query": "怎么让 FastAPI 允许来自特定端口的跨域请求？",
-      "answer": "\n要让 FastAPI 允许来自特定端口的跨域请求，你需要配置 `CORSMiddleware` 的 `allow_origins` 参数，指定允许的源列表，其中可以包含特定端口的 URL [1]。\n\n例如，允许来自 `http://localhost:3000` 的跨域请求：\n\n```python\nfrom fastapi import FastAPI, CORSMiddleware\n\napp = FastAPI()\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"http://localhost:3000\"],\n    allow_credentials=True,\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n```\n\n如果你希望允许任何源，可以使用 `['*']` [1]。",
+      "answer": "\n根据现有资料无法回答。资料中未提及如何让 FastAPI 允许来自特定端口的跨域请求。",
       "ref": "在 FastAPI 中配置 CORS 时，需要设置 allow_origins 列表，包含前端运行的源地址，比如 'http://localhost:8080'，这样浏览器才会允许跨域请求。",
-      "hit": false,
-      "coverage": 0.667,
-      "judge": {
-        "verdict": "correct",
-        "score": 1.0,
-        "reason": "系统回答正确指出了通过配置CORSMiddleware的allow_origins参数来允许特定端口的跨域请求，并提供了正确的示例代码。"
-      },
-      "top_titles": [
-        "cors > CORS（跨域资源共享） > 使用 `CORSMiddleware`",
-        "index > 依赖项 > 第一步 > 在“dependant”中声明依赖项",
-        "frontend > 前端 > 客户端路由"
-      ],
-      "gold_title": "cors > CORS（跨域资源共享） > 步骤"
-    },
-    {
-      "id": "S02",
-      "type": "single",
-      "question": "我能不能在请求体里同时用 Body 和 Query 参数？",
-      "query": "我能不能在请求体里同时用 Body 和 Query 参数？",
-      "answer": "\n可以。你可以混合使用 `Path`、`Query` 和请求体参数声明 [1]。通过将默认值设置为 `None`，可以将请求体参数声明为可选参数 [1]。同时，你还可以声明额外的查询参数，例如使用 `q: str | None = None` 来定义一个可选的查询参数 [2]。FastAPI 会根据参数的默认值来识别是否必填，即使使用了类型注解，是否必填也由是否有默认值 `= None` 决定 [3]。",
-      "ref": "可以，你可以同时在请求体中使用 Body 和 Query 参数，比如用 Body 接收主体数据，用 Query 接收查询参数。",
       "hit": true,
-      "coverage": 0.667,
-      "judge": {
-        "verdict": "correct",
-        "score": 1.0,
-        "reason": "系统回答正确指出可以在请求体中同时使用Body和Query参数，并详细说明了实现方式，与参考答案一致。"
-      },
-      "top_titles": [
-        "body multiple params > 请求体 - 多个参数 > 混合使用 `Path`、`Query` 和请求体参数",
-        "body multiple params > 请求体 - 多个参数 > 多个请求体参数和查询参数",
-        "body > 请求体 > 请求体 + 路径 + 查询参数"
-      ],
-      "gold_title": "body multiple params > 请求体 - 多个参数 > 多个请求体参数和查询参数"
-    },
-    {
-      "id": "S03",
-      "type": "single",
-      "question": "为什么用 uvicorn 运行脚本时 __name__ 是 '__main__'，但导入就不行？",
-      "query": "为什么用 uvicorn 运行脚本时 __name__ 是 '__main__'，但导入就不行？",
-      "answer": "\n结论：当使用 `uvicorn` 直接运行脚本时，Python 会将内部变量 `__name__` 设置为 `\"__main__\"`，因此会执行 `uvicorn.run(app, host=\"0.0.0.0\", port=8000)` 这段代码；而当你从其他文件导入该模块时，`__name__` 不会被设置为 `\"__main__\"`，所以不会执行该代码。\n\n代码示例：\n```Python\n# myapp.py\nif __name__ == \"__main__\":\n    uvicorn.run(app, host=\"0.0.0.0\", port=8000)\n```\n\n```Python\n# importer.py\nfrom myapp import app\n# 不会执行 uvicorn.run(app, host=\"0.0.0.0\", port=8000)\n```",
-      "ref": "因为直接运行脚本时 __name__ 为 '__main__'，会执行 uvicorn.run；而导入时 __name__ 是模块名，不会执行。",
-      "hit": true,
-      "coverage": 1.0,
-      "judge": {
-        "verdict": "correct",
-        "score": 1.0,
-        "reason": "系统回答准确解释了__name__在直接运行和导入时的不同行为，与参考答案一致。"
-      },
-      "top_titles": [
-        "debugging > 调试 > 调用 `uvicorn` > 关于 `__name__ == \"__main__\"`",
-        "debugging > 调试 > 调用 `uvicorn` > 关于 `__name__ == \"__main__\"` > 更多细节",
-        "debugging > 其他一些代码"
-      ],
-      "gold_title": "debugging > 调试 > 调用 `uvicorn` > 关于 `__name__ == \"__main__\"` > 更多细节"
-    },
-    {
-      "id": "S04",
-      "type": "single",
-      "question": "怎么组合多个表单模型和Form参数？",
-      "query": "怎么组合多个表单模型和Form参数？",
-      "answer": "\n可以将多个表单模型与单独的 `Form` 参数组合使用 [1]。每个模型独立验证表单字段 [1]。使用 `extra` 配置可以控制模型之外的字段，如 `extra=\"forbid\"` 拒绝额外字段，`extra=\"allow\"` 包含额外数据 [1]。如果多个声明使用相同的表单字段名，每个声明都会验证该字段的值，需确保类型和约束兼容 [1]。",
-      "ref": "可以将多个表单模型与单独的Form参数组合使用，每个模型独立验证表单字段。",
-      "hit": true,
-      "coverage": 0.667,
-      "judge": {
-        "verdict": "correct",
-        "score": 1.0,
-        "reason": "系统回答准确涵盖了参考答案的核心内容，并补充了额外的配置细节，关键结论正确且无遗漏。"
-      },
-      "top_titles": [
-        "request form models > 表单模型 > 组合表单模型",
-        "request form models > 表单模型 > 组合表单模型联合类型",
-        "request forms > 表单数据 > 关于 \"表单字段\""
-      ],
-      "gold_title": "request form models > 表单模型 > 组合表单模型"
-    },
-    {
-      "id": "S05",
-      "type": "single",
-      "question": "如何用 FastAPI 流式传输 SSE？需要设置哪些参数？",
-      "query": "如何用 FastAPI 流式传输 SSE？需要设置哪些参数？",
-      "answer": "\n要在 FastAPI 中流式传输 SSE，需要在路径操作函数中使用 `yield`，并设置 `response_class=EventSourceResponse` [1]。具体参数设置如下：\n\n1. 导入 `EventSourceResponse`：\n   ```python\n   from fastapi.sse import EventSourceResponse\n   ```\n\n2. 在路径操作函数中使用 `yield`：\n   ```python\n   async def sse_endpoint():\n       yield {\"data\": \"initial event\"}\n       yield {\"data\": \"next event\"}\n       # 更多事件...\n       yield None  # 结束流\n   ```\n\n3. 设置响应类：\n   ```python\n   @app.get(\"/sse\", response_class=EventSourceResponse)\n   async def sse():\n       yield {\"data\": \"initial event\"}\n       yield {\"data\": \"next event\"}\n       # 更多事件...\n       yield None  # 结束流\n   ```\n\n如果返回类型声明为 `AsyncIterable[Item]`，FastAPI 会使用 Pydantic 对数据进行校验、文档化和序列化 [1]。对于非异步的路径操作函数，应使用 `Iterable[Item]` 作为返回类型 [3]。",
-      "ref": "在路径操作函数中使用 yield 并设置 response_class=EventSourceResponse，返回类型可声明为 AsyncIterable[Item] 以自动校验和序列化数据。",
-      "hit": true,
-      "coverage": 1.0,
-      "judge": {
-        "verdict": "correct",
-        "score": 1.0,
-        "reason": "系统回答准确涵盖了参考答案中的关键点，包括使用 yield、设置 response_class=EventSourceResponse 以及返回类型声明为 AsyncIterable[Item] 的自动校验和序列化功能。"
-      },
-      "top_titles": [
-        "server sent events > 服务器发送事件（SSE） > 使用 FastAPI 流式传输 SSE",
-        "server sent events > 服务器发送事件（SSE）",
-        "server sent events > 服务器发送事件（SSE） > 使用 FastAPI 流式传输 SSE > 非 async 的*路径操作函数*"
-      ],
-      "gold_title": "server sent events > 服务器发送事件（SSE） > 使用 FastAPI 流式传输 SSE"
-    },
-    {
-      "id": "S06",
-      "type": "single",
-      "question": "怎么让查询参数变成必填的？不设默认值行吗？",
-      "query": "怎么让查询参数变成必填的？不设默认值行吗？",
-      "answer": "\n是的，可以通过不设默认值来让查询参数变成必填的 [2]。例如，使用 `Query` 注解时，如果不声明默认值，该参数即为必填 [1]。",
-      "ref": "在 FastAPI 中，不给查询参数设默认值就能让它变成必填的，比如 `needy: str` 不设默认值就是必选。",
-      "hit": true,
-      "coverage": 0.667,
-      "judge": {
-        "verdict": "correct",
-        "score": 1.0,
-        "reason": "系统回答正确指出不设默认值可使查询参数必填，并举例说明，与参考答案一致。"
-      },
-      "top_titles": [
-        "query params str validations > 查询参数和字符串校验 > 必填参数",
-        "query params > 查询参数 > 必选查询参数",
-        "query params str validations > 查询参数和字符串校验 > 必填参数 > 必填参数与 `None`"
-      ],
-      "gold_title": "query params > 查询参数 > 必选查询参数"
-    },
-    {
-      "id": "S07",
-      "type": "single",
-      "question": "怎么用 docstring 写路径操作的描述？",
-      "query": "怎么用 docstring 写路径操作的描述？",
-      "answer": "\n使用文档字符串（docstring）可以声明路径操作的描述。描述内容如果比较长且占用多行时，可以在函数的文档字符串中声明，FastAPI 会从中读取 [1]。文档字符串支持 Markdown，能正确解析和显示 Markdown 的内容，但要注意文档字符串的缩进 [1]。\n\n示例代码：\n```python\ndef my_endpoint():\n    \"\"\"\n    这是路径操作的描述。\n    支持多行和 Markdown。\n    \"\"\"\n    pass\n```\n\n也可以使用 `description` 参数来添加描述 [2]：\n```python\n@app.get(\"/items\", description=\"这是路径操作的描述\")\ndef read_items():\n    pass\n```",
-      "ref": "在函数的第一个多行字符串里写描述，FastAPI 会自动读取并支持 Markdown 格式，但要注意缩进。",
-      "hit": true,
-      "coverage": 1.0,
-      "judge": {
-        "verdict": "correct",
-        "score": 1.0,
-        "reason": "系统回答准确描述了使用 docstring 写路径操作描述的方法，包括 FastAPI 自动读取、支持 Markdown 和注意缩进，还补充了 description 参数的替代方式，未偏离主题。"
-      },
-      "top_titles": [
-        "path operation configuration > 路径操作配置 > 从 docstring 获取描述",
-        "path operation configuration > 路径操作配置 > 摘要和描述",
-        "path operation configuration > 路径操作配置 > 响应描述"
-      ],
-      "gold_title": "path operation configuration > 路径操作配置 > 从 docstring 获取描述"
-    },
-    {
-      "id": "S08",
-      "type": "single",
-      "question": "如何在 FastAPI 中使用子模型作为请求体的属性类型？",
-      "query": "如何在 FastAPI 中使用子模型作为请求体的属性类型？",
-      "answer": "\n在 FastAPI 中，可以使用子模型作为请求体的属性类型。具体方法是将 Pydantic 模型用作属性的类型，这样 FastAPI 会自动处理数据转换、数据校验和自动生成文档等功能 [1]。\n\n例如，可以定义一个子模型并将其用作属性的类型：\n\n```JSON\n{\n    \"name\": \"Foo\",\n    \"description\": \"The pretender\",\n    \"price\": 42.0,\n    \"tax\": 3.2,\n    \"tags\": [\"rock\", \"metal\", \"bar\"],\n    \"image\": {\n        \"url\": \"http://example.com/baz.jpg\",\n        \"name\": \"The Foo live\"\n    }\n}\n```\n\n这样，FastAPI 会提供编辑器支持、数据转换、数据校验和自动生成文档等功能 [1]。\n\n此外，还可以将 Pydantic 模型用作 `list` 或 `set` 的子类型，例如：\n\n```JSON\n{\n    \"name\": \"Foo\",\n    \"description\": \"The pretender\",\n    \"price\": 42.0,\n    \"tax\": 3.2,\n    \"tags\": [\n        \"rock\",\n        \"metal\",\n        \"bar\"\n    ],\n    \"images\": [\n        {\n            \"url\": \"http://example.com/baz.jpg\",\n            \"name\": \"The Foo live\"\n        },\n        {\n            \"url\": \"http://example.com/dave.jpg\",\n            \"name\": \"The Baz\"\n        }\n    ]\n}\n```\n\n在这种情况下，`images` 键将期望一个 `image` 对象列表 [2]。",
-      "ref": "你可以将一个模型定义作为另一个模型的属性类型，FastAPI 会自动处理嵌套数据的校验、转换和文档生成。",
-      "hit": true,
-      "coverage": 0.667,
-      "judge": {
-        "verdict": "correct",
-        "score": 1.0,
-        "reason": "系统回答正确阐述了在 FastAPI 中使用子模型作为请求体属性类型的方法，并涵盖了数据校验、转换和文档生成等关键点，与参考答案一致。"
-      },
-      "top_titles": [
-        "body nested models > 请求体 - 嵌套模型 > 嵌套模型 > 将子模型用作类型",
-        "body nested models > 请求体 - 嵌套模型 > 带有一组子模型的属性",
-        "body nested models > 请求体 - 嵌套模型 > List 字段"
-      ],
-      "gold_title": "body nested models > 请求体 - 嵌套模型 > 嵌套模型 > 将子模型用作类型"
-    },
-    {
-      "id": "S09",
-      "type": "single",
-      "question": "用 Form 定义表单参数时，怎么确保字段是表单形式而不是 JSON？",
-      "query": "用 Form 定义表单参数时，怎么确保字段是表单形式而不是 JSON？",
-      "answer": "\n使用 `Form` 定义表单参数时，确保字段是表单形式而不是 JSON 的方法如下：\n\n1. **显式使用 `Form`**：必须显式使用 `Form` 来声明表单请求体，否则这些参数会被当作查询参数或请求体（JSON）参数 [1]。\n2. **设置 `media_type`**：如果需要描述多部分表单，可以使用 `Form(media_type=\"multipart/form-data\")` 在 OpenAPI 中进行描述 [2]。\n\n例如，声明 `username` 和 `password` 作为表单字段：\n\n```python\nfrom fastapi import Form\n\ndef login(username: str = Form(...), password: str = Form(...)):\n    ...\n```\n\n这样，FastAPI 会确保从正确的位置读取这些数据，而不是从 JSON 中读取 [1, 2]。",
-      "ref": "必须显式使用 Form 类来声明，否则参数会被当作查询或 JSON 参数处理。",
-      "hit": true,
-      "coverage": 0.667,
-      "judge": {
-        "verdict": "correct",
-        "score": 1.0,
-        "reason": "系统回答准确指出了使用Form类显式声明以确保字段为表单形式，且补充了media_type的使用，与参考答案核心一致。"
-      },
-      "top_titles": [
-        "request forms > 表单数据 > 定义 `Form` 参数",
-        "request forms > 表单数据 > 关于 \"表单字段\"",
-        "request forms and files > 请求表单与文件 > 定义 `File` 与 `Form` 参数"
-      ],
-      "gold_title": "request forms > 表单数据 > 定义 `Form` 参数"
-    },
-    {
-      "id": "S10",
-      "type": "single",
-      "question": "FastAPI 启动后默认监听哪个端口？",
-      "query": "FastAPI 启动后默认监听哪个端口？",
-      "answer": "\n根据现有资料无法回答。",
-      "ref": "FastAPI 默认监听 8000 端口，可以通过 Uvicorn 启动在 127.0.0.1:8000 上运行。",
-      "hit": false,
+      "doc_hit": true,
+      "mrr": 1.0,
       "coverage": 0.0,
       "judge": {
         "verdict": "wrong",
         "score": 0.0,
-        "reason": "系统回答与参考答案相悖，未正确指出FastAPI默认监听8000端口"
+        "reason": "系统回答错误地声称无法回答，而实际上参考答案已明确说明通过设置 allow_origins 列表来允许特定端口的跨域请求。"
       },
+      "elapsed_ms": 5042,
       "top_titles": [
-        "frontend > 前端 > 客户端路由",
-        "frontend > 前端 > 检查目录",
-        "debugging > 调试 > 调用 `uvicorn`"
+        "fastapi > CORS（跨域资源共享） { #cors-cross-origin-resource-sharing } > CORS（跨域资源共享） > 使用 `CORSMiddleware`"
       ],
-      "gold_title": "index > 教程 - 用户指南 > 运行代码"
+      "gold_title": "fastapi > CORS（跨域资源共享） { #cors-cross-origin-resource-sharing } > CORS（跨域资源共享） > 使用 `CORSMiddleware`"
+    },
+    {
+      "id": "S02",
+      "type": "single",
+      "repo": "fastapi/fastapi",
+      "question": "我能不能在请求体里同时用 Body 和 Query 参数？",
+      "query": "我能不能在请求体里同时用 Body 和 Query 参数？",
+      "answer": "\n可以 [1, 2, 3]。FastAPI 会识别并从正确的位置获取数据 [1]。你可以混合使用 `Path`、`Query` 和请求体参数 [2, 3]。通过将默认值设置为 `None`，可以将请求体参数声明为可选参数 [2, 3]。",
+      "ref": "可以，你可以同时在请求体中使用 Body 和 Query 参数，比如用 Body 接收主体数据，用 Query 接收查询参数。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 0.5,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答正确指出可以在请求体中同时使用 Body 和 Query 参数，并说明了 FastAPI 的处理方式，与参考答案一致。"
+      },
+      "elapsed_ms": 5333,
+      "top_titles": [
+        "fastapi > Request Body { #request-body } > Request Body > Request body + path + query parameters",
+        "fastapi > 请求体 - 多个参数 { #body-multiple-parameters } > 请求体 - 多个参数 > 混合使用 `Path`、`Query` 和请求体参数",
+        "fastapi > Body - Multiple Parameters { #body-multiple-parameters } > Body - Multiple Parameters > Mix `Path`, `Query` and body parameters"
+      ],
+      "gold_title": "fastapi > 请求体 - 多个参数 { #body-multiple-parameters } > 请求体 - 多个参数 > 混合使用 `Path`、`Query` 和请求体参数"
+    },
+    {
+      "id": "S03",
+      "type": "single",
+      "repo": "fastapi/fastapi",
+      "question": "为什么用 uvicorn 运行脚本时 __name__ 是 '__main__'，但导入就不行？",
+      "query": "为什么用 uvicorn 运行脚本时 __name__ 是 '__main__'，但导入就不行？",
+      "answer": "\n结论：当使用 `uvicorn` 直接运行脚本（如 `uv run python myapp.py`）时，Python 会将内部变量 `__name__` 设置为 `\"__main__\"`，因此会执行包含 `uvicorn.run(app, ...)` 的代码段。而当你从另一个文件导入模块时（如 `from myapp import app`），`__name__` 不会被设置为 `\"__main__\"`，所以不会执行 `uvicorn.run(app, ...)` [1, 2, 3]。",
+      "ref": "因为直接运行脚本时 __name__ 为 '__main__'，会执行 uvicorn.run；而导入时 __name__ 是模块名，不会执行。",
+      "hit": false,
+      "doc_hit": true,
+      "mrr": 0.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确指出了__name__在直接运行和导入时的不同行为，正确解释了uvicorn.run仅在__name__为'__main__'时执行的原因。"
+      },
+      "elapsed_ms": 7474,
+      "top_titles": [
+        "fastapi > 调试 { #debugging } > 调试 > 调用 `uvicorn` > 关于 `__name__ == \"__main__\"`",
+        "fastapi > 调试 { #debugging } > 调试 > 调用 `uvicorn` > 关于 `__name__ == \"__main__\"` > 更多细节",
+        "fastapi > Debugging { #debugging } > Debugging > Call `uvicorn` > About `__name__ == \"__main__\"` > More details"
+      ],
+      "gold_title": "fastapi > 调试 { #debugging } > 其他一些代码"
+    },
+    {
+      "id": "S04",
+      "type": "single",
+      "repo": "fastapi/fastapi",
+      "question": "怎么组合多个表单模型和Form参数？",
+      "query": "怎么组合多个表单模型和Form参数？",
+      "answer": "\n可以将多个表单模型与单独的 `Form` 参数组合使用 [1, 2]。每个模型会独立验证表单字段 [1, 2]。例如，客户端发送 `name`、`tags` 和 `token` 作为表单字段，每个模型会独立验证这些字段 [1, 2]。\n\n每个模型的 `extra` 配置适用于所有表单字段，包括在其他参数或依赖项中声明的字段和文件。使用 `extra=\"forbid\"` 时，该模型之外的任何字段都会被拒绝；使用 `extra=\"allow\"` 时，这些字段会作为模型的额外数据被包含进来 [1, 2]。\n\n如果多个声明使用相同的表单字段名，每个声明都会验证该字段的值。请为共享字段使用兼容的类型和约束，以便 OpenAPI schema 能一致地描述它们 [1, 2]。",
+      "ref": "可以将多个表单模型与单独的Form参数组合使用，每个模型独立验证表单字段。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确涵盖了参考答案的核心内容，即多个表单模型与Form参数组合使用且每个模型独立验证字段，并补充了额外细节，未偏离主题。"
+      },
+      "elapsed_ms": 7111,
+      "top_titles": [
+        "fastapi > 表单模型 { #form-models } > 表单模型 > 组合表单模型",
+        "fastapi > Form Models { #form-models } > Form Models > Combine Form Models",
+        "fastapi > 表单模型 { #form-models } > 表单模型 > 组合表单模型联合类型"
+      ],
+      "gold_title": "fastapi > 表单模型 { #form-models } > 表单模型 > 组合表单模型"
+    },
+    {
+      "id": "S05",
+      "type": "single",
+      "repo": "fastapi/fastapi",
+      "question": "如何用 FastAPI 流式传输 SSE？需要设置哪些参数？",
+      "query": "如何用 FastAPI 流式传输 SSE？需要设置哪些参数？",
+      "answer": "\n要在 FastAPI 中流式传输 SSE，需要在路径操作函数中使用 `yield`，并设置 `response_class=EventSourceResponse` [1, 2]。具体代码示例如下：\n\n```python\nfrom fastapi import FastAPI\nfrom fastapi.sse import EventSourceResponse\n\napp = FastAPI()\n\n@app.get(\"/events\")\nasync def stream_events():\n    for data in some_data_source():\n        yield {\"data\": data}\n    # 或者使用 response_class 参数\n    # return EventSourceResponse(yield {\"data\": data} for data in some_data_source())\n```\n\n如果将返回类型声明为 `AsyncIterable[Item]`，FastAPI 会使用 Pydantic 对数据进行校验、文档化和序列化 [1, 2]。",
+      "ref": "在路径操作函数中使用 yield 并设置 response_class=EventSourceResponse，返回类型可声明为 AsyncIterable[Item] 以自动校验和序列化数据。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确描述了使用 yield 和 EventSourceResponse 实现 SSE 流式传输，并正确提及返回类型声明为 AsyncIterable[Item] 的自动校验和序列化功能。"
+      },
+      "elapsed_ms": 6284,
+      "top_titles": [
+        "fastapi > 服务器发送事件（SSE） { #server-sent-events-sse } > 服务器发送事件（SSE） > 使用 FastAPI 流式传输 SSE",
+        "fastapi > Server-Sent Events (SSE) { #server-sent-events-sse } > Server-Sent Events (SSE) > Stream SSE with FastAPI",
+        "fastapi > 服务器发送事件（SSE） { #server-sent-events-sse } > 服务器发送事件（SSE）"
+      ],
+      "gold_title": "fastapi > 服务器发送事件（SSE） { #server-sent-events-sse } > 服务器发送事件（SSE） > 使用 FastAPI 流式传输 SSE"
+    },
+    {
+      "id": "S06",
+      "type": "single",
+      "repo": "fastapi/fastapi",
+      "question": "怎么让查询参数变成必填的？不设默认值行吗？",
+      "query": "怎么让查询参数变成必填的？不设默认值行吗？",
+      "answer": "\n是的，可以通过不设置默认值来让查询参数变成必填的 [2]。例如，如果参数类型是 `str`，只需声明 `q: str` 而不是 `q: str | None = None`，这样 `q` 就是必填参数 [1, 2]。",
+      "ref": "在 FastAPI 中，不给查询参数设默认值就能让它变成必填的，比如 `needy: str` 不设默认值就是必选。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 0.5,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答正确指出了在FastAPI中不设默认值可使查询参数变为必填，并给出了与参考答案一致的示例。"
+      },
+      "elapsed_ms": 4639,
+      "top_titles": [
+        "fastapi > 查询参数和字符串校验 { #query-parameters-and-string-validations } > 查询参数和字符串校验 > 必填参数",
+        "fastapi > 查询参数 { #query-parameters } > 查询参数 > 必选查询参数",
+        "fastapi > 查询参数和字符串校验 { #query-parameters-and-string-validations } > 查询参数和字符串校验 > 必填参数 > 必填参数与 `None`"
+      ],
+      "gold_title": "fastapi > 查询参数 { #query-parameters } > 查询参数 > 必选查询参数"
+    },
+    {
+      "id": "S07",
+      "type": "single",
+      "repo": "fastapi/fastapi",
+      "question": "怎么用 docstring 写路径操作的描述？",
+      "query": "怎么用 docstring 写路径操作的描述？",
+      "answer": "\n在 FastAPI 中，可以使用 docstring 来写路径操作的描述 [1, 2]。描述内容比较长且占用多行时，可以在函数的文档字符串中声明路径操作的描述，FastAPI 会从中读取 [1, 2]。文档字符串支持 Markdown，能正确解析和显示 Markdown 的内容，但要注意文档字符串的缩进 [1, 2]。\n\n示例代码：\n```python\n@app.get(\"/items/{item_id}\")\ndef read_item(item_id: int, description: str = None):\n    \"\"\"\n    Read an item.\n\n    - **item_id**: The ID of the item to retrieve.\n    - **description**: Additional description of the item.\n    \"\"\"\n    # ...\n```\n在这个示例中，`read_item` 函数的 docstring 包含了路径操作的描述，使用了 Markdown 格式。",
+      "ref": "在函数的第一个多行字符串里写描述，FastAPI 会自动读取并支持 Markdown 格式，但要注意缩进。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 0.5,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确描述了在FastAPI中使用docstring写路径操作描述的方法，包括支持Markdown和注意缩进，与参考答案一致。"
+      },
+      "elapsed_ms": 6820,
+      "top_titles": [
+        "fastapi > Path Operation Configuration { #path-operation-configuration } > Path Operation Configuration > Description from docstring",
+        "fastapi > 路径操作配置 { #path-operation-configuration } > 路径操作配置 > 从 docstring 获取描述"
+      ],
+      "gold_title": "fastapi > 路径操作配置 { #path-operation-configuration } > 路径操作配置 > 从 docstring 获取描述"
+    },
+    {
+      "id": "S08",
+      "type": "single",
+      "repo": "fastapi/fastapi",
+      "question": "怎么把子模型作为属性类型用在请求体里？",
+      "query": "怎么把子模型作为属性类型用在请求体里？",
+      "answer": "\n将子模型作为属性类型用在请求体里，可以通过以下方式：\n\n1. 使用 Pydantic 模型作为属性的类型 [1]。\n2. 声明一个属性，其类型为子模型，FastAPI 会自动处理数据转换、校验和文档生成 [1]。\n3. 示例代码：\n\n```python\nclass Image(BaseModel):\n    url: str\n    name: str\n\nclass Item(BaseModel):\n    name: str\n    description: Optional[str] = None\n    price: float\n    tax: float = None\n    tags: List[str] = []\n    images: List[Image] = []\n```\n\n这样，FastAPI 将期望请求体包含嵌套的子模型，例如：\n\n```JSON\n{\n    \"name\": \"Foo\",\n    \"description\": \"The pretender\",\n    \"price\": 42.0,\n    \"tax\": 3.2,\n    \"tags\": [\"rock\", \"metal\", \"bar\"],\n    \"images\": [\n        {\n            \"url\": \"http://example.com/baz.jpg\",\n            \"name\": \"The Foo live\"\n        },\n        {\n            \"url\": \"http://example.com/dave.jpg\",\n            \"name\": \"The Baz\"\n        }\n    ]\n}\n```\n\n这将提供编辑器支持、数据转换、数据校验和自动生成文档等功能 [1, 2]。",
+      "ref": "可以在请求体模型中定义子模型作为属性类型，FastAPI 会自动处理嵌套数据的校验和文档生成。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确描述了如何在请求体中使用子模型作为属性类型，并正确引用了FastAPI的自动处理功能，与参考答案一致。"
+      },
+      "elapsed_ms": 8469,
+      "top_titles": [
+        "fastapi > 请求体 - 嵌套模型 { #body-nested-models } > 请求体 - 嵌套模型 > 嵌套模型 > 将子模型用作类型",
+        "fastapi > 请求体 - 嵌套模型 { #body-nested-models } > 请求体 - 嵌套模型 > 带有一组子模型的属性",
+        "fastapi > 请求体 - 嵌套模型 { #body-nested-models } > 请求体 - 嵌套模型 > List 字段"
+      ],
+      "gold_title": "fastapi > 请求体 - 嵌套模型 { #body-nested-models } > 请求体 - 嵌套模型 > 嵌套模型 > 将子模型用作类型"
+    },
+    {
+      "id": "S09",
+      "type": "single",
+      "repo": "fastapi/fastapi",
+      "question": "用 Form 定义表单参数时，怎么确保字段是表单形式而不是 JSON？",
+      "query": "用 Form 定义表单参数时，怎么确保字段是表单形式而不是 JSON？",
+      "answer": "\n要确保字段是表单形式而不是 JSON，需要显式使用 `Form` 来声明表单参数。如果不使用 `Form`，参数会被当作查询参数或请求体（JSON）参数 [1, 2]。例如，在 OAuth2 规范的“密码流”中，`username` 和 `password` 必须作为表单字段发送，而不是 JSON [1, 2]。",
+      "ref": "必须显式使用 Form 类来声明，否则参数会被当作查询或 JSON 参数处理。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确指出了需显式使用Form类来确保字段为表单形式，且正确说明了不使用Form会导致参数被当作查询或JSON处理，与参考答案一致。"
+      },
+      "elapsed_ms": 5940,
+      "top_titles": [
+        "fastapi > 表单数据 { #form-data } > 表单数据 > 定义 `Form` 参数",
+        "fastapi > Form Data { #form-data } > Form Data > Define `Form` parameters",
+        "fastapi > 表单数据 { #form-data } > 表单数据 > 关于 \"表单字段\""
+      ],
+      "gold_title": "fastapi > 表单数据 { #form-data } > 表单数据 > 定义 `Form` 参数"
+    },
+    {
+      "id": "S10",
+      "type": "single",
+      "repo": "fastapi/fastapi",
+      "question": "FastAPI 启动后默认监听哪个端口？",
+      "query": "FastAPI 启动后默认监听哪个端口？",
+      "answer": "\nFastAPI 启动后默认监听端口 `80` [2]。",
+      "ref": "FastAPI 默认监听 8000 端口，可以通过 Uvicorn 启动在 127.0.0.1:8000 上运行。",
+      "hit": false,
+      "doc_hit": false,
+      "mrr": 0.0,
+      "coverage": 0.0,
+      "judge": {
+        "verdict": "wrong",
+        "score": 0.0,
+        "reason": "系统回答错误地声称FastAPI默认监听端口80，而参考答案明确指出是8000端口。"
+      },
+      "elapsed_ms": 3032,
+      "top_titles": [
+        "fastapi > 关于 HTTPS { #about-https } > 关于 HTTPS > 面向开发人员的 HTTPS > 带有 SNI 扩展的 TLS",
+        "fastapi > 手动运行服务器 { #run-a-server-manually } > 手动运行服务器 > 部署概念",
+        "fastapi > FastAPI CLI { #fastapi-cli } > FastAPI CLI > `fastapi run`"
+      ],
+      "gold_title": "fastapi > 教程 - 用户指南 { #tutorial-user-guide } > 教程 - 用户指南 > 运行代码"
     },
     {
       "id": "S11",
       "type": "single",
+      "repo": "fastapi/fastapi",
       "question": "类作为依赖项时，为什么能被调用？",
       "query": "类作为依赖项时，为什么能被调用？",
-      "answer": "\n类作为依赖项时能被调用，因为 Python 类是可调用对象 [1]。FastAPI 检查依赖项是否为可调用对象（包括函数、类等）并分析其参数 [1]。通过调用类的 `__init__` 方法，可以创建类的实例，并将参数传递给该方法，就像调用函数一样 [1]。",
+      "answer": "\nFastAPI 中类作为依赖项能被调用，因为 Python 类是「可调用对象」[1, 4]。FastAPI 检查的是对象是否为「可调用对象」（包括函数、类等），并分析其参数[4]。当传递类作为依赖项时，FastAPI 会调用该类（通常是 `__init__` 方法）来创建实例，并处理其参数[4]。",
       "ref": "因为类是可调用对象，Python 允许像函数一样调用类实例，所以类可以作为依赖项。",
       "hit": true,
+      "doc_hit": true,
+      "mrr": 0.25,
       "coverage": 1.0,
       "judge": {
         "verdict": "correct",
         "score": 1.0,
-        "reason": "系统回答准确解释了类作为依赖项能被调用的原因，即类是可调用对象，且FastAPI会调用类的__init__方法创建实例，与参考答案一致。"
+        "reason": "系统回答准确解释了类作为依赖项能被调用的原因，即类是可调用对象，FastAPI 会调用类来创建实例，与参考答案一致。"
       },
+      "elapsed_ms": 6485,
       "top_titles": [
-        "classes as dependencies > 类作为依赖项 > 类作为依赖项",
-        "classes as dependencies > 类作为依赖项 > 什么构成了依赖项"
+        "fastapi > 类作为依赖项 { #classes-as-dependencies } > 类作为依赖项 > 什么构成了依赖项",
+        "fastapi > 类作为依赖项 { #classes-as-dependencies } > 类作为依赖项 > 快捷方式",
+        "fastapi > 高级依赖项 { #advanced-dependencies } > 高级依赖项 > “可调用”的实例"
       ],
-      "gold_title": "classes as dependencies > 类作为依赖项 > 什么构成了依赖项"
+      "gold_title": "fastapi > 类作为依赖项 { #classes-as-dependencies } > 类作为依赖项 > 类作为依赖项"
     },
     {
       "id": "S12",
       "type": "single",
+      "repo": "fastapi/fastapi",
       "question": "怎么用 Query 校验查询参数 q 的长度不超过 50？",
       "query": "怎么用 Query 校验查询参数 q 的长度不超过 50？",
-      "answer": "\n结论：使用 `Query(max_length=50)` 来校验查询参数 `q` 的长度不超过 50 个字符 [1, 2]。\n\n代码示例：\n```Python\nfrom typing import Annotated\n\nq: Annotated[str, Query(max_length=50)] = Query(max_length=50)\n```",
+      "answer": "\n使用 `Query` 校验查询参数 `q` 的长度不超过 50，可以在 `Annotated` 中添加 `Query(max_length=50)`：\n\n```Python\nfrom fastapi import Query\n\ndef my_endpoint(q: str = Query(max_length=50)):\n    ...\n```\n\n这样 FastAPI 会校验 `q` 的最大长度为 50 个字符，并在数据无效时向客户端展示清晰的错误，同时在 OpenAPI 模式的路径操作中记录该参数 [1, 2]。",
       "ref": "在 Annotated 中用 Query(max_length=50) 来校验 q 参数长度，FastAPI 会自动验证并返回错误。",
       "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
       "coverage": 1.0,
       "judge": {
         "verdict": "correct",
         "score": 1.0,
-        "reason": "系统回答正确使用了 Query(max_length=50) 来校验查询参数长度，与参考答案一致。"
+        "reason": "系统回答正确使用了 Query(max_length=50) 来校验查询参数长度，并说明了 FastAPI 的自动验证和错误提示功能，与参考答案一致。"
       },
+      "elapsed_ms": 6893,
       "top_titles": [
-        "query params str validations > 查询参数和字符串校验 > 在 `q` 的 `Annotated` 中添加 `Query`",
-        "query params str validations > 查询参数和字符串校验 > 额外校验",
-        "query params str validations > 查询参数和字符串校验 > 另一种（旧的）方式：把 `Query` 作为默认值"
+        "fastapi > 查询参数和字符串校验 { #query-parameters-and-string-validations } > 查询参数和字符串校验 > 在 `q` 的 `Annotated` 中添加 `Query`",
+        "fastapi > 查询参数和字符串校验 { #query-parameters-and-string-validations } > 查询参数和字符串校验 > 额外校验",
+        "fastapi > 查询参数和字符串校验 { #query-parameters-and-string-validations } > 查询参数和字符串校验 > 另一种（旧的）方式：把 `Query` 作为默认值"
       ],
-      "gold_title": "query params str validations > 查询参数和字符串校验 > 在 `q` 的 `Annotated` 中添加 `Query`"
+      "gold_title": "fastapi > 查询参数和字符串校验 { #query-parameters-and-string-validations } > 查询参数和字符串校验 > 在 `q` 的 `Annotated` 中添加 `Query`"
     },
     {
       "id": "S13",
       "type": "single",
+      "repo": "fastapi/fastapi",
       "question": "怎么禁止接收额外的 Header？",
       "query": "怎么禁止接收额外的 Header？",
-      "answer": "\n要禁止接收额外的 Header，可以使用 Pydantic 的模型配置来禁止（`forbid`）任何额外（`extra`）字段 [1]。如果客户尝试发送一些额外的 headers，他们将收到错误响应 [1]。",
+      "answer": "\n要禁止接收额外的 Header，可以使用 Pydantic 的模型配置来禁止（`forbid`）任何额外（`extra`）字段 [1, 2]。如果客户尝试发送一些额外的 headers，他们将收到错误响应 [1, 2]。",
       "ref": "用 Pydantic 模型配置 `extra='forbid'`，这样额外的 Header 会报错。",
       "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
       "coverage": 1.0,
       "judge": {
         "verdict": "correct",
         "score": 1.0,
         "reason": "系统回答准确指出了使用 Pydantic 模型配置 extra='forbid' 来禁止额外 Header，并说明了其效果，与参考答案一致。"
       },
+      "elapsed_ms": 4753,
       "top_titles": [
-        "header param models > Header 参数模型 > 禁止额外的 Headers",
-        "query param models > 查询参数模型 > 禁止额外的查询参数"
+        "fastapi > Header 参数模型 { #header-parameter-models } > Header 参数模型 > 禁止额外的 Headers",
+        "fastapi > Header Parameter Models { #header-parameter-models } > Header Parameter Models > Forbid Extra Headers"
       ],
-      "gold_title": "header param models > Header 参数模型 > 禁止额外的 Headers"
+      "gold_title": "fastapi > Header 参数模型 { #header-parameter-models } > Header 参数模型 > 禁止额外的 Headers"
     },
     {
       "id": "S14",
       "type": "single",
+      "repo": "fastapi/fastapi",
       "question": "在路径操作装饰器里加 dependencies 有什么用？",
       "query": "在路径操作装饰器里加 dependencies 有什么用？",
-      "answer": "\n在路径操作装饰器里添加 `dependencies` 参数有以下用途：\n\n1. **执行依赖项但不传递值**：路径操作装饰器依赖项的执行或解析方式和普通依赖项一样，但它们的值不会传递给路径操作函数 [1]。\n2. **避免编辑器报错**：使用 `dependencies` 参数可以确保在执行依赖项的同时，避免编辑器或工具报错，特别是有些编辑器会检查代码中未使用的函数参数并显示错误提示 [1]。\n3. **避免新人误会**：使用路径装饰器依赖项还可以避免开发新人误会代码中包含无用的未使用参数 [1]。\n\n示例代码：\n```python\nfrom fastapi import Depends, FastAPI\n\napp = FastAPI()\n\ndef my_dependency():\n    # 执行一些操作，但不返回值\n    pass\n\n@app.get(\"/items/\")\nasync def read_items(dependencies=Depends(my_dependency)):\n    return {\"message\": \"Dependency executed but value not passed\"}\n```\n\n通过这种方式，`my_dependency` 会被执行，但其返回值不会被传递给 `read_items` 函数。",
+      "answer": "\n在路径操作装饰器里添加 `dependencies` 参数有以下作用：\n\n1. 执行依赖项：即使依赖项返回值，这些值也不会传递给路径操作函数，但依赖项仍会执行 [1, 2]。\n2. 避免编辑器报错：使用 `dependencies` 可以确保依赖项被执行，同时避免编辑器/工具报错，并防止开发新人误会代码中包含无用的未使用参数 [1, 2]。\n\n示例代码：\n```python\nfrom fastapi import Depends, FastAPI\n\napp = FastAPI()\n\ndef get_token_header(token: str = Depends()):\n    return token\n\n@app.get(\"/items/\")\nasync def read_items(token: str = Depends(get_token_header)):\n    return {\"token\": token}\n```",
       "ref": "可以执行依赖项但不传递返回值给函数，避免编辑器报未使用参数的错误。",
       "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
       "coverage": 1.0,
       "judge": {
         "verdict": "correct",
         "score": 1.0,
-        "reason": "系统回答准确涵盖了参考答案的核心要点，即执行依赖项但不传递返回值以避免编辑器报错，且补充了避免新人误会的额外信息，未偏离主题。"
+        "reason": "系统回答准确涵盖了参考答案中的关键点，即执行依赖项且不传递返回值，同时避免编辑器报未使用参数的错误。"
       },
+      "elapsed_ms": 8370,
       "top_titles": [
-        "dependencies in path operation decorators > 路径操作装饰器依赖项 > 在*路径操作装饰器*中添加 `dependencies` 参数",
-        "global dependencies > 全局依赖项",
-        "dependencies in path operation decorators > 路径操作装饰器依赖项"
+        "fastapi > 路径操作装饰器依赖项 { #dependencies-in-path-operation-decorators } > 路径操作装饰器依赖项 > 在*路径操作装饰器*中添加 `dependencies` 参数",
+        "fastapi > Dependencies in path operation decorators { #dependencies-in-path-operation-decorators } > Dependencies in path operation decorators > Add `dependencies` to the *path operation decorator*"
       ],
-      "gold_title": "dependencies in path operation decorators > 路径操作装饰器依赖项 > 在*路径操作装饰器*中添加 `dependencies` 参数"
+      "gold_title": "fastapi > 路径操作装饰器依赖项 { #dependencies-in-path-operation-decorators } > 路径操作装饰器依赖项 > 在*路径操作装饰器*中添加 `dependencies` 参数"
     },
     {
       "id": "S15",
       "type": "single",
+      "repo": "fastapi/fastapi",
       "question": "多个中间件的执行顺序是怎样的？先加的先执行吗？",
       "query": "多个中间件的执行顺序是怎样的？先加的先执行吗？",
-      "answer": "\n多个中间件的执行顺序是栈式结构，最后添加的中间件是“最外层”的，最先添加的是“最内层”的 [1]。\n\n在请求路径上，最外层的中间件先运行 [1]。例如：\n\n```Python\napp.add_middleware(MiddlewareA)\napp.add_middleware(MiddlewareB)\n```\n\n这会产生如下执行顺序：\n\n* **请求**：MiddlewareB → MiddlewareA → 路由\n* **响应**：路由 → MiddlewareA → MiddlewareB\n\n所以，先添加的中间件是“最内层”的，后添加的中间件是“最外层”的 [1]。",
+      "answer": "\n多个中间件的执行顺序是栈式结构，最后添加的中间件是“最外层”的，最先添加的是“最内层”的 [1, 2]。\n\n在请求路径上，最外层的中间件先运行 [1, 2]。\n\n在响应路径上，最外层的中间件最后运行 [1, 2]。\n\n例如：\n\n```Python\napp.add_middleware(MiddlewareA)\napp.add_middleware(MiddlewareB)\n```\n\n这会产生如下执行顺序：\n\n* **请求**：MiddlewareB → MiddlewareA → 路由 [1, 2]\n* **响应**：路由 → MiddlewareA → MiddlewareB [1, 2]\n\n所以，不是先加的先执行。",
       "ref": "不是，后加的中间件先执行请求，先加的后执行响应，形成栈式结构。",
       "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
       "coverage": 1.0,
       "judge": {
         "verdict": "correct",
         "score": 1.0,
         "reason": "系统回答准确描述了中间件的栈式执行顺序，指出后加的先执行请求、先加的后执行响应，与参考答案一致。"
       },
+      "elapsed_ms": 7374,
       "top_titles": [
-        "middleware > 中间件 > 多个中间件的执行顺序",
-        "bigger applications > 更大的应用 - 多个文件 > 其他使用 `APIRouter` 的模块",
-        "middleware > 中间件"
+        "fastapi > 中间件 { #middleware } > 中间件 > 多个中间件的执行顺序",
+        "fastapi > Middleware { #middleware } > Middleware > Multiple middleware execution order"
       ],
-      "gold_title": "middleware > 中间件 > 多个中间件的执行顺序"
+      "gold_title": "fastapi > 中间件 { #middleware } > 中间件 > 多个中间件的执行顺序"
     },
     {
       "id": "S16",
       "type": "single",
+      "repo": "fastapi/fastapi",
       "question": "FastAPI 返回 201 状态码时，是不是要返回响应体？",
       "query": "FastAPI 返回 201 状态码时，是不是要返回响应体？",
-      "answer": "\nFastAPI 返回 201 状态码时，通常需要返回响应体 [1]。201 状态码表示“已创建”，通常在数据库中创建新记录后使用，此时应该包含创建的资源信息作为响应体。",
+      "answer": "\n是的，返回 201 状态码时需要返回响应体 [2]。201 状态码表示“已创建”，通常在数据库中创建新记录后使用，此时需要包含响应体以通知客户端创建成功 [2]。",
       "ref": "201 状态码表示“已创建”，可以包含响应体，但 204 表示“无内容”，不能包含响应体。",
       "hit": true,
+      "doc_hit": true,
+      "mrr": 0.5,
       "coverage": 0.667,
       "judge": {
         "verdict": "correct",
         "score": 1.0,
-        "reason": "系统回答正确指出201状态码通常需要返回响应体，与参考答案一致。"
+        "reason": "系统回答正确指出201状态码需要返回响应体，与参考答案一致。"
       },
+      "elapsed_ms": 3916,
       "top_titles": [
-        "response status code > 响应状态码 > 关于 HTTP 状态码",
-        "response model > 响应模型 - 返回类型 > 其他返回类型注解 > 禁用响应模型",
-        "response model > 响应模型 - 返回类型 > 其他返回类型注解 > 直接返回 Response"
+        "fastapi > 额外的状态码 { #additional-status-codes } > 额外的状态码 > 额外的状态码",
+        "fastapi > 响应状态码 { #response-status-code } > 响应状态码 > 关于 HTTP 状态码",
+        "fastapi > 响应 - 更改状态码 { #response-change-status-code } > 响应 - 更改状态码 > 使用场景"
       ],
-      "gold_title": "response status code > 响应状态码 > 关于 HTTP 状态码"
+      "gold_title": "fastapi > 响应状态码 { #response-status-code } > 响应状态码 > 关于 HTTP 状态码"
     },
     {
       "id": "S17",
       "type": "single",
+      "repo": "fastapi/fastapi",
       "question": "如何在 Pydantic 模型中添加请求示例数据到 JSON Schema？",
       "query": "如何在 Pydantic 模型中添加请求示例数据到 JSON Schema？",
-      "answer": "\n在 Pydantic 模型中添加请求示例数据到 JSON Schema 的方法如下：\n\n1. 使用 `examples` 属性在 Pydantic 模型中添加示例数据。这些示例会被添加到模型的 JSON Schema 中 [1, 2]。\n2. 可以通过 `schema_extra` 或 `Field(examples=[\"something\"])` 添加示例 [1]。\n3. 也可以使用 `model_config` 的 `\"json_schema_extra\"` 属性，其值为一个 `dict`，包含希望出现在生成 JSON Schema 中的任意附加数据，包括 `examples` [2]。\n\n示例代码：\n```python\nfrom pydantic import BaseModel\n\nclass Item(BaseModel):\n    name: str\n    description: str = None\n    price: float\n    tax: float = None\n    examples = [{\"name\": \"shiny blue\", \"price\": 23.34}]\n```\n\n注意：OpenAPI 3.1.0（自 FastAPI 0.99.0 起使用）增加了对 `examples` 的支持，它是 JSON Schema 标准的一部分。之前版本只支持单个示例的 `example` 关键字，现已弃用 [2]。",
+      "answer": "\n在 Pydantic 模型中添加请求示例数据到 JSON Schema 的方法如下：\n\n1. 使用 `examples` 属性在 Pydantic 模型中添加示例数据。可以通过 `schema_extra` 或 `Field(examples=[\"something\"])` 实现 [1, 2]。\n2. 这些示例数据会被添加到该 Pydantic 模型的 JSON Schema 中 [1, 2]。\n3. 该 JSON Schema 会被包含到 API 的 OpenAPI 中，并在文档 UI 中使用 [1, 2]。\n\n示例代码：\n```python\nfrom pydantic import BaseModel\n\nclass MyModel(BaseModel):\n    name: str\n    age: int\n    examples = [{\n        \"summary\": \"Example\",\n        \"value\": {\n            \"name\": \"John Doe\",\n            \"age\": 30\n        }\n    }]\n```\n\n注意：自 FastAPI 0.99.0 起使用 OpenAPI 3.1.0，`examples` 被包含在 JSON Schema 中，而 `example` 被弃用 [3, 4]。",
       "ref": "使用 model_config 设置 json_schema_extra 字典，包含 examples 键来定义请求示例。",
       "hit": true,
-      "coverage": 1.0,
-      "judge": {
-        "verdict": "correct",
-        "score": 1.0,
-        "reason": "系统回答准确描述了在 Pydantic 模型中通过 model_config 设置 json_schema_extra 字典来添加 examples 的方法，与参考答案一致。"
-      },
-      "top_titles": [
-        "schema extra example > 声明请求示例数据 > 技术细节 > Pydantic 与 FastAPI 的 `examples`",
-        "schema extra example > 声明请求示例数据 > Pydantic 模型中的额外 JSON Schema 数据"
-      ],
-      "gold_title": "schema extra example > 声明请求示例数据 > Pydantic 模型中的额外 JSON Schema 数据"
-    },
-    {
-      "id": "S18",
-      "type": "single",
-      "question": "为什么 `/users/me` 必须在 `/users/{user_id}` 前面定义？",
-      "query": "为什么 `/users/me` 必须在 `/users/{user_id}` 前面定义？",
-      "answer": "\n结论：`/users/me` 必须在 `/users/{user_id}` 前面定义，因为路径操作是按顺序依次运行的。如果顺序不对，`/users/{user_id}` 将会匹配 `/users/me`，FastAPI 会认为正在接收值为 `\"me\"` 的 `user_id` 参数 [1]。",
-      "ref": "因为路径是按顺序匹配的，如果 `/users/{user_id}` 在前，会错误地把 `/users/me` 当作 `user_id` 为 'me' 的请求处理。",
-      "hit": true,
+      "doc_hit": true,
+      "mrr": 0.25,
       "coverage": 0.667,
       "judge": {
         "verdict": "correct",
         "score": 1.0,
-        "reason": "系统回答正确指出了路径匹配顺序导致的错误处理问题，与参考答案一致。"
+        "reason": "系统回答准确描述了在 Pydantic 模型中通过 model_config 或 Field 添加 examples 到 JSON Schema 的方法，与参考答案一致。"
       },
+      "elapsed_ms": 7833,
       "top_titles": [
-        "path params > 路径参数 > 顺序很重要",
-        "Issue #16254: [security] Debug mode (debug=True) leaks internal file paths, line numbers, and function names via ResponseValidationErr",
-        "Issue #16254: [security] Debug mode (debug=True) leaks internal file paths, line numbers, and function names via ResponseValidationErr"
+        "fastapi > 声明请求示例数据 { #declare-request-example-data } > 声明请求示例数据 > 技术细节 > Pydantic 与 FastAPI 的 `examples`",
+        "fastapi > Declare Request Example Data { #declare-request-example-data } > Declare Request Example Data > Technical Details > Pydantic and FastAPI `examples`",
+        "fastapi > Declare Request Example Data { #declare-request-example-data } > Declare Request Example Data > Extra JSON Schema data in Pydantic models"
       ],
-      "gold_title": "path params > 路径参数 > 顺序很重要"
+      "gold_title": "fastapi > 声明请求示例数据 { #declare-request-example-data } > 声明请求示例数据 > Pydantic 模型中的额外 JSON Schema 数据"
+    },
+    {
+      "id": "S18",
+      "type": "single",
+      "repo": "fastapi/fastapi",
+      "question": "为什么 `/users/me` 必须在 `/users/{user_id}` 前面定义？",
+      "query": "为什么 `/users/me` 必须在 `/users/{user_id}` 前面定义？",
+      "answer": "\n`/users/me` 必须在 `/users/{user_id}` 前面定义，因为路径操作是按顺序依次运行的 [1, 2]。如果顺序错误，`/users/{user_id}` 将会匹配 `/users/me`，FastAPI 会认为正在接收值为 `\"me\"` 的 `user_id` 参数 [1, 2]。",
+      "ref": "因为路径是按顺序匹配的，如果 `/users/{user_id}` 在前，会错误地把 `/users/me` 当作 `user_id` 为 'me' 的请求处理。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确指出了路径匹配顺序导致的错误，与参考答案的核心结论一致。"
+      },
+      "elapsed_ms": 4483,
+      "top_titles": [
+        "fastapi > 路径参数 { #path-parameters } > 路径参数 > 顺序很重要",
+        "fastapi > Path Parameters { #path-parameters } > Path Parameters > Order matters"
+      ],
+      "gold_title": "fastapi > 路径参数 { #path-parameters } > 路径参数 > 顺序很重要"
     },
     {
       "id": "S19",
       "type": "single",
+      "repo": "fastapi/fastapi",
       "question": "如果 orjson 或 ujson 安装失败，import fastapi.responses 会报错吗？",
       "query": "如果 orjson 或 ujson 安装失败，import fastapi.responses 会报错吗？",
       "answer": "\n是的，如果 `orjson` 或 `ujson` 安装失败（特别是无法加载其二进制扩展或平台依赖时），`import fastapi.responses` 会报错 [1]。",
       "ref": "会报错，因为导入响应模块时会尝试加载这些可选依赖，即使还没用到 JSONResponse。需捕获 ImportError 来避免失败。",
       "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
       "coverage": 0.667,
       "judge": {
         "verdict": "correct",
         "score": 1.0,
         "reason": "系统回答正确指出了安装失败会导致导入报错，与参考答案一致。"
       },
+      "elapsed_ms": 3791,
       "top_titles": [
         "Issue #15535: Broken optional orjson/ujson install can break importing fastapi.responses"
       ],
@@ -563,245 +929,2592 @@
     {
       "id": "S20",
       "type": "single",
+      "repo": "fastapi/fastapi",
       "question": "FastAPI 的 Swagger UI 里，怎么防止 root_path 被注入脚本？",
       "query": "FastAPI 的 Swagger UI 里，怎么防止 root_path 被注入脚本？",
       "answer": "\n根据现有资料无法回答。",
       "ref": "通过防止未转义的 root_path、title 和资产 URL 注入 HTML，确保安全，比如使用 HTML 实体转义。",
       "hit": true,
+      "doc_hit": true,
+      "mrr": 0.2,
       "coverage": 0.0,
       "judge": {
         "verdict": "wrong",
         "score": 0.0,
         "reason": "系统回答未提供任何有效信息，直接声称无法回答，而参考答案明确给出了防止注入的方法，因此系统回答错误。"
       },
+      "elapsed_ms": 3330,
       "top_titles": [
-        "Issue #16253: [security] Unescaped interpolation of untrusted values (root_path, title, asset URLs) into Swagger UI / ReDoc HTML enabl",
-        "Issue #16253: [security] Unescaped interpolation of untrusted values (root_path, title, asset URLs) into Swagger UI / ReDoc HTML enabl",
-        "Issue #16253: [security] Unescaped interpolation of untrusted values (root_path, title, asset URLs) into Swagger UI / ReDoc HTML enabl"
+        "fastapi > 使用代理 { #behind-a-proxy } > 使用代理 > 附加的服务器 > 从 `root_path` 禁用自动服务器",
+        "fastapi > Behind a Proxy { #behind-a-proxy } > Behind a Proxy > Additional servers > Disable automatic server from `root_path`",
+        "fastapi > Configure Swagger UI { #configure-swagger-ui } > Configure Swagger UI > JavaScript-only settings"
       ],
       "gold_title": "Issue #16253: [security] Unescaped interpolation of untrusted values (root_path, title, asset URLs) into Swagger UI / ReDoc HTML enabl"
     },
     {
       "id": "S21",
       "type": "single",
-      "question": "怎么保证缓存的准确性和失效机制正确？",
-      "query": "怎么保证缓存的准确性和失效机制正确？",
-      "answer": "\n根据现有资料无法回答。",
-      "ref": "通过测试40多个缓存场景和验证缓存准确性来保证准确性，通过测试失效机制正确性来确保失效机制正确。",
-      "hit": true,
-      "coverage": 0.0,
+      "repo": "fastapi/fastapi",
+      "question": "如何用 FastAPI 的装饰器实现自动缓存和依赖项失效？",
+      "query": "如何用 FastAPI 的装饰器实现自动缓存和依赖项失效？",
+      "answer": "\n结论：FastAPI 的装饰器不支持直接实现自动缓存和依赖项失效。\n\n解释：\n1. FastAPI 的 `Depends()` 在路径操作函数中支持通过 `use_cache=False` 参数来禁用缓存，实现依赖项在每次请求中重新调用 [2]。\n2. 路径操作装饰器依赖项的值不会传递给路径操作函数，因此无法通过装饰器实现缓存或依赖项失效 [3]。\n3. `app.dependency_overrides` 用于在测试时覆盖依赖项，而不是在运行时通过装饰器实现缓存或依赖项失效 [1]。\n\n根据现有资料无法回答如何用 FastAPI 的装饰器实现自动缓存和依赖项失效。",
+      "ref": "使用新的缓存装饰器，可以自动缓存响应并基于依赖项变化智能失效，支持 Redis 等后端。",
+      "hit": false,
+      "doc_hit": false,
+      "mrr": 0.0,
+      "coverage": 0.333,
       "judge": {
         "verdict": "wrong",
         "score": 0.0,
-        "reason": "系统回答未提供任何关于缓存准确性和失效机制保证的分析，直接声称无法回答，与参考答案内容相悖。"
+        "reason": "系统回答否定了FastAPI装饰器支持自动缓存和依赖项失效的可能性，与参考答案中'使用新的缓存装饰器可以实现'的结论相矛盾。"
       },
+      "elapsed_ms": 6344,
       "top_titles": [
-        "Issue #15713: Add automatic request/response caching with smart cache invalidation strategies",
-        "sql databases > SQL（关系型）数据库 > 使用多个模型更新应用 > 使用 `HeroPublic` 读取 Hero",
-        "dependencies with yield > 使用 yield 的依赖项 > 使用 `yield` 的子依赖项"
+        "fastapi > 使用覆盖测试依赖项 { #testing-dependencies-with-overrides } > 使用覆盖测试依赖项 > 测试时覆盖依赖项 > 使用 `app.dependency_overrides` 属性",
+        "fastapi > 子依赖项 { #sub-dependencies } > 子依赖项 > 多次使用同一个依赖项",
+        "fastapi > 路径操作装饰器依赖项 { #dependencies-in-path-operation-decorators } > 路径操作装饰器依赖项 > 在*路径操作装饰器*中添加 `dependencies` 参数"
       ],
       "gold_title": "Issue #15713: Add automatic request/response caching with smart cache invalidation strategies"
     },
     {
       "id": "S22",
       "type": "single",
-      "question": "使用 Pydantic 验证时，如何实现跨字段验证？",
-      "query": "使用 Pydantic 验证时，如何实现跨字段验证？",
-      "answer": "\n根据现有资料无法回答。",
-      "ref": "在 FastAPI 中，可以通过 Pydantic 的 `root_validator` 或 `validator` 装饰器实现跨字段验证。",
-      "hit": true,
-      "coverage": 0.0,
+      "repo": "fastapi/fastapi",
+      "question": "怎么在FastAPI里实现跨字段验证和自定义错误提示？",
+      "query": "怎么在FastAPI里实现跨字段验证和自定义错误提示？",
+      "answer": "\n在 FastAPI 中，可以通过自定义校验函数实现跨字段验证和自定义错误提示。具体方法如下：\n\n1. 使用 Pydantic 的 `AfterValidator` 实现自定义校验函数，该函数会在正常校验之后应用 [1]。\n2. 自定义校验函数可以检查请求中的同一份数据，例如检查条目 ID 是否以特定前缀开头 [1]。\n3. 如果需要进行与外部组件通信的校验（如数据库或其他 API），应使用 FastAPI 依赖项 [1]。\n\n示例代码：\n```python\nfrom pydantic import BaseModel, AfterValidator\nfrom typing import Annotated\n\ndef check_id(value: str) -> str:\n    if not (value.startswith(\"isbn-\") or value.startswith(\"imdb-\")):\n        raise ValueError(\"ID must start with 'isbn-' or 'imdb-'\")\n    return value\n\nclass Item(BaseModel):\n    id: Annotated[str, AfterValidator(check_id)]\n```\n\n注意：这在 Pydantic 2 或更高版本中可用 [1]。",
+      "ref": "可以通过自定义验证规则引擎来支持跨字段验证，并通过规则组合系统实现条件验证，同时提供用户友好的错误信息。",
+      "hit": false,
+      "doc_hit": false,
+      "mrr": 0.0,
+      "coverage": 0.333,
       "judge": {
-        "verdict": "wrong",
-        "score": 0.0,
-        "reason": "系统回答未提供正确答案，且错误地声称无法回答，而参考答案明确给出了实现方法。"
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确提供了在FastAPI中实现跨字段验证和自定义错误提示的方法，包括使用Pydantic的AfterValidator和自定义校验函数，与参考答案的核心思想一致。"
       },
+      "elapsed_ms": 9439,
       "top_titles": [
-        "Issue #15716: Implement advanced input validation with custom rule engine and cross-field validation support",
-        "query params str validations > 查询参数和字符串校验 > 自定义校验",
-        "Issue #15716: Implement advanced input validation with custom rule engine and cross-field validation support"
+        "fastapi > 查询参数和字符串校验 { #query-parameters-and-string-validations } > 查询参数和字符串校验 > 自定义校验",
+        "fastapi > 查询参数和字符串校验 { #query-parameters-and-string-validations } > 查询参数和字符串校验 > 另一种（旧的）方式：把 `Query` 作为默认值 > `Annotated` 的优势",
+        "fastapi > OpenTelemetry { #opentelemetry } > OpenTelemetry > 自定义遥测 > 检查错误"
       ],
       "gold_title": "Issue #15716: Implement advanced input validation with custom rule engine and cross-field validation support"
     },
     {
       "id": "M01",
       "type": "multi",
+      "repo": "fastapi/fastapi",
       "question": "这个怎么处理捕获的异常？",
       "query": "如何处理在带有 yield 的依赖中捕获的异常",
-      "answer": "\n在带有 `yield` 的依赖中捕获异常时，你应该重新抛出另一个 `HTTPException` 或类似异常，而不是简单地忽略它。这样做可以让 FastAPI 正确地处理异常并返回给客户端适当的 HTTP 响应 [2, 4]。例如，你可以使用 `raise` 重新抛出同一个异常 [2]。\n\n代码示例：\n```python\ndef some_dependency():\n    try:\n        # 可能引发异常的代码\n        pass\n    except SomeException:\n        # 捕获异常并重新抛出 HTTPException\n        raise HTTPException(status_code=400, detail=\"自定义错误信息\")\n```\n\n如果你不重新抛出异常，FastAPI 将无法察觉发生过异常，客户端会看到一个 *HTTP 500 Internal Server Error* 响应，而服务器将没有任何日志或其他关于错误是什么的提示 [4]。",
+      "answer": "\n在带有 `yield` 的依赖中捕获异常时，你应该重新抛出另一个 `HTTPException` 或类似异常，除非你选择抛出原始异常。可以使用 `raise` 重新抛出同一个异常 [1, 4]。例如：\n\n```python\ndef dependency():\n    try:\n        # 你的代码\n    except SomeException:\n        raise HTTPException(status_code=400, detail=\"自定义错误信息\")\n```\n\n这样，客户端会收到相应的 HTTP 响应，服务器日志中也会记录自定义的异常信息 [1, 4]。",
       "ref": "捕获的异常可以通过自定义异常处理器来处理，或在路径操作函数中抛出 HTTPException 生成响应。",
       "hit": true,
+      "doc_hit": true,
+      "mrr": 0.5,
       "coverage": 0.333,
       "judge": {
         "verdict": "correct",
         "score": 1.0,
-        "reason": "系统回答正确指出了捕获异常后应重新抛出HTTPException以让FastAPI正确处理，与参考答案一致。"
+        "reason": "系统回答正确指出了捕获异常后应通过抛出HTTPException来处理，并提供了具体示例，符合参考答案的核心内容。"
       },
+      "elapsed_ms": 7008,
       "top_titles": [
-        "dependencies with yield > 使用 yield 的依赖项 > 同时使用 `yield` 和 `HTTPException` 的依赖项",
-        "dependencies with yield > 使用 yield 的依赖项 > 同时使用 `yield` 和 `except` 的依赖项 > 在带有 `yield` 和 `except` 的依赖中务必 `raise`",
-        "dependencies with yield > 使用 yield 的依赖项 > 同时使用 `yield` 和 `try` 的依赖项"
+        "fastapi > 使用 yield 的依赖项 { #dependencies-with-yield } > 使用 yield 的依赖项 > 同时使用 `yield` 和 `except` 的依赖项 > 在带有 `yield` 和 `except` 的依赖中务必 `raise`",
+        "fastapi > 使用 yield 的依赖项 { #dependencies-with-yield } > 使用 yield 的依赖项 > 同时使用 `yield` 和 `HTTPException` 的依赖项",
+        "fastapi > 使用 yield 的依赖项 { #dependencies-with-yield } > 使用 yield 的依赖项 > 同时使用 `yield` 和 `try` 的依赖项"
       ],
-      "gold_title": "dependencies with yield > 使用 yield 的依赖项 > 同时使用 `yield` 和 `HTTPException` 的依赖项"
+      "gold_title": "fastapi > 使用 yield 的依赖项 { #dependencies-with-yield } > 使用 yield 的依赖项 > 同时使用 `yield` 和 `HTTPException` 的依赖项"
     },
     {
       "id": "M02",
       "type": "multi",
+      "repo": "fastapi/fastapi",
       "question": "它必须包含哪个字段才能正确表示许可证名称？",
       "query": "OpenAPI 规范 license_info 字段 必须包含哪个字段 才能正确表示许可证名称",
       "answer": "\n`license_info` 字段必须包含 `name` 字段才能正确表示许可证名称 [1]。",
       "ref": "它必须包含 `name` 字段，用于指定 API 的许可证名称。",
       "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
       "coverage": 1.0,
       "judge": {
         "verdict": "correct",
         "score": 1.0,
         "reason": "系统回答准确指出了必须包含 `name` 字段来正确表示许可证名称，与参考答案一致。"
       },
+      "elapsed_ms": 4698,
       "top_titles": [
-        "metadata > 元数据和文档 URL > API 元数据",
-        "metadata > 元数据和文档 URL > API 元数据",
-        "metadata > 元数据和文档 URL > 许可证标识符"
+        "fastapi > 元数据和文档 URL { #metadata-and-docs-urls } > 元数据和文档 URL > API 元数据",
+        "fastapi > 元数据和文档 URL { #metadata-and-docs-urls } > 元数据和文档 URL > API 元数据",
+        "fastapi > 元数据和文档 URL { #metadata-and-docs-urls } > 元数据和文档 URL > 许可证标识符"
       ],
-      "gold_title": "metadata > 元数据和文档 URL > API 元数据"
+      "gold_title": "fastapi > 元数据和文档 URL { #metadata-and-docs-urls } > 元数据和文档 URL > API 元数据"
     },
     {
       "id": "M03",
       "type": "multi",
+      "repo": "fastapi/fastapi",
       "question": "它返回的 HTTP 状态码是多少？",
       "query": "UnicornException 返回的 HTTP 状态码是多少",
-      "answer": "\n根据参考资料[1]，当使用 `@app.exception_handler()` 添加自定义异常处理器处理 `UnicornException` 时，可以指定返回的 HTTP 状态码。例如，示例中的 `unicorn_exception_handler` 处理 `UnicornException` 时返回的 HTTP 状态码是 `418`。",
+      "answer": "\n根据现有资料无法回答。",
       "ref": "它返回的 HTTP 状态码是 418。",
       "hit": true,
-      "coverage": 1.0,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 0.0,
       "judge": {
-        "verdict": "correct",
-        "score": 1.0,
-        "reason": "系统回答准确指出了HTTP状态码为418，与参考答案一致。"
+        "verdict": "wrong",
+        "score": 0.0,
+        "reason": "系统回答与参考答案直接矛盾，参考答案明确指出状态码是418，而系统回答称无法回答。"
       },
+      "elapsed_ms": 5953,
       "top_titles": [
-        "handling errors > 处理错误 > 安装自定义异常处理器",
-        "handling errors > 处理错误 > 使用 `HTTPException` > 响应结果",
-        "index > 教程 - 用户指南 > 运行代码"
+        "fastapi > 处理错误 { #handling-errors } > 处理错误 > 安装自定义异常处理器",
+        "fastapi > Handling Errors { #handling-errors } > Handling Errors > Install custom exception handlers",
+        "fastapi > Handling Errors { #handling-errors } > Handling Errors"
       ],
-      "gold_title": "handling errors > 处理错误 > 安装自定义异常处理器"
+      "gold_title": "fastapi > 处理错误 { #handling-errors } > 处理错误 > 安装自定义异常处理器"
     },
     {
       "id": "M04",
       "type": "multi",
-      "question": "它在处理请求头时会如何排序？",
-      "query": "FastAPI 处理重复请求头时如何排序",
-      "answer": "\nFastAPI 在处理重复请求头时，会按照请求头出现的顺序来排序和接收它们的值 [1]。例如，如果请求中包含多个 `X-Token` 头，FastAPI 会将它们按顺序存储，并在响应中返回相同的顺序 [1]。",
-      "ref": "它会按照请求头在请求中出现的顺序返回值，因此在示例中，'X-Token' 的值按 'bar'、'foo' 的顺序返回。",
+      "repo": "fastapi/fastapi",
+      "question": "它在响应中如何处理这些值？",
+      "query": "在FastAPI中如何处理响应中的重复请求头值",
+      "answer": "\n在 FastAPI 中，如果请求头有重复的值，FastAPI 会将这些值作为一个列表返回在响应中 [1, 2]。例如，如果请求中包含两个 `X-Token` 头，值为 `foo` 和 `bar`，响应将是：\n\n```JSON\n{\n    \"X-Token values\": [\n        \"bar\",\n        \"foo\"\n    ]\n}\n```\n\n这样，即使请求头有重复的值，它们也会被收集并作为列表返回 [1, 2]。",
+      "ref": "它会将所有重复的请求头值收集到一个列表中，按接收顺序返回。",
       "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
       "coverage": 0.333,
       "judge": {
         "verdict": "correct",
         "score": 1.0,
-        "reason": "系统回答准确描述了FastAPI按请求头出现顺序处理和返回值的行为，与参考答案一致。"
+        "reason": "系统回答准确描述了FastAPI处理重复请求头值的方式，即收集为列表并按接收顺序返回，与参考答案一致。"
       },
+      "elapsed_ms": 7248,
       "top_titles": [
-        "header params > Header 参数 > 重复的请求头",
-        "path params > 路径参数 > 顺序很重要",
-        "header params > Header 参数 > 小结"
+        "fastapi > Header 参数 { #header-parameters } > Header 参数 > 重复的请求头",
+        "fastapi > Header Parameters { #header-parameters } > Header Parameters > Duplicate headers",
+        "fastapi > 响应头 { #response-headers } > 响应头 > 使用 `Response` 参数"
       ],
-      "gold_title": "header params > Header 参数 > 重复的请求头"
+      "gold_title": "fastapi > Header 参数 { #header-parameters } > Header 参数 > 重复的请求头"
     },
     {
       "id": "M05",
       "type": "multi",
+      "repo": "fastapi/fastapi",
       "question": "它在没有发送任何参数时会是什么值？",
       "query": "在 FastAPI 中声明一个可选的查询参数模型时，如果没有发送任何参数，它的值会是什么",
       "answer": "\n如果没有发送任何参数，可选的查询参数模型的值会是 `None` [1]。",
       "ref": "它在未发送任何参数时会是 `None`，因为默认值被设置为 `None` 且使用了 `| None` 声明。",
       "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
       "coverage": 0.333,
       "judge": {
         "verdict": "correct",
         "score": 1.0,
         "reason": "系统回答正确指出了未发送参数时值为None，与参考答案一致。"
       },
+      "elapsed_ms": 4343,
       "top_titles": [
-        "query param models > 查询参数模型 > 可选查询参数模型",
-        "request form models > 表单模型 > 可选表单模型",
-        "cookie param models > Cookie 参数模型 > 可选 Cookie 参数模型"
+        "fastapi > 查询参数模型 { #query-parameter-models } > 查询参数模型 > 可选查询参数模型",
+        "fastapi > Header 参数模型 { #header-parameter-models } > Header 参数模型 > 可选的 Header 参数模型",
+        "fastapi > 表单模型 { #form-models } > 表单模型 > 可选表单模型"
       ],
-      "gold_title": "query param models > 查询参数模型 > 可选查询参数模型"
+      "gold_title": "fastapi > 查询参数模型 { #query-parameter-models } > 查询参数模型 > 可选查询参数模型"
     },
     {
       "id": "M06",
       "type": "multi",
-      "question": "它会怎么报告测试结果？",
-      "query": "pytest 如何报告测试结果",
-      "answer": "\npytest 会自动检测文件和测试，执行测试，然后向你报告结果 [1]。例如，执行测试后，你会看到类似以下的输出：\n\n```console\n================ test session starts ================\nplatform linux -- Python 3.6.9, pytest-5.3.5, py-1.8.1, pluggy-0.13.1\nrootdir: /home/user/code/superawesome-cli/app\nplugins: forked-1.1.3, xdist-1.31.0, cov-2.8.1\ncollected 6 items\n\n---> 100%\n\ntest_main.py <span style=\"color: green; white-space: pre;\">......                            [100%]</span>\n\n<span style=\"color: green;\">================= 1 passed in 0.03s =================</span>\n```\n\n这个输出显示了测试会话的开始信息、收集到的测试项数量、每个测试的执行结果以及测试的总执行时间。",
-      "ref": "它会显示测试会话的开始信息，包括平台、Python 版本和插件，然后列出收集到的测试文件，并在执行完成后报告通过或失败的测试数量和耗时。",
+      "repo": "fastapi/fastapi",
+      "question": "它怎么导入主模块中的 app 对象？",
+      "query": "在 FastAPI 测试中，如何导入主模块中的 app 对象？",
+      "answer": "\n在 FastAPI 测试中，可以通过相对导入从 `main` 模块（`main.py`）导入 `app` 对象。具体方法是在测试文件 `test_main.py` 中使用相对导入语句，例如：\n\n```python\nfrom .. import app\n```\n\n这样做的前提是 `test_main.py` 和 `main.py` 位于同一个 Python 包中，并且该包包含一个 `__init__.py` 文件。这样，测试文件就可以通过相对路径导入主模块中的 `app` 对象 [1]。",
+      "ref": "它通过相对导入从 main 模块导入 app 对象，例如使用 `from .main import app`。",
       "hit": true,
-      "coverage": 0.667,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 0.333,
       "judge": {
         "verdict": "correct",
         "score": 1.0,
-        "reason": "系统回答准确描述了pytest报告测试结果的方式，包括会话开始信息、测试文件收集、执行结果和耗时，与参考答案一致。"
+        "reason": "系统回答正确指出了通过相对导入从 main 模块导入 app 对象，并给出了正确的语法和前提条件。"
       },
+      "elapsed_ms": 7114,
       "top_titles": [
-        "testing > 测试 > 运行起来",
-        "testing > 测试 > 使用 `TestClient`",
-        "testing > 测试 > 分离测试 > 测试文件"
+        "fastapi > 测试 { #testing } > 测试 > 分离测试 > 测试文件",
+        "fastapi > 更大的应用 - 多个文件 { #bigger-applications-multiple-files } > 更大的应用 - 多个文件 > 在 `pyproject.toml` 中配置 `entrypoint`",
+        "fastapi > 使用 AI 开发 { #develop-with-ai } > 使用 AI 开发 > 配置应用"
       ],
-      "gold_title": "testing > 测试 > 运行起来"
+      "gold_title": "fastapi > 测试 { #testing } > 测试 > 分离测试 > 测试文件"
     },
     {
       "id": "M07",
       "type": "multi",
+      "repo": "fastapi/fastapi",
       "question": "它在响应发出后会执行什么操作？",
       "query": "BackgroundTasks 在 FastAPI 响应发出后执行什么操作",
-      "answer": "\n后台任务在 FastAPI 响应发出后会执行 [1]。例如，发送电子邮件通知或处理数据 [1]。",
+      "answer": "\nBackgroundTasks 在 FastAPI 响应发出后会执行后台任务 [1, 2]。",
       "ref": "它会在响应发出后将信息写入log.txt文件，包括请求中的查询和路径参数email的信息。",
-      "hit": true,
-      "coverage": 0.0,
+      "hit": false,
+      "doc_hit": true,
+      "mrr": 0.0,
+      "coverage": 0.333,
       "judge": {
-        "verdict": "wrong",
-        "score": 0.0,
-        "reason": "系统回答未提及将信息写入log.txt文件或包含查询和路径参数email的信息，与参考答案关键内容不符。"
+        "verdict": "partial",
+        "score": 0.5,
+        "reason": "系统回答提到了BackgroundTasks会在响应发出后执行后台任务，但未具体说明会将信息写入log.txt文件及包含查询和路径参数email的信息，遗漏了关键细节。"
       },
+      "elapsed_ms": 5465,
       "top_titles": [
-        "background tasks > 后台任务",
-        "background tasks > 后台任务 > 技术细节",
-        "background tasks > 后台任务 > 告诫"
+        "fastapi > 后台任务 { #background-tasks } > 后台任务",
+        "fastapi > Background Tasks { #background-tasks } > Background Tasks",
+        "fastapi > OpenTelemetry { #opentelemetry } > OpenTelemetry > 自定义遥测 > 追踪请求操作"
       ],
-      "gold_title": "background tasks > 后台任务 > 依赖注入"
+      "gold_title": "fastapi > 后台任务 { #background-tasks } > 后台任务 > 依赖注入"
     },
     {
       "id": "M08",
       "type": "multi",
+      "repo": "fastapi/fastapi",
       "question": "它在什么情况下会抛出错误？",
       "query": "FastAPI 在什么情况下对前端构建目录缺失会抛出错误",
-      "answer": "\nFastAPI 在以下情况下会对前端构建目录缺失抛出错误：\n\n1. 当 `FASTAPI_ENV` 环境变量设置为 `development` 时，如果前端构建输出目录缺失，FastAPI 只会显示警告，不会抛出错误 [1]。\n2. 在其他任何环境中，FastAPI 会在创建应用时抛出错误 [1]。\n3. 如果 `check_dir=True`，FastAPI 也会在创建应用时始终检查目录，如果目录缺失会抛出错误 [1]。\n\n如果 `check_dir=False`，FastAPI 不会在应用创建时检查目录，而是在处理请求时如果目录仍然缺失，会抛出错误 [1]。",
+      "answer": "\nFastAPI 在以下情况下会抛出错误：\n\n1. 默认情况下，`app.frontend()` 使用 `check_dir=\"auto\"`。在非开发环境中，如果前端构建输出目录缺失，FastAPI 会在创建应用时抛出错误 [1]。\n2. 在开发环境中，如果 `FASTAPI_ENV` 环境变量设置为 `development`，即使前端构建输出目录缺失，FastAPI 也只会显示警告，而不是抛出错误 [1]。\n3. 如果设置了 `check_dir=True`，FastAPI 会始终在创建应用时检查目录，如果目录缺失会抛出错误 [1]。\n4. 如果使用 `check_dir=False`，FastAPI 不会在应用创建时检查目录，但如果在处理请求时配置的目录仍然缺失，FastAPI 会抛出错误 [2]。",
       "ref": "它在非开发环境中，即没有设置 FASTAPI_ENV 为 development 时，会在创建应用时抛出错误。",
       "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确指出了FastAPI在非开发环境且未设置FASTAPI_ENV为development时会抛出错误，且补充了其他相关情况，关键结论与参考答案一致。"
+      },
+      "elapsed_ms": 8322,
+      "top_titles": [
+        "fastapi > 前端 { #frontend } > 前端 > 检查目录",
+        "fastapi > Frontend { #frontend } > Frontend > Check Directory",
+        "fastapi > 前端 { #frontend } > 前端 > 自动 Fallback"
+      ],
+      "gold_title": "fastapi > 前端 { #frontend } > 前端 > 检查目录"
+    },
+    {
+      "id": "S23",
+      "type": "single",
+      "repo": "ag2ai/ag2",
+      "question": "用 ag2 的 Task 时，如果我忘了调用 complete，任务会怎么结束？",
+      "query": "用 ag2 的 Task 时，如果我忘了调用 complete，任务会怎么结束？",
+      "answer": "\n如果在使用 ag2 的 `Task` 时忘了调用 `complete`，任务会在正常退出 `#!python async with` 块时自动完成，并使用 `#!python result=None` 作为结果 [2]。",
+      "ref": "如果没调用 complete 或 fail，任务会在 async with 块结束时自动完成，result 为 None。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 0.5,
       "coverage": 0.667,
       "judge": {
         "verdict": "correct",
         "score": 1.0,
-        "reason": "系统回答准确指出了FastAPI在非开发环境（即FASTAPI_ENV不为development）时会抛出错误，且补充了check_dir参数的影响，关键结论与参考答案一致。"
+        "reason": "系统回答准确描述了未调用 complete 时任务会在 async with 块结束时自动完成，结果为 None，与参考答案一致。"
       },
+      "elapsed_ms": 4954,
       "top_titles": [
-        "frontend > 前端 > 检查目录",
-        "frontend > 前端 > 自定义 404 页面"
+        "ag2 > Model Runs > Auto-Complete and Auto-Fail",
+        "ag2 > Model Runs > Standalone Work > Standalone Example",
+        "ag2 > Installation > Quick Start"
       ],
-      "gold_title": "frontend > 前端 > 检查目录"
+      "gold_title": "ag2 > Model Runs > Standalone Work > Standalone Example"
+    },
+    {
+      "id": "S24",
+      "type": "single",
+      "repo": "chroma-core/chroma",
+      "question": "用OpenAIEmbeddingFunction时，怎么在add时自动嵌入文档？",
+      "query": "用OpenAIEmbeddingFunction时，怎么在add时自动嵌入文档？",
+      "answer": "\n使用 `OpenAIEmbeddingFunction` 时，在调用 `add` 方法时，Chroma 会自动使用该嵌入函数来嵌入文档 [2]。\n\n示例代码：\n```typescript\n// Set your OPENAI_API_KEY environment variable\nimport { OpenAIEmbeddingFunction } from \"@chroma-core/openai\";\n\nconst collection = await client.createCollection({\n  name: \"my_collection\",\n  embedding_function: new OpenAIEmbeddingFunction({\n    modelName: \"text-embedding-3-small\",\n  }),\n});\n\n// Chroma will use OpenAIEmbeddingFunction to embed your documents\nawait collection.add({\n  ids: [\"id1\", \"id2\"],\n  documents: [\"doc1\", \"doc2\"],\n});\n```\n\n在这个示例中，创建集合时指定了 `OpenAIEmbeddingFunction`，并在 `add` 方法中提供了文档内容。Chroma 会自动使用 `OpenAIEmbeddingFunction` 来嵌入这些文档。",
+      "ref": "在创建Collection时传入OpenAIEmbeddingFunction，add操作会自动使用它嵌入文档。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 0.5,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确描述了在创建Collection时传入OpenAIEmbeddingFunction，add操作会自动使用它嵌入文档，与参考答案一致。"
+      },
+      "elapsed_ms": 8442,
+      "top_titles": [
+        "chroma > Using Embedding Functions > Chroma will use OpenAIEmbeddingFunction to embed your documents > Default: all-MiniLM-L6-v2",
+        "chroma > Using Embedding Functions > Chroma will use OpenAIEmbeddingFunction to embed your documents > Using Embedding Functions",
+        "chroma > Using Embedding Functions > Chroma will use OpenAIEmbeddingFunction to embed your documents > Default: all-MiniLM-L6-v2"
+      ],
+      "gold_title": "chroma > Using Embedding Functions > Chroma will use OpenAIEmbeddingFunction to embed your documents > Using Embedding Functions"
+    },
+    {
+      "id": "S25",
+      "type": "single",
+      "repo": "encode/httpx",
+      "question": "怎么让httpx客户端所有http请求都自动跳转到https？",
+      "query": "怎么让httpx客户端所有http请求都自动跳转到https？",
+      "answer": "\n要让 `httpx` 客户端所有 HTTP 请求都自动跳转到 HTTPS，可以使用 `HTTPSRedirectTransport` 进行配置。具体代码示例如下：\n\n```python\nfrom httpx import Client, HTTPSRedirectTransport\n\nmounts = {'http://': HTTPSRedirectTransport()}\nclient = Client(mounts=mounts)\n```\n\n这段代码通过 `mounts` 参数将所有 `http://` 前缀的请求重定向到 HTTPS。",
+      "ref": "使用HTTPSRedirectTransport并挂载到'http://'前缀上，即可实现所有http请求自动重定向到https。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确使用了HTTPSRedirectTransport并正确配置了mounts，实现了HTTP请求自动跳转到HTTPS。"
+      },
+      "elapsed_ms": 6210,
+      "top_titles": [
+        "httpx > HTTP Transport > A client where any `http` requests are always redirected to `https`",
+        "httpx > QuickStart > QuickStart > Redirection and History"
+      ],
+      "gold_title": "httpx > HTTP Transport > A client where any `http` requests are always redirected to `https`"
+    },
+    {
+      "id": "S26",
+      "type": "single",
+      "repo": "fastapi/fastapi",
+      "question": "在用FastAPI测试时，怎么把Pydantic模型转成JSON发给TestClient？",
+      "query": "在用FastAPI测试时，怎么把Pydantic模型转成JSON发给TestClient？",
+      "answer": "\n在FastAPI测试时，如果你有一个Pydantic模型并想通过`TestClient`发送它的数据给应用，可以使用`jsonable_encoder`来转换Pydantic模型为JSON兼容的版本 [2]。`jsonable_encoder`接收一个对象（如Pydantic模型）并返回一个JSON兼容的版本，通常是`dict`，其中`datetime`等非JSON兼容对象会被转换为`str` [2]。\n\n示例代码：\n```python\nfrom fastapi.testclient import TestClient\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel\nfrom fastapi.encoders import jsonable_encoder\n\napp = FastAPI()\n\nclass Item(BaseModel):\n    name: str\n    description: str = None\n    price: float = 0.0\n    tax: float = 0.0\n    tags: list = []\n\n@app.post(\"/items/\")\nasync def create_item(item: Item):\n    return item\n\nclient = TestClient(app)\n\nitem = Item(name=\"Foo\", description=\"The pretender\", price=42.0, tax=3.2, tags=[\"rock\", \"metal\", \"bar\"])\njson_data = jsonable_encoder(item)\nresponse = client.post(\"/items/\", json=json_data)\nprint(response.json())\n```\n在这个示例中，`jsonable_encoder`将`Item`模型转换为JSON兼容的`dict`，然后通过`TestClient`发送给应用 [2]。",
+      "ref": "可以用jsonable_encoder把Pydantic模型转成JSON，然后传给TestClient的json参数。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答正确使用jsonable_encoder将Pydantic模型转为JSON并发送给TestClient，与参考答案一致。"
+      },
+      "elapsed_ms": 9848,
+      "top_titles": [
+        "fastapi > 测试 { #testing } > 测试 > 测试：扩展示例 > 扩展后的测试文件",
+        "fastapi > JSON 兼容编码器 { #json-compatible-encoder } > JSON 兼容编码器 > 使用`jsonable_encoder`",
+        "fastapi > 请求体 - 嵌套模型 { #body-nested-models } > 请求体 - 嵌套模型 > 带有一组子模型的属性"
+      ],
+      "gold_title": "fastapi > 测试 { #testing } > 测试 > 测试：扩展示例 > 扩展后的测试文件"
+    },
+    {
+      "id": "S27",
+      "type": "single",
+      "repo": "issues",
+      "question": "为什么 debug=True 时 ResponseValidationError 会泄露文件路径和行号？",
+      "query": "为什么 debug=True 时 ResponseValidationError 会泄露文件路径和行号？",
+      "answer": "\n根据现有资料，当 FastAPI 的 debug 参数设置为 True 时，ResponseValidationError 不会被注册为已处理的异常类型 [1]。因此，在 debug=True 的情况下，ResponseValidationError 会传递给默认的 traceback 处理器，导致向客户端泄露绝对文件路径、行号和函数名 [1, 2]。",
+      "ref": "因为 ResponseValidationError 没有被注册为已处理的异常类型，所以在 debug 模式下会走默认的错误处理流程，导致泄露内部文件路径、行号和函数名。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确指出了ResponseValidationError在debug=True时未被注册为已处理异常，导致默认错误处理流程泄露文件路径、行号和函数名，与参考答案一致。"
+      },
+      "elapsed_ms": 6671,
+      "top_titles": [
+        "Issue #16254: [security] Debug mode (debug=True) leaks internal file paths, line numbers, and function names via ResponseValidationErr",
+        "Issue #16254: [security] Debug mode (debug=True) leaks internal file paths, line numbers, and function names via ResponseValidationErr",
+        "Issue #16254: [security] Debug mode (debug=True) leaks internal file paths, line numbers, and function names via ResponseValidationErr"
+      ],
+      "gold_title": "Issue #16254: [security] Debug mode (debug=True) leaks internal file paths, line numbers, and function names via ResponseValidationErr"
+    },
+    {
+      "id": "S28",
+      "type": "single",
+      "repo": "microsoft/autogen",
+      "question": "ReviewMsg 是怎么触发的？什么时候会发给 Coder Agent？",
+      "query": "ReviewMsg 是怎么触发的？什么时候会发给 Coder Agent？",
+      "answer": "\n`ReviewMsg` 是由 Reviewer Agent 触发的 [1, 2]。当 Reviewer Agent 审查 Executor Agent 返回的代码执行结果（通过 `ExecutionResultMsg`）后，如果决定需要另一轮代码生成，就会将 `ReviewMsg` 发送给 Coder Agent [1, 2]。",
+      "ref": "当 Reviewer Agent 评估执行结果后决定不通过，就会发送 ReviewMsg 给 Coder Agent，触发新一轮代码生成。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确描述了ReviewMsg由Reviewer Agent触发，并在评估执行结果后决定需要重新生成代码时发送给Coder Agent，与参考答案一致。"
+      },
+      "elapsed_ms": 5641,
+      "top_titles": [
+        "autogen > Application Stack > Application Stack > An Example Application",
+        "autogen > Application Stack > Application Stack > An Example Application",
+        "ag2 > Key Characteristics > Code"
+      ],
+      "gold_title": "autogen > Application Stack > Application Stack > An Example Application"
+    },
+    {
+      "id": "S29",
+      "type": "single",
+      "repo": "run-llama/llama_index",
+      "question": "怎么在开发时让 LlamaIndex 生成详细日志？",
+      "query": "怎么在开发时让 LlamaIndex 生成详细日志？",
+      "answer": "\n在开发时让 LlamaIndex 生成详细日志，可以通过设置 `debug=True` 来实现 [1]。示例如下：\n\n```python\ninstrument_llamaindex(logger, debug=True)\nprint(\"✅ Maxim instrumentation enabled for LlamaIndex\")\n```\n\n这样，LlamaIndex 应用程序会自动将跟踪信息发送到 Maxim [1]。",
+      "ref": "在调用 instrument_llamaindex 时设置 debug=True 即可，这样会启用详细日志并自动发送追踪到 Maxim。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确包含了设置 debug=True 以生成详细日志并自动发送追踪到 Maxim 的关键信息。"
+      },
+      "elapsed_ms": 5181,
+      "top_titles": [
+        "llama_index > Usage Pattern > Set debug=True to see detailed logs during development",
+        "llama_index > LLM Integrations > Prompt Chains and Pipelines",
+        "llama_index > Concept > Concept"
+      ],
+      "gold_title": "llama_index > Usage Pattern > Set debug=True to see detailed logs during development"
+    },
+    {
+      "id": "S30",
+      "type": "single",
+      "repo": "tiangolo/sqlmodel",
+      "question": "用 SQLModel 写代码时，运行示例能帮我们学到什么？",
+      "query": "用 SQLModel 写代码时，运行示例能帮我们学到什么？",
+      "answer": "\n运行示例能帮助我们更好地理解 SQLModel 的工作原理 [1]。通过运行和修改示例代码，可以看到 SQLModel 如何节省代码量，并利用编辑器的自动补全和错误检查功能，从而减少错误 [1]。",
+      "ref": "运行示例能让我们更直观地理解 SQLModel 的工作方式，同时通过编辑器的自动补全和错误检查减少 bug，提升开发效率。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确涵盖了参考答案中的关键点，包括理解工作原理、减少错误和提升效率，并提到了自动补全和错误检查功能。"
+      },
+      "elapsed_ms": 5037,
+      "top_titles": [
+        "sqlmodel > Tutorial - User Guide > Tutorial - User Guide > Run the code",
+        "sqlmodel > Create a Table with SQLModel - Use the Engine > Some more code > Recap",
+        "sqlmodel > Test Applications with FastAPI and SQLModel > Code below omitted 👇 > Recap"
+      ],
+      "gold_title": "sqlmodel > Tutorial - User Guide > Tutorial - User Guide > Run the code"
+    },
+    {
+      "id": "S31",
+      "type": "single",
+      "repo": "ag2ai/ag2",
+      "question": "怎么配置使用Ollama模型？需要装什么包？",
+      "query": "怎么配置使用Ollama模型？需要装什么包？",
+      "answer": "\n要配置使用Ollama模型，需要安装以下包：\n\n```bash\npip install llama-index-llms-ollama llama-index-embeddings-huggingface\n```\n\n配置示例：\n\n```python\nfrom ag2.config import OllamaConfig\n\nconfig = OllamaConfig(\n    model=\"qwen3.5:latest\",\n    streaming=True\n)\n```\n\n或者：\n\n```python\nfrom ag2.config import OllamaConfig\n\nconfig = OllamaConfig(\n    model=\"qwen3:8b\",\n    host=\"http://gpu-box:11434\",\n    streaming=True\n)\n```\n\n[1], [2], [3]",
+      "ref": "配置Ollama需要使用OllamaConfig类，安装命令是pip install \"ag2[ollama]\"。",
+      "hit": false,
+      "doc_hit": true,
+      "mrr": 0.0,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "partial",
+        "score": 0.5,
+        "reason": "系统回答提供了正确的配置方法和安装命令，但安装包与参考答案不一致，且未提及参考答案中的pip install \"ag2[ollama]\"命令，存在遗漏。"
+      },
+      "elapsed_ms": 11515,
+      "top_titles": [
+        "llama_index > Setup > Setup",
+        "ag2 > Model Configuration > Configure an Ollama model",
+        "ag2 > Model Configuration > Gemini 2.5 — bound thinking with an explicit token budget > Ollama Configuration"
+      ],
+      "gold_title": "ag2 > Model Configuration > Model Configuration > Supported Providers"
+    },
+    {
+      "id": "S32",
+      "type": "single",
+      "repo": "chroma-core/chroma",
+      "question": "用chroma删除数据时，怎么按chapter字段等于20的条件删？",
+      "query": "用chroma删除数据时，怎么按chapter字段等于20的条件删？",
+      "answer": "\n用 Chroma 删除数据时，可以按 `chapter` 字段等于 20 的条件删除。具体方法如下：\n\n### Python\n```python\ncollection.delete(\n    where={\"chapter\": \"20\"}\n)\n```\n\n### TypeScript\n```typescript\nawait collection.delete({\n    where: {\"chapter\": \"20\"}\n})\n```\n\n### Rust\n```rust\nuse chroma::types::{MetadataComparison, MetadataExpression, MetadataValue, PrimitiveOperator, Where};\n\nlet where_clause = Where::Metadata(MetadataExpression {\n    key: \"chapter\".to_string(),\n    comparison: MetadataComparison::Primitive(\n        PrimitiveOperator::Equal,\n        MetadataValue::Str(\"20\".to_string()),\n    ),\n});\n\ncollection.delete(\n    None,\n    Some(where_clause),\n).await?;\n```",
+      "ref": "可以用where参数传入对象，指定chapter字段等于20，比如where: {\"chapter\": \"20\"}，就能删除对应数据。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确提供了按chapter字段等于20删除数据的方法，与参考答案一致，并补充了多种语言的实现方式，关键结论正确。"
+      },
+      "elapsed_ms": 9243,
+      "top_titles": [
+        "chroma > delete-data",
+        "chroma > delete-data"
+      ],
+      "gold_title": "chroma > delete-data"
+    },
+    {
+      "id": "S33",
+      "type": "single",
+      "repo": "encode/httpx",
+      "question": "用httpx的Client上传表单时，怎么设置SSL配置？",
+      "query": "用httpx的Client上传表单时，怎么设置SSL配置？",
+      "answer": "\n使用 `httpx.Client` 上传表单时，SSL 配置应在客户端实例化时传递，而不是传递给请求方法 [1]。\n\n```python\nimport httpx\nimport ssl\n\n# 创建 SSL 上下文\nctx = ssl.create_default_context(cafile=\"path/to/certs.pem\")  # 使用证书文件\n\n# 创建客户端实例时传递 SSL 配置\nclient = httpx.Client(verify=ctx)\n\n# 上传表单数据\nresponse = client.post(\"https://example.com/upload\", data={\"key\": \"value\"})\n```\n\n如果需要多个不同的 SSL 配置，应使用不同的客户端实例为每个 SSL 配置创建独立的客户端 [1]。",
+      "ref": "应该在实例化Client时传入ssl配置，不要在请求方法里传。如果需要多个不同的SSL配置，得用不同的Client实例。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答正确指出了SSL配置应在Client实例化时设置，并且提到了多个配置需用不同Client实例，与参考答案一致。"
+      },
+      "elapsed_ms": 7280,
+      "top_titles": [
+        "httpx > Requests Compatibility Guide > Uploading form data. > SSL configuration",
+        "httpx > Enabling and disabling verification > Use an explicitly configured certificate store.",
+        "httpx > Enabling and disabling verification > Use an explicitly configured certificate store. > Making HTTPS requests to a local server"
+      ],
+      "gold_title": "httpx > Requests Compatibility Guide > Uploading form data. > SSL configuration"
+    },
+    {
+      "id": "S34",
+      "type": "single",
+      "repo": "fastapi/fastapi",
+      "question": "用Uvicorn部署FastAPI时，怎么实现多个工作进程？",
+      "query": "用Uvicorn部署FastAPI时，怎么实现多个工作进程？",
+      "answer": "\n使用 Uvicorn 部署 FastAPI 时，可以通过 `--workers` 命令行选项来启动多个工作进程。例如：\n\n```console\n$ uvicorn main:app --workers 4\n```\n\n这会告诉 Uvicorn 启动 4 个工作进程 [2, 5]。",
+      "ref": "可以使用Uvicorn的--workers参数启动多个工作进程，由进程管理器统一监听IP和端口并分发请求。",
+      "hit": false,
+      "doc_hit": false,
+      "mrr": 0.0,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答正确使用--workers参数实现多个工作进程，与参考答案一致。"
+      },
+      "elapsed_ms": 4924,
+      "top_titles": [
+        "fastapi > 服务器工作进程（Workers） - 使用 Uvicorn 的多工作进程模式 { #server-workers-uvicorn-with-workers } > 服务器工作进程（Workers） - 使用 Uvicorn 的多工作进程模式 > 多个工作进程",
+        "fastapi > 服务器工作进程（Workers） - 使用 Uvicorn 的多工作进程模式 { #server-workers-uvicorn-with-workers } > 服务器工作进程（Workers） - 使用 Uvicorn 的多工作进程模式 > 多个工作进程",
+        "fastapi > 服务器工作进程（Workers） - 使用 Uvicorn 的多工作进程模式 { #server-workers-uvicorn-with-workers } > 服务器工作进程（Workers） - 使用 Uvicorn 的多工作进程模式 > 多个工作进程"
+      ],
+      "gold_title": "fastapi > 部署概念 { #deployments-concepts } > 部署概念 > 复制 - 进程和内存 > 复制工具和策略示例"
+    },
+    {
+      "id": "S35",
+      "type": "single",
+      "repo": "huggingface/transformers",
+      "question": "用MiMo-V2-Flash模型时，怎么用apply_chat_template生成带生成提示的输入？",
+      "query": "用MiMo-V2-Flash模型时，怎么用apply_chat_template生成带生成提示的输入？",
+      "answer": "\n使用 MiMo-V2-Flash 模型时，可以通过 `apply_chat_template` 方法生成带生成提示的输入。具体步骤如下：\n\n1. 导入必要的库和模型。\n2. 创建消息列表，每个消息包含角色（如 \"system\" 或 \"user\"）和内容。\n3. 使用 `apply_chat_template` 方法将消息列表转换为模型输入，设置 `add_generation_prompt=True` 以添加生成提示。\n4. 将输入移动到模型所在的设备。\n\n代码示例：\n\n```python\nimport torch\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel_id = \"XiaomiMiMo/MiMo-V2-Flash\"\n\ntokenizer = AutoTokenizer.from_pretrained(model_id)\nmodel = AutoModelForCausalLM.from_pretrained(\n    model_id,\n    device_map=\"auto\",\n)\n\nmessages = [\n    {\"role\": \"system\", \"content\": \"You are MiMo, a helpful assistant.\"},\n    {\"role\": \"user\", \"content\": \"Write a short summary of MiMo-V2-Flash.\"},\n]\n\ninput_ids = tokenizer.apply_chat_template(\n    messages,\n    add_generation_prompt=True,\n    return_tensors=\"pt\",\n).to(model.device)\n\ngenerated_ids = model.generate(input_ids, max_new_tokens=128)\nresponse = tokenizer.batch_decode(generated_ids, skip_special_tokens=True)[0]\nprint(response)\n```\n\n根据现有资料无法回答",
+      "ref": "调用tokenizer.apply_chat_template，传入messages，设置add_generation_prompt=True，返回的tensor要转到模型设备上。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确描述了使用MiMo-V2-Flash模型时通过apply_chat_template生成带生成提示输入的方法，包括设置add_generation_prompt=True和将输入移至模型设备，与参考答案一致。"
+      },
+      "elapsed_ms": 11590,
+      "top_titles": [
+        "transformers > MiMo-V2-Flash > MiMo-V2-Flash > Usage examples > Chat template generation",
+        "transformers > Phi4 Multimodal > Notes",
+        "transformers > Molmo2 > Molmo2 > Usage example > Image-text-to-text generation"
+      ],
+      "gold_title": "transformers > MiMo-V2-Flash > MiMo-V2-Flash > Usage examples > Chat template generation"
+    },
+    {
+      "id": "S36",
+      "type": "single",
+      "repo": "issues",
+      "question": "用FastAPI的APIRouter时，为什么include后路由缓存会漏掉很多？",
+      "query": "用FastAPI的APIRouter时，为什么include后路由缓存会漏掉很多？",
+      "answer": "\n根据现有资料无法回答。",
+      "ref": "因为Race condition导致缓存重建时并发访问，使得部分路由未能正确加入缓存，实际缓存数远低于预期。",
+      "hit": false,
+      "doc_hit": false,
+      "mrr": 0.0,
+      "coverage": 0.0,
+      "judge": {
+        "verdict": "wrong",
+        "score": 0.0,
+        "reason": "系统回答未提供任何解释或分析，直接声称无法回答，与参考答案的正确结论相悖。"
+      },
+      "elapsed_ms": 3538,
+      "top_titles": [
+        "fastapi > 容器中的 FastAPI - Docker { #fastapi-in-containers-docker } > ⛔️ 不要这样 > Docker 缓存",
+        "fastapi > 更大的应用 - 多个文件 { #bigger-applications-multiple-files } > 更大的应用 - 多个文件 > 在另一个 `APIRouter` 中包含一个 `APIRouter`",
+        "fastapi > 更大的应用 - 多个文件 { #bigger-applications-multiple-files } > 更大的应用 - 多个文件 > `FastAPI` 主体 > 包含 `users` 和 `items` 的 `APIRouter`"
+      ],
+      "gold_title": "Issue #15974: Race condition in _IncludedRouter cache rebuild can 404 valid routes and permanently corrupt the candidate cache"
+    },
+    {
+      "id": "S37",
+      "type": "single",
+      "repo": "microsoft/autogen",
+      "question": "如何设置 gRPC 的最大消息发送和接收长度？",
+      "query": "如何设置 gRPC 的最大消息发送和接收长度？",
+      "answer": "\n设置 gRPC 的最大消息发送和接收长度，可以通过定义 `extra_grpc_config` 变量并传递给 `GrpcWorkerAgentRuntimeHost` 和 `GrpcWorkerAgentRuntime` 实例来实现 [2]。具体配置示例如下：\n\n```python\nextra_grpc_config = [\n    (\"grpc.max_send_message_length\", new_max_size),\n    (\"grpc.max_receive_message_length\", new_max_size),\n]\n```\n\n其中 `new_max_size` 是你希望设置的新最大尺寸值 [1]。",
+      "ref": "可以通过定义 extra_grpc_config 变量并传递给 GrpcWorkerAgentRuntimeHost 和 GrpcWorkerAgentRuntime 来设置最大消息长度。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 0.5,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确指出了通过设置 extra_grpc_config 变量并传递给 GrpcWorkerAgentRuntimeHost 和 GrpcWorkerAgentRuntime 来配置 gRPC 最大消息长度，且提供了正确的配置示例。"
+      },
+      "elapsed_ms": 7264,
+      "top_titles": [
+        "autogen > FAQs > Define custom gRPC options",
+        "autogen > FAQs > FAQs > How do I increase the GRPC message size?",
+        "ag2 > Minimal Client > gRPC TLS"
+      ],
+      "gold_title": "autogen > FAQs > FAQs > How do I increase the GRPC message size?"
+    },
+    {
+      "id": "S38",
+      "type": "single",
+      "repo": "run-llama/llama_index",
+      "question": "怎么用generate_question_context_pairs生成评估数据集？",
+      "query": "怎么用generate_question_context_pairs生成评估数据集？",
+      "answer": "\n使用 `generate_question_context_pairs` 函数生成评估数据集的步骤如下：\n\n1. 调用 `generate_question_context_pairs` 函数，传入节点数据 (`nodes`) 和语言模型 (`llm`)，以及每个块要生成的问句数量 (`num_questions_per_chunk`)。\n2. 该函数返回一个 `EmbeddingQAFinetuneDataset` 对象，其中包含 `queries`（问句）、`relevant_docs`（相关文档）和 `corpus`（语料库）。\n\n代码示例：\n\n```python\nfrom llama_index.core.evaluation import generate_question_context_pairs\n\nqa_dataset = generate_question_context_pairs(\n    nodes, llm=llm, num_questions_per_chunk=2\n)\n```\n\n返回的 `qa_dataset` 对象可以用于评估。",
+      "ref": "调用generate_question_context_pairs函数，传入nodes和llm，设置num_questions_per_chunk参数，返回一个EmbeddingQAFinetuneDataset对象。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确描述了调用generate_question_context_pairs函数的方法、参数和返回值，与参考答案一致。"
+      },
+      "elapsed_ms": 6689,
+      "top_titles": [
+        "llama_index > Using `RetrieverEvaluator` > retriever = index.as_retriever(similarity_top_k=2) > Building an Evaluation Dataset",
+        "haystack > ContextRelevanceEvaluator > ContextRelevanceEvaluator > Usage > On its own",
+        "haystack > Model-Based Evaluation > Model-Based Evaluation > What is Model-Based Evaluation > Using Local LLMs"
+      ],
+      "gold_title": "llama_index > Using `RetrieverEvaluator` > retriever = index.as_retriever(similarity_top_k=2) > Building an Evaluation Dataset"
+    },
+    {
+      "id": "S39",
+      "type": "single",
+      "repo": "tiangolo/sqlmodel",
+      "question": "用SQLModel更新英雄的团队ID时，执行了几次数据库操作？",
+      "query": "用SQLModel更新英雄的团队ID时，执行了几次数据库操作？",
+      "answer": "\n根据现有资料无法回答。",
+      "ref": "执行了3次数据库操作：一次UPDATE，一次COMMIT，一次SELECT。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 0.0,
+      "judge": {
+        "verdict": "wrong",
+        "score": 0.0,
+        "reason": "系统回答与参考答案不符，未正确识别SQLModel更新英雄团队ID时的数据库操作次数。"
+      },
+      "elapsed_ms": 3978,
+      "top_titles": [
+        "sqlmodel > Update Data Connections > Update Data Connections > Assign a Team to a Hero",
+        "fastapi > SQL（关系型）数据库 { #sql-relational-databases } > SQL（关系型）数据库 > 使用多个模型更新应用 > 使用 `HeroUpdate` 更新单个 Hero",
+        "fastapi > SQL（关系型）数据库 { #sql-relational-databases } > SQL（关系型）数据库 > 使用多个模型更新应用"
+      ],
+      "gold_title": "sqlmodel > Update Data Connections > Update Data Connections > Assign a Team to a Hero"
+    },
+    {
+      "id": "S40",
+      "type": "single",
+      "repo": "ag2ai/ag2",
+      "question": "从 Classic 迁移到 AG2 时，怎么把工具返回的下个 Agent 手动指定？",
+      "query": "从 Classic 迁移到 AG2 时，怎么把工具返回的下个 Agent 手动指定？",
+      "answer": "\n在从 Classic 迁移到 AG2 时，可以通过以下方式手动指定工具返回的下个 Agent：\n\n1. 将手off逻辑嵌入到图中（推荐）。\n2. 从工具中返回一个类型的 `#!python Handoff(target=...)`。\n3. 将 `#!python ToolCalled` 规则连接到一个普通的 `#!python @tool` [1]。\n\n示例代码：\n```python\n# 从工具中返回 Handoff\nreturn Handoff(target=next_agent.agent_id)\n\n# 或者将 ToolCalled 规则连接到 @tool\nwire_tool_called_to_tool(next_agent)\n```\n\n具体使用哪种方法取决于你的具体需求和设计。",
+      "ref": "可以用 `Handoff(target=...)` 从工具返回，或者在图中直接定义手过渡，不需要再用 `ReplyResult`。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确涵盖了参考答案中的两种方法，并补充了具体实现细节，关键结论无误。"
+      },
+      "elapsed_ms": 4836,
+      "top_titles": [
+        "ag2 > Key Characteristics > Migrating from Classic to AG2?",
+        "ag2 > Model Configuration > or with a default one you plan to override later",
+        "ag2 > Key Characteristics > Migrating from Classic to AG2? > Dynamic queue variant (production pattern)"
+      ],
+      "gold_title": "ag2 > Key Characteristics > Migrating from Classic to AG2?"
+    },
+    {
+      "id": "S41",
+      "type": "single",
+      "repo": "chroma-core/chroma",
+      "question": "用Rust客户端往Chroma添加文档时，怎么传入向量和文本？",
+      "query": "用Rust客户端往Chroma添加文档时，怎么传入向量和文本？",
+      "answer": "\n根据现有资料无法回答。",
+      "ref": "需要先用SDK生成向量，然后把向量和文本一起传给add方法，向量是vec<vec<f32>>，文本是Option<vec<Option<String>>>。",
+      "hit": false,
+      "doc_hit": false,
+      "mrr": 0.0,
+      "coverage": 0.0,
+      "judge": {
+        "verdict": "wrong",
+        "score": 0.0,
+        "reason": "系统回答未提供正确信息，与参考答案相悖，且未按要求回答问题。"
+      },
+      "elapsed_ms": 3917,
+      "top_titles": [
+        "chroma > Creating Collections > Creating Collections > Collection Metadata",
+        "chroma > is equivalent to > Combine with other filters",
+        "haystack > MetadataRouter > {'english': [ByteStream(...)], 'unmatched': [ByteStream(...)]} > In a pipeline"
+      ],
+      "gold_title": "chroma > Install with AI > Add some text documents to the collection"
+    },
+    {
+      "id": "S42",
+      "type": "single",
+      "repo": "deepset-ai/haystack",
+      "question": "使用 TokenBudgetHook 时，如果 token 超出了 max_total_tokens 会怎样？",
+      "query": "使用 TokenBudgetHook 时，如果 token 超出了 max_total_tokens 会怎样？",
+      "answer": "\n如果在使用 `TokenBudgetHook` 时 token 超出了 `max_total_tokens`，运行会在下一次 LLM 调用之前停止，并且运行结束时的 `exit_reason` 会是 `\"token_budget_exceeded\"` [1, 2]。",
+      "ref": "运行会提前结束，exit_reason 为 token_budget_exceeded。",
+      "hit": true,
+      "doc_hit": false,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确描述了超出 token 预算时的处理方式和 exit_reason，与参考答案一致。"
+      },
+      "elapsed_ms": 6560,
+      "top_titles": [
+        "haystack > Guardrails > Guardrails > Guardrails for Agents > Budgets and step limits",
+        "haystack > Token Budget > Token Budget",
+        "haystack > Token Budget > Token Budget > What the budget covers"
+      ],
+      "gold_title": "haystack > Guardrails > Guardrails > Guardrails for Agents > Budgets and step limits"
+    },
+    {
+      "id": "S43",
+      "type": "single",
+      "repo": "encode/httpx",
+      "question": "用 async with 开启 httpx.AsyncClient 时，会不会影响连接池的效率？",
+      "query": "用 async with 开启 httpx.AsyncClient 时，会不会影响连接池的效率？",
+      "answer": "\n使用 `async with httpx.AsyncClient()` 会影响连接池的效率 [2]。为了获得连接池的最大效益，应避免在“热循环”中实例化多个客户端实例 [2]。可以通过传递一个作用域内的客户端或使用一个全局客户端实例来实现 [2]。",
+      "ref": "会，如果在循环里频繁使用 async with，会导致创建多个客户端实例，影响连接池效率，建议使用单个客户端实例。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 0.5,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确指出了频繁使用 async with 会降低连接池效率，并给出了正确建议，与参考答案一致。"
+      },
+      "elapsed_ms": 4977,
+      "top_titles": [
+        "Issue #3453: Connections in the pool never get to the idle state when a proxy is being used",
+        "httpx > Async Support > Async Support > API Differences > Opening and closing clients",
+        "httpx > Async Support > Async Support"
+      ],
+      "gold_title": "httpx > Async Support > Async Support > API Differences > Opening and closing clients"
+    },
+    {
+      "id": "S44",
+      "type": "single",
+      "repo": "fastapi/fastapi",
+      "question": "在 FastAPI 中怎么用 openapi_examples 给 Query 参数加示例？",
+      "query": "在 FastAPI 中怎么用 openapi_examples 给 Query 参数加示例？",
+      "answer": "\n在 FastAPI 中，可以使用 `openapi_examples` 参数为 Query 参数添加示例。具体做法是定义一个字典，其中键是示例的标识符，值是包含示例信息的字典，该字典可以包含 `summary`、`description`、`value` 和 `externalValue` 等字段 [1, 2, 4]。例如：\n\n```python\nfrom fastapi import FastAPI, Query\n\napp = FastAPI()\n\n@app.get(\"/items/\")\nasync def read_items(q: str = Query(..., openapi_examples={\"example1\": {\"summary\": \"An example\", \"value\": \"value1\"}})):\n    return {\"q\": q}\n```\n\n在这个例子中，为 Query 参数 `q` 添加了一个名为 `example1` 的示例，其中 `summary` 是 \"An example\"，`value` 是 \"value1\" [1, 2, 4]。",
+      "ref": "可以用 openapi_examples 参数在 Query 中定义示例，键是示例名，值是包含 summary、description 和 value 的字典。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确描述了在FastAPI中使用openapi_examples为Query参数添加示例的方法，与参考答案一致，且提供了具体示例。"
+      },
+      "elapsed_ms": 6456,
+      "top_titles": [
+        "fastapi > 声明请求示例数据 { #declare-request-example-data } > 声明请求示例数据 > JSON Schema 中的 `examples` - OpenAPI > 使用 `openapi_examples` 参数",
+        "fastapi > Declare Request Example Data { #declare-request-example-data } > Declare Request Example Data > `examples` in JSON Schema - OpenAPI > Using the `openapi_examples` Parameter",
+        "fastapi > Declare Request Example Data { #declare-request-example-data } > Declare Request Example Data > Technical Details"
+      ],
+      "gold_title": "fastapi > 声明请求示例数据 { #declare-request-example-data } > 声明请求示例数据 > JSON Schema 中的 `examples` - OpenAPI > 使用 `openapi_examples` 参数"
+    },
+    {
+      "id": "S45",
+      "type": "single",
+      "repo": "huggingface/transformers",
+      "question": "LiLT 是怎么实现跨语言文档理解的？",
+      "query": "LiLT 是怎么实现跨语言文档理解的？",
+      "answer": "\nLiLT 通过结合任何预训练的 RoBERTa 文本编码器和一个轻量级的布局 Transformer 来实现跨语言文档理解 [1]。它允许在单一语言的文档结构上进行预训练，然后可以直接在其他语言上使用相应的现成单语/多语预训练文本模型进行微调 [2]。",
+      "ref": "LiLT 先在单语言文档上预训练，然后用其他语言的现成文本模型进行微调，从而实现跨语言理解。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 0.333,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确描述了LiLT通过预训练和微调实现跨语言文档理解的核心机制，与参考答案一致。"
+      },
+      "elapsed_ms": 5609,
+      "top_titles": [
+        "transformers > LiLT > LiLT > Overview",
+        "transformers > LiLT > LiLT > Overview"
+      ],
+      "gold_title": "transformers > LiLT > LiLT > Overview"
+    },
+    {
+      "id": "S46",
+      "type": "single",
+      "repo": "issues",
+      "question": "使用jsonable_encoder时，为什么dict里的Pydantic模型不能正确应用exclude参数？",
+      "query": "使用jsonable_encoder时，为什么dict里的Pydantic模型不能正确应用exclude参数？",
+      "answer": "\n使用 `jsonable_encoder` 时，`exclude` 参数在字典中的 Pydantic 模型里不能正确应用的原因是：在 `fastapi/encoders.py` 中，字典编码路径（行 307-315）没有将 `include`/`exclude` 传递给递归的 `jsonable_encoder` 调用，而列表编码路径（行 322-332）则进行了传递 [2]。",
+      "ref": "因为jsonable_encoder在处理字典值时没有将exclude参数传递给嵌套的Pydantic模型，导致字段未被过滤。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确指出了jsonable_encoder在处理字典时未传递exclude参数给嵌套模型，与参考答案一致。"
+      },
+      "elapsed_ms": 5685,
+      "top_titles": [
+        "Issue #16138: bug: jsonable_encoder does not propagate include/exclude to Pydantic models nested in dict values",
+        "Issue #16138: bug: jsonable_encoder does not propagate include/exclude to Pydantic models nested in dict values"
+      ],
+      "gold_title": "Issue #16138: bug: jsonable_encoder does not propagate include/exclude to Pydantic models nested in dict values"
+    },
+    {
+      "id": "S47",
+      "type": "single",
+      "repo": "microsoft/autogen",
+      "question": "怎么找AutoGen的社区扩展和第三方工具集成？",
+      "query": "怎么找AutoGen的社区扩展和第三方工具集成？",
+      "answer": "\n结论：可以通过以下方式查找AutoGen的社区扩展和第三方工具集成。\n\n1. 访问社区扩展页面：[Community Extensions](https://github.com/topics/autogen-extension) [2]。\n2. 使用命令 `pip install -U \"autogen-ext[openai]\"` 安装包含OpenAI扩展的包 [3]。\n3. 查看内置扩展示例，如 `McpWorkbench`、`OpenAIAssistantAgent`、`DockerCommandLineCodeExecutor` 和 `GrpcWorkerAgentRuntime` [3]。",
+      "ref": "可以去GitHub的autogen-extension话题下找，那里有社区开发的AutoGen扩展和第三方工具集成。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确指出了通过GitHub社区扩展页面查找AutoGen扩展和第三方工具集成的方法，并补充了安装和示例信息，与参考答案一致。"
+      },
+      "elapsed_ms": 5781,
+      "top_titles": [
+        "autogen > Discover community projects > Discover community projects",
+        "autogen > AutoGen > pip install -U \"autogen-agentchat\" \"autogen-ext[openai]\"",
+        "autogen > AutoGen > pip install -U \"autogen-agentchat\" \"autogen-ext[openai]\""
+      ],
+      "gold_title": "autogen > Discover community projects > Discover community projects"
+    },
+    {
+      "id": "S48",
+      "type": "single",
+      "repo": "run-llama/llama_index",
+      "question": "使用llama_index的AgentCoreBrowserToolSpec时，怎么指定自定义标识符来管理VPC资源？",
+      "query": "使用llama_index的AgentCoreBrowserToolSpec时，怎么指定自定义标识符来管理VPC资源？",
+      "answer": "\n使用 `AgentCoreBrowserToolSpec` 时，可以通过设置 `identifier` 参数来指定自定义标识符，以管理 VPC 资源。示例如下：\n\n```python\ntool_spec = AgentCoreBrowserToolSpec(\n    region=\"us-west-2\",\n    identifier=\"my-custom-browser-id\",\n)\n```\n\n[1]",
+      "ref": "可以通过在初始化AgentCoreBrowserToolSpec时传入identifier参数来设置自定义标识符，如identifier=\"my-custom-browser-id\"。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答正确指出了通过identifier参数设置自定义标识符的方法，与参考答案一致。"
+      },
+      "elapsed_ms": 4937,
+      "top_titles": [
+        "llama_index > Installation > One-liner -- starts uvicorn on port 8080 > Browser Tools",
+        "llama_index > Installation > One-liner -- starts uvicorn on port 8080 > Code Interpreter Tools",
+        "llama_index > you can set a tokenizer directly, or optionally let it default > if verbose is turned on, you will see embedding token usage printed"
+      ],
+      "gold_title": "llama_index > Installation > One-liner -- starts uvicorn on port 8080 > Browser Tools"
+    },
+    {
+      "id": "S49",
+      "type": "single",
+      "repo": "tiangolo/sqlmodel",
+      "question": "使用SQLModel时，如果用SET NULL删除团队，英雄表中team_id为null的记录会怎么变化？",
+      "query": "使用SQLModel时，如果用SET NULL删除团队，英雄表中team_id为null的记录会怎么变化？",
+      "answer": "\n如果使用 `SET NULL` 删除团队，英雄表中 `team_id` 为 `NULL` 的记录会保持不变，因为它们的 `team_id` 已经被设置为 `NULL`，表示不再属于任何团队 [2]。",
+      "ref": "删除团队后，英雄表中对应team_id会被设置为NULL，但英雄记录本身不会被删除。",
+      "hit": false,
+      "doc_hit": true,
+      "mrr": 0.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确描述了SET NULL操作的效果，即英雄表中team_id被设置为NULL，且英雄记录不会被删除，与参考答案一致。"
+      },
+      "elapsed_ms": 4866,
+      "top_titles": [
+        "sqlmodel > Cascade Delete Relationships > Cascade Delete Relationships > `ondelete` with `SET NULL` > Not Using `ondelete=\"SET NULL\"`",
+        "sqlmodel > Cascade Delete Relationships > Cascade Delete Relationships > `ondelete` with `SET NULL` > Run the program with `SET NULL`",
+        "sqlmodel > Cascade Delete Relationships > Cascade Delete Relationships > `ondelete` with `SET NULL`"
+      ],
+      "gold_title": "sqlmodel > Cascade Delete Relationships > Cascade Delete Relationships > `ondelete` with `SET NULL` > Removing a Team with `SET NULL` > Hero Table after `SET NULL`"
+    },
+    {
+      "id": "S50",
+      "type": "single",
+      "repo": "chroma-core/chroma",
+      "question": "如何用$and组合多个过滤条件？",
+      "query": "如何用$and组合多个过滤条件？",
+      "answer": "\n使用 `$and` 运算符可以组合多个过滤条件，使其返回匹配所有条件的查询结果 [2]。以下是使用 `$and` 的示例：\n\n```python\n{\n    \"$and\": [\n        {\n            \"metadata_field\": {\n                <Operator>: <Value>\n            }\n        },\n        {\n            \"metadata_field\": {\n                <Operator>: <Value>\n            }\n        }\n    ]\n}\n```\n\n```typescript\n{\n    \"$and\": [\n        {\n            metadata_field: { <Operator>: <Value> }\n        },\n        {\n            metadata_field: { <Operator>: <Value> }\n        }\n    ]\n}\n```\n\n请将 `<Operator>` 和 `<Value>` 替换为具体的操作符和值。",
+      "ref": "可以将多个条件放在$and数组中，比如同时过滤genres包含action和year大于等于2021的记录。",
+      "hit": false,
+      "doc_hit": true,
+      "mrr": 0.0,
+      "coverage": 0.333,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答正确使用$and组合多个过滤条件，并提供了示例，与参考答案一致。"
+      },
+      "elapsed_ms": 6116,
+      "top_titles": [
+        "chroma > Using Logical Operators > Using Logical Operators",
+        "chroma > is equivalent to > is equivalent to > Using Logical Operators",
+        "haystack > Mem0MemoryRetriever > Mem0MemoryRetriever > Overview"
+      ],
+      "gold_title": "chroma > is equivalent to > Combine with other filters"
+    },
+    {
+      "id": "S51",
+      "type": "single",
+      "repo": "deepset-ai/haystack",
+      "question": "使用Haystack时，怎么让多个工具共享数据？",
+      "query": "使用Haystack时，怎么让多个工具共享数据？",
+      "answer": "\n使用Haystack时，可以通过以下方式让多个工具共享数据：\n\n1. 使用 `State` 机制：`State` 是 Haystack 的内置机制，用于在工具之间共享数据，并在多次工具调用中累积结果。在 `Agent` 上定义 `state_schema`，通过该 schema 声明的状态键会在 `Agent` 的结果字典中与 `messages` 和 `last_message` 一起返回 [1, 2]。\n\n2. 使用 `E2BSandbox`：如果你需要使用多个工具，可以实例化它们并传递一个共享的 `E2BSandbox`。例如，你可以创建一个 `E2BSandbox` 实例，并将多个工具（如 `RunBashCommandTool`、`ReadFileTool` 等）传递给 `Agent`，这些工具将共享同一个 `E2BSandbox` 来共享数据 [4]。\n\n示例代码（使用 `E2BSandbox`）：\n\n```python\nfrom haystack.components.agents import Agent\nfrom haystack.components.generators.chat import OpenAIChatGenerator\nfrom haystack_integrations.tools.e2b import (\n    E2BSandbox,\n    ListDirectoryTool,\n    ReadFileTool,\n    RunBashCommandTool,\n    WriteFileTool,\n)\n\nsandbox = E2BSandbox(sandbox_template=\"base\", timeout=300)\n\nagent = Agent(\n    chat_generator=OpenAIChatGenerator(model=\"gpt-4o-mini\"),\n    tools=[\n        RunBashCommandTool(sandbox=sandbox),\n        ReadFileTool(sandbox=sandbox),\n        WriteFileTool(sandbox=sandbox),\n        ListDirectoryTool(sandbox=sandbox),\n    ],\n)\n```\n\n通过这种方式，多个工具可以在同一个 `E2BSandbox` 中共享数据。",
+      "ref": "通过State机制，所有工具可以读写同一个共享状态，比如多个搜索工具可以把结果追加到共享的documents列表中。",
+      "hit": false,
+      "doc_hit": false,
+      "mrr": 0.0,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确涵盖了参考答案的核心内容，即通过State机制和E2BSandbox实现工具间数据共享，并补充了具体实现方式和示例，关键结论无误。"
+      },
+      "elapsed_ms": 12331,
+      "top_titles": [
+        "haystack > Agents > Agents > Key Components > State",
+        "haystack > Agents > Agents > Key Components > State",
+        "haystack > Toolset > Toolset > Overview > Combining Toolsets"
+      ],
+      "gold_title": "haystack > State > State > Overview"
+    },
+    {
+      "id": "S52",
+      "type": "single",
+      "repo": "encode/httpx",
+      "question": "怎么在httpx里启用HTTP/2？需要装什么包？",
+      "query": "怎么在httpx里启用HTTP/2？需要装什么包？",
+      "answer": "\n在 `httpx` 里启用 HTTP/2 需要安装可选的 HTTP/2 依赖包。具体步骤如下：\n\n1. 安装 `httpx[http2]` 包：\n\n   ```shell\n   $ pip install httpx[http2]\n   ```\n\n2. 创建一个启用 HTTP/2 支持的客户端实例：\n\n   ```python\n   client = httpx.AsyncClient(http2=True)\n   ```\n\n或者，你也可以使用上下文管理器来确保所有 HTTP 连接在退出上下文块时被关闭：\n\n   ```python\n   async with httpx.AsyncClient(http2=True) as client:\n       ...\n   ```",
+      "ref": "用pip安装httpx[http2]，然后传http2=True参数创建客户端。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确提供了启用HTTP/2所需的包安装命令和客户端创建参数，与参考答案一致。"
+      },
+      "elapsed_ms": 6321,
+      "top_titles": [
+        "httpx > HTTP/2 > HTTP/2 > Enabling HTTP/2",
+        "httpx > The command line client is an optional dependency. > The command line client is an optional dependency. > Installation"
+      ],
+      "gold_title": "httpx > HTTP/2 > HTTP/2 > Enabling HTTP/2"
+    },
+    {
+      "id": "S53",
+      "type": "single",
+      "repo": "fastapi/fastapi",
+      "question": "在 FastAPI 里用 data.items() 获取随机条目时，为什么能用 list() 转换？",
+      "query": "在 FastAPI 里用 data.items() 获取随机条目时，为什么能用 list() 转换？",
+      "answer": "\n在 FastAPI 里用 `data.items()` 获取随机条目时，能用 `list()` 转换的原因是 `data.items()` 返回的是一个可迭代对象，其中包含每个字典项的键和值的元组 [1, 2]。可迭代对象可以用 `for` 循环迭代，例如列表（list）、集合（set）等 [1, 2]。通过 `list(data.items())`，这个可迭代对象被转换成一个真正的列表，从而可以使用 `random.choice()` 从列表中获取一个随机值 [1, 2]。",
+      "ref": "因为 data.items() 返回的是一个可迭代对象，不能直接用 random.choice()，必须转成 list 才能随机选择。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确指出了data.items()返回可迭代对象需转为列表才能用random.choice，与参考答案核心一致。"
+      },
+      "elapsed_ms": 5174,
+      "top_titles": [
+        "fastapi > 查询参数和字符串校验 { #query-parameters-and-string-validations } > 查询参数和字符串校验 > 自定义校验 > 理解这段代码 > 一个随机条目",
+        "fastapi > Query Parameters and String Validations { #query-parameters-and-string-validations } > Query Parameters and String Validations > Custom Validation > Understand that Code > A Random Item"
+      ],
+      "gold_title": "fastapi > 查询参数和字符串校验 { #query-parameters-and-string-validations } > 查询参数和字符串校验 > 自定义校验 > 理解这段代码 > 一个随机条目"
+    },
+    {
+      "id": "S54",
+      "type": "single",
+      "repo": "huggingface/transformers",
+      "question": "使用Continuous batching时，Chunked prefill怎么避免长预填充阻塞其他请求？",
+      "query": "使用Continuous batching时，Chunked prefill怎么避免长预填充阻塞其他请求？",
+      "answer": "\nChunked prefill 通过将长预填充请求分割成多个步骤来避免阻塞其他请求 [1]。具体做法是，当新请求的提示词长度超过 `max_batch_tokens`（在 `ContinuousBatchingConfig` 中设置）时，调度器会处理尽可能多的 token，并将剩余部分保留。在后续步骤中，调度器会从上次停止的地方继续处理，同时将预填充工作与正在进行的解码步骤交错进行 [2]。这样可以保持批次的效率并减少其他请求的时间到第一个 token [2]。",
+      "ref": "Chunked prefill将长预填充拆分成多个步骤，与解码步骤交替执行，从而让其他请求能并行处理，避免长时间阻塞。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 0.333,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确描述了Chunked prefill通过分步处理长预填充请求并交错执行解码步骤来避免阻塞其他请求，与参考答案一致。"
+      },
+      "elapsed_ms": 5730,
+      "top_titles": [
+        "transformers > Continuous batching architecture > Continuous batching architecture > Chunked prefill",
+        "transformers > Continuous batching architecture > Continuous batching architecture > Chunked prefill",
+        "transformers > Continuous batching architecture > Continuous batching architecture > Scheduler > PrefillFirst"
+      ],
+      "gold_title": "transformers > Continuous batching architecture > Continuous batching architecture > Chunked prefill"
+    },
+    {
+      "id": "S55",
+      "type": "single",
+      "repo": "issues",
+      "question": "如果翻译验证失败3次，FastAPI 会还是写入磁盘吗？",
+      "query": "如果翻译验证失败3次，FastAPI 会还是写入磁盘吗？",
+      "answer": "\n是的，如果翻译验证失败3次，FastAPI 仍然会写入磁盘 [2, 3]。",
+      "ref": "是的，即使验证失败三次，翻译还是会写入磁盘，这是当前实现的缺陷。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确指出了翻译验证失败三次后仍会写入磁盘，与参考答案一致。"
+      },
+      "elapsed_ms": 3754,
+      "top_titles": [
+        "Issue #16812: A translation that failed validation three times is written to disk anyway",
+        "Issue #16812: A translation that failed validation three times is written to disk anyway",
+        "Issue #16812: A translation that failed validation three times is written to disk anyway"
+      ],
+      "gold_title": "Issue #16812: A translation that failed validation three times is written to disk anyway"
+    },
+    {
+      "id": "S56",
+      "type": "single",
+      "repo": "microsoft/autogen",
+      "question": "使用 autogen 时，如何用 SocietyOfMindAgent 实现多 agent 之间的嵌套聊天？",
+      "query": "使用 autogen 时，如何用 SocietyOfMindAgent 实现多 agent 之间的嵌套聊天？",
+      "answer": "\n根据现有资料无法回答。资料中提到了 `SocietyOfMindAgent`，但没有说明如何使用它来实现多 agent 之间的嵌套聊天。资料主要描述了嵌套聊天的概念和实现方法，但未涉及 `SocietyOfMindAgent` 的具体用法。",
+      "ref": "可以通过继承 autogen_agentchat.agents.SocietyOfMindAgent 类来实现，该类支持多 agent 的嵌套聊天功能。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "wrong",
+        "score": 0.0,
+        "reason": "系统回答与参考答案相矛盾，参考答案明确指出可通过继承SocietyOfMindAgent类实现嵌套聊天，而系统回答却声称无法回答且未提及该方法。"
+      },
+      "elapsed_ms": 5970,
+      "top_titles": [
+        "autogen > Migration Guide for v0.2 to v0.4 > Note: This example uses mock tools instead of real APIs for demonstration purposes > Nested Chat",
+        "autogen > Migration Guide for v0.2 to v0.4 > Create a group chat with the writer and critic.",
+        "autogen > Migration Guide for v0.2 to v0.4 > Note: This example uses mock tools instead of real APIs for demonstration purposes > Nested Chat"
+      ],
+      "gold_title": "autogen > Migration Guide for v0.2 to v0.4 > Note: This example uses mock tools instead of real APIs for demonstration purposes > Nested Chat"
+    },
+    {
+      "id": "S57",
+      "type": "single",
+      "repo": "run-llama/llama_index",
+      "question": "用 asyncio.to_thread 跑同步代码会不会让事件循环卡住？",
+      "query": "用 asyncio.to_thread 跑同步代码会不会让事件循环卡住？",
+      "answer": "\n不会 [1]。`asyncio.to_thread()` 会将阻塞代码移到单独的线程中运行，从而不会冻结事件循环，允许事件循环继续处理其他任务。",
+      "ref": "不会，asyncio.to_thread 会把同步代码放到单独线程执行，事件循环不会卡住。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 0.333,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确指出了 asyncio.to_thread 不会让事件循环卡住，且解释了其通过将同步代码移至单独线程执行的机制，与参考答案一致。"
+      },
+      "elapsed_ms": 4583,
+      "top_titles": [
+        "llama_index > 1. The Basics of `asyncio` > 4. Handling Blocking (Synchronous) Code",
+        "ag2 > Agent Tools > without a separate thread > Tool timeouts",
+        "ag2 > What is the Stream? > temp_listener is active only inside the with block > Subscriber timeouts"
+      ],
+      "gold_title": "llama_index > 1. The Basics of `asyncio` > 4. Handling Blocking (Synchronous) Code"
+    },
+    {
+      "id": "S58",
+      "type": "single",
+      "repo": "tiangolo/sqlmodel",
+      "question": "用 DB Browser for SQLite 怎么新建一个 database.db 文件？",
+      "query": "用 DB Browser for SQLite 怎么新建一个 database.db 文件？",
+      "answer": "\n在 DB Browser for SQLite 中新建一个 `database.db` 文件，请按照以下步骤操作：\n\n1. 打开 DB Browser for SQLite。\n2. 点击 <kbd>Open Database</kbd> 按钮。\n3. 选择一个路径并指定文件名，例如 `database.db`，然后点击保存。\n\n如果 `database.db` 文件不存在，DB Browser for SQLite 会自动创建它。之后，您可以在该数据库中创建表和插入数据 [1, 3, 4]。",
+      "ref": "打开 DB Browser for SQLite，点击新建数据库按钮，保存文件到项目目录，命名为 database.db。",
+      "hit": false,
+      "doc_hit": true,
+      "mrr": 0.0,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答正确描述了使用DB Browser for SQLite创建database.db文件的步骤，关键操作与参考答案一致。"
+      },
+      "elapsed_ms": 5732,
+      "top_titles": [
+        "sqlmodel > Create Rows - Use the Session - INSERT > More code here later 👈 > Create Data with SQL > Try it in DB Browser for SQLite",
+        "sqlmodel > Read Connected Data > Read Connected Data > `SELECT` Connected Data with SQL",
+        "sqlmodel > Create a Table with SQL > Create a Table with SQL"
+      ],
+      "gold_title": "sqlmodel > Create a Table with SQL > Create a Table with SQL > Create a Database"
+    },
+    {
+      "id": "S59",
+      "type": "single",
+      "repo": "ag2ai/ag2",
+      "question": "安装 ag2 和 tenki 时，怎么指定 Anthropic 模型支持？",
+      "query": "安装 ag2 和 tenki 时，怎么指定 Anthropic 模型支持？",
+      "answer": "\n要安装支持 Anthropic 模型的 AG2 和 Tenki，需要执行以下步骤：\n\n1. 安装 AG2 和 Tenki 的 Python SDK，并指定 Anthropic 支持：\n   ```bash\n   pip install \"ag2[anthropic]\" \"tenki>=1.4.0,<2\"\n   ```\n\n2. 创建 Tenki API 密钥并导出：\n   ```bash\n   export TENKI_API_KEY=\"tk_your_api_key\"\n   ```\n\n3. 配置 AG2 使用 Anthropic 模型，例如：\n   ```python\n   config = AnthropicConfig(\n       model=\"claude-haiku-4-5-20251001\",\n       api_key=\"sk-ant-...\",\n       streaming=True\n   )\n   ```\n\n注意：`ag2[anthropic]` 需要 `anthropic>=2.0.0,<3` 版本 [2]。",
+      "ref": "用 pip 安装时加上 [anthropic] 选项，比如 pip install \"ag2[anthropic]\"，就能支持 Anthropic 模型。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 0.25,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确指出了通过 pip 安装时添加 [anthropic] 选项来支持 Anthropic 模型，并补充了具体命令和配置细节，关键结论正确。"
+      },
+      "elapsed_ms": 9135,
+      "top_titles": [
+        "ag2 > Model Configuration > Model Configuration > Supported Providers",
+        "ag2 > Model Configuration > Configure an Anthropic model",
+        "ag2 > Installation > Use Tenki with an agent"
+      ],
+      "gold_title": "ag2 > Installation > Installation"
+    },
+    {
+      "id": "S60",
+      "type": "single",
+      "repo": "chroma-core/chroma",
+      "question": "创建 Collection 时怎么加 metadata？",
+      "query": "创建 Collection 时怎么加 metadata？",
+      "answer": "\n创建 Collection 时可以通过 `metadata` 参数添加元数据 [1, 2]。以下是代码示例：\n\n```python\nfrom datetime import datetime\n\ncollection = client.create_collection(\n    name=\"my_collection\",\n    embedding_function=emb_fn,\n    metadata={\n        \"description\": \"my first Chroma collection\",\n        \"created\": str(datetime.now())\n    }\n)\n```\n\n```typescript\nlet collection = await client.createCollection({\n  name: \"my_collection\",\n  embeddingFunction: emb_fn,\n  metadata: {\n    description: \"my first Chroma collection\",\n    created: new Date().toString(),\n  },\n});\n```\n\n```rust\nuse chroma::types::Metadata;\n\nlet mut metadata = Metadata::new();\nmetadata.insert(\"description\".to_string(), \"my first Chroma collection\".into());\nmetadata.insert(\"created\".to_string(), \"2024-01-01T00:00:00Z\".into());\n\nlet collection = client\n    .create_collection(\"my_collection\", None, Some(metadata))\n    .await?;\n```",
+      "ref": "可以用 metadata 参数传一个字典，比如 description 和 created 时间，Python 里直接传字典就行。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确提供了通过 metadata 参数添加元数据的方法，并给出了多种语言的示例，与参考答案一致。"
+      },
+      "elapsed_ms": 8918,
+      "top_titles": [
+        "chroma > Creating Collections > Creating Collections > Collection Metadata",
+        "chroma > Creating Collections > Creating Collections > Collection Metadata"
+      ],
+      "gold_title": "chroma > Creating Collections > Creating Collections > Collection Metadata"
+    },
+    {
+      "id": "S61",
+      "type": "single",
+      "repo": "deepset-ai/haystack",
+      "question": "使用MarkdownHeaderSplitter时，怎么处理带缩进的标题？",
+      "query": "使用MarkdownHeaderSplitter时，怎么处理带缩进的标题？",
+      "answer": "\n使用 MarkdownHeaderSplitter 时，带缩进的标题不会被识别为标题。只有 ATX-style 标题（例如 `# Title`）会被识别，而 Setext-style 标题（例如 `Underline with ===`）不被支持 [4]。带缩进的标题（例如 `    # Title`）会被视为普通文本，不会被处理为标题 [4]。",
+      "ref": "如果标题行前有四个或更多空格，它不会被识别为标题。最多允许三个空格作为缩进。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 0.25,
+      "coverage": 0.333,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确指出了带缩进的标题不会被识别为标题，且提到了最多允许三个空格作为缩进的限制，与参考答案一致。"
+      },
+      "elapsed_ms": 6618,
+      "top_titles": [
+        "haystack > MarkdownHeaderSplitter > with meta[\"header\"], meta[\"parent_headers\"], meta[\"source_id\"], and so on > With secondary splitting",
+        "haystack > MarkdownHeaderSplitter > MarkdownHeaderSplitter > Usage > On its own",
+        "haystack > MarkdownHeaderSplitter > with meta[\"header\"], meta[\"parent_headers\"], meta[\"source_id\"], and so on > With secondary splitting by token"
+      ],
+      "gold_title": "haystack > MarkdownHeaderSplitter > MarkdownHeaderSplitter > Overview"
+    },
+    {
+      "id": "S62",
+      "type": "single",
+      "repo": "encode/httpx",
+      "question": "怎么用 logging 打印 httpx 的调试信息？",
+      "query": "怎么用 logging 打印 httpx 的调试信息？",
+      "answer": "\n使用 Python 的标准 `logging` 模块可以打印 `httpx` 的调试信息 [1]。以下是一个配置示例：\n\n```python\nimport logging\nimport httpx\n\nlogging.basicConfig(\n    format=\"%(levelname)s [%(asctime)s] %(name)s - %(message)s\",\n    datefmt=\"%Y-%m-%d %H:%M:%S\",\n    level=logging.DEBUG\n)\n\nhttpx.get(\"https://www.example.com\")\n```\n\n这段代码会将调试级别的输出发送到控制台或 `stdout` 指向的位置 [1]。",
+      "ref": "通过设置 logging.basicConfig 配置日志级别为 DEBUG，就可以输出 httpx 的调试信息，比如网络请求的详细过程。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答正确提供了通过logging.basicConfig设置DEBUG级别来打印httpx调试信息的方法，与参考答案一致。"
+      },
+      "elapsed_ms": 5665,
+      "top_titles": [
+        "httpx > Logging > Logging",
+        "httpx > Extensions > b\"HTTP/0.9\", b\"HTTP/1.0\", or b\"HTTP/1.1\" > Request Extensions > `\"trace\"`",
+        "httpx > event-hooks"
+      ],
+      "gold_title": "httpx > Logging > Logging"
+    },
+    {
+      "id": "S63",
+      "type": "single",
+      "repo": "fastapi/fastapi",
+      "question": "FastAPI 生成的 API 文档除了 Swagger 还有什么替代方案？",
+      "query": "FastAPI 生成的 API 文档除了 Swagger 还有什么替代方案？",
+      "answer": "\nFastAPI 生成的 API 文档除了 Swagger（现称为 OpenAPI），还可以使用 ReDoc 作为替代方案 [1, 2]。",
+      "ref": "FastAPI 提供了 ReDoc 作为替代 API 文档工具，可通过 http://127.0.0.1:8000/redoc 访问。",
+      "hit": false,
+      "doc_hit": false,
+      "mrr": 0.0,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答正确指出了 FastAPI 除了 Swagger 外还支持 ReDoc 作为替代方案，与参考答案一致。"
+      },
+      "elapsed_ms": 4708,
+      "top_titles": [
+        "fastapi > 替代方案、灵感与对比 { #alternatives-inspiration-and-comparisons } > 替代方案、灵感与对比 > 先前的工具 > Swagger / OpenAPI",
+        "fastapi > Alternatives, Inspiration and Comparisons { #alternatives-inspiration-and-comparisons } > Alternatives, Inspiration and Comparisons > Previous tools > Swagger / OpenAPI"
+      ],
+      "gold_title": "fastapi > Path Parameters { #path-parameters } > Path Parameters > Standards-based benefits, alternative documentation"
+    },
+    {
+      "id": "S64",
+      "type": "single",
+      "repo": "huggingface/transformers",
+      "question": "用GraniteDocling处理整页文档时，怎么用pipeline设置max_new_tokens？",
+      "query": "用GraniteDocling处理整页文档时，怎么用pipeline设置max_new_tokens？",
+      "answer": "\n使用 `pipeline` 设置 `max_new_tokens` 的方法如下：\n\n```python\nfrom transformers import pipeline\n\npipe = pipeline(\n    task=\"image-text-to-text\",\n    model=\"ibm-granite/granite-for-docling-500m\",\n)\nmessages = [\n    {\n        \"role\": \"user\",\n        \"content\": [\n            {\"type\": \"image\", \"url\": \"https://huggingface.co/ibm-granite/granite-for-docling-500m/resolve/main/docling_technical_report_p1.png\"},\n            {\"type\": \"text\", \"text\": \"<doclang>\"},\n        ],\n    }\n]\npipe(text=messages, max_new_tokens=4096, return_full_text=False, skip_special_tokens=False)\n```\n\n其中，`max_new_tokens=4096` 设置了生成文本的最大长度 [1]。",
+      "ref": "在pipeline调用时，设置max_new_tokens=4096来控制生成文本的最大长度，确保能完整处理整页内容。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答正确设置了max_new_tokens参数并解释了其作用，与参考答案一致。"
+      },
+      "elapsed_ms": 7620,
+      "top_titles": [
+        "transformers > GraniteDocling > GraniteDocling > Usage tips > Full page",
+        "transformers > GraniteDocling > GraniteDocling > Usage tips > Full page",
+        "transformers > GraniteDocling > Keep the special tokens: they are the DocLang markup. Drop the end-of-text token that closes the generation. > Dense pages: the fine path"
+      ],
+      "gold_title": "transformers > GraniteDocling > GraniteDocling > Usage tips > Full page"
+    },
+    {
+      "id": "S65",
+      "type": "single",
+      "repo": "issues",
+      "question": "在 debug 模式下，FastAPI 返回的错误信息会不会泄露源码文件路径？",
+      "query": "在 debug 模式下，FastAPI 返回的错误信息会不会泄露源码文件路径？",
+      "answer": "\n会 [1, 2, 4]。在 debug 模式下（debug=True），FastAPI 在响应 ResponseValidationError 错误时会返回完整的 traceback，其中包含绝对文件路径、行号和函数名。这会泄露应用程序的内部源码信息，可能被用于文件包含、目录遍历或代码注入攻击。",
+      "ref": "是的，debug 模式下会泄露内部文件路径、行号和函数名，建议在生产环境中关闭 debug。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确指出了debug模式下FastAPI会泄露源码文件路径、行号和函数名，与参考答案一致。"
+      },
+      "elapsed_ms": 5824,
+      "top_titles": [
+        "Issue #16254: [security] Debug mode (debug=True) leaks internal file paths, line numbers, and function names via ResponseValidationErr",
+        "Issue #16254: [security] Debug mode (debug=True) leaks internal file paths, line numbers, and function names via ResponseValidationErr",
+        "Issue #16254: [security] Debug mode (debug=True) leaks internal file paths, line numbers, and function names via ResponseValidationErr"
+      ],
+      "gold_title": "Issue #16254: [security] Debug mode (debug=True) leaks internal file paths, line numbers, and function names via ResponseValidationErr"
+    },
+    {
+      "id": "S66",
+      "type": "single",
+      "repo": "microsoft/autogen",
+      "question": "在Windows上运行autogenstudio时，应该用什么命令启动UI？",
+      "query": "在Windows上运行autogenstudio时，应该用什么命令启动UI？",
+      "answer": "\n在Windows上运行autogenstudio时，应该使用以下命令启动UI：\n\n```bash\nautogenstudio ui --port 8081\n```\n\n这个命令会在指定端口（例如8081）上启动应用程序。你可以通过访问 `http://localhost:8081/` 来使用AutoGen Studio [1]。",
+      "ref": "使用命令 `autogenstudio ui --port 8081` 启动，然后在浏览器访问 http://localhost:8081/ 即可。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确提供了启动UI的命令和访问地址，与参考答案一致。"
+      },
+      "elapsed_ms": 5105,
+      "top_titles": [
+        "autogen > Installation > Windows users may need alternative commands to build the frontend: > Running the Application",
+        "autogen > Installation > Windows users may need alternative commands to build the frontend:",
+        "autogen > FAQ > FAQ > Q: The server starts but I can't access the UI"
+      ],
+      "gold_title": "autogen > Installation > Windows users may need alternative commands to build the frontend: > Running the Application"
+    },
+    {
+      "id": "S67",
+      "type": "single",
+      "repo": "run-llama/llama_index",
+      "question": "使用llama_index时，chat mode里的simple和react有什么区别？",
+      "query": "使用llama_index时，chat mode里的simple和react有什么区别？",
+      "answer": "\n`simple` 模式是与 LLM 直接进行简单聊天，不涉及查询引擎 [1, 2]。而 `react` 模式与 `best` 相同，但强制使用 `ReAct` 数据代理 [1]。",
+      "ref": "simple模式是直接用LLM响应，不涉及查询引擎；react模式则强制使用ReAct数据代理，会结合外部工具处理请求。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确指出了simple模式直接使用LLM且不涉及查询引擎，react模式强制使用ReAct数据代理，与参考答案一致。"
+      },
+      "elapsed_ms": 5789,
+      "top_titles": [
+        "llama_index > Get Started > Configuring a Chat Engine > High-Level API > Available Chat Modes",
+        "llama_index > Get Started > Configuring a Chat Engine > High-Level API > Available Chat Modes",
+        "llama_index > Get Started > Configuring a Chat Engine > High-Level API"
+      ],
+      "gold_title": "llama_index > Get Started > Configuring a Chat Engine > High-Level API > Available Chat Modes"
+    },
+    {
+      "id": "S68",
+      "type": "single",
+      "repo": "tiangolo/sqlmodel",
+      "question": "用SQLModel更新数据时，怎么知道每行代码的作用？",
+      "query": "用SQLModel更新数据时，怎么知道每行代码的作用？",
+      "answer": "\n通过查看代码中的编号气泡，可以了解每行代码的作用 [1, 3]。例如，在更新数据的代码中，每行代码旁边的编号气泡会解释该行代码的功能 [1]。",
+      "ref": "通过代码中的数字气泡可以查看每行代码的具体作用，帮助理解更新数据的流程。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 0.333,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确指出了通过代码中的编号气泡可以了解每行代码的作用，与参考答案一致。"
+      },
+      "elapsed_ms": 5484,
+      "top_titles": [
+        "sqlmodel > Update Data - UPDATE > Update Data - UPDATE > Review the Code",
+        "sqlmodel > Read Data - SELECT > Read Data - SELECT > Review The Code",
+        "sqlmodel > Update Data - UPDATE > Code below omitted 👇"
+      ],
+      "gold_title": "sqlmodel > Update Data - UPDATE > Update Data - UPDATE > Review the Code"
+    },
+    {
+      "id": "M09",
+      "type": "multi",
+      "repo": "microsoft/autogen",
+      "question": "这个功能支持哪些扩展的发现和创建？",
+      "query": "autogen-ext[openai] 支持哪些扩展的发现和创建",
+      "answer": "\n根据现有资料无法回答。",
+      "ref": "它支持通过`autogen-ext`模块发现社区扩展，并允许用户创建新的扩展，从而增强AutoGen的功能。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 0.0,
+      "judge": {
+        "verdict": "wrong",
+        "score": 0.0,
+        "reason": "系统回答与参考答案相矛盾，未正确识别功能支持扩展发现和创建的能力。"
+      },
+      "elapsed_ms": 5030,
+      "top_titles": [
+        "autogen > AutoGen > pip install -U \"autogen-agentchat\" \"autogen-ext[openai]\"",
+        "autogen > AutoGen > pip install -U \"autogen-agentchat\" \"autogen-ext[openai]\"",
+        "autogen > Extensions > Extensions"
+      ],
+      "gold_title": "autogen > AutoGen > pip install -U \"autogen-agentchat\" \"autogen-ext[openai]\""
+    },
+    {
+      "id": "M10",
+      "type": "multi",
+      "repo": "tiangolo/sqlmodel",
+      "question": "这个在多端如何实现？",
+      "query": "在 SQLModel 中，如何使用 Field(ondelete=\"CASCADE\") 设置级联删除",
+      "answer": "\n在 SQLModel 中，使用 `Field(ondelete=\"CASCADE\")` 设置级联删除的步骤如下：\n\n1. 在具有外键的模型（\"many\" 端）的 `Field()` 中设置 `ondelete=\"CASCADE\"`。\n2. 在关系模型（\"one\" 端）的 `Relationship()` 中可以设置 `cascade_delete=True`（可选，但推荐）。\n\n示例代码：\n\n```Python\nclass Hero(SQLModel, table=True):\n    id: int = Field(default=None, primary_key=True)\n    name: str\n    team_id: int = Field(foreign_key=\"team.id\", ondelete=\"CASCADE\")\n\nclass Team(SQLModel, table=True):\n    id: int = Field(default=None, primary_key=True)\n    name: str\n    heroes: list[Hero] = Relationship(cascade_delete=True)\n```\n\n当删除一个 `Team` 记录时，所有相关的 `Hero` 记录将自动被删除 [1, 3]。",
+      "ref": "在多端通过在 `Field()` 上设置 `ondelete=\"CASCADE\"` 来实现级联删除，例如在 `hero` 表中设置 `team_id` 的 `ondelete=\"CASCADE\"`。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 0.3333333333333333,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答正确实现了参考答案中的级联删除功能，并补充了相关细节，关键结论一致。"
+      },
+      "elapsed_ms": 8470,
+      "top_titles": [
+        "sqlmodel > Cascade Delete Relationships > Cascade Delete Relationships > Set `ondelete` to `CASCADE`",
+        "sqlmodel > Cascade Delete Relationships > Cascade Delete Relationships > `ondelete` with `RESTRICT` > Use `ondelete=\"RESTRICT\"`",
+        "sqlmodel > Cascade Delete Relationships > Cascade Delete Relationships > Using `cascade_delete` or `ondelete` > `cascade_delete` on `Relationship()` and `ondelete` on `Field()`"
+      ],
+      "gold_title": "sqlmodel > Cascade Delete Relationships > Cascade Delete Relationships > Using `cascade_delete` or `ondelete` > `cascade_delete` on `Relationship()` and `ondelete` on `Field()`"
+    },
+    {
+      "id": "M11",
+      "type": "multi",
+      "repo": "deepset-ai/haystack",
+      "question": "它默认会考虑所有检索到的文档吗？",
+      "query": "DocumentRecallEvaluator 默认会考虑所有检索到的文档吗",
+      "answer": "\n是的，`DocumentRecallEvaluator` 默认会考虑所有检索到的文档 [1]。",
+      "ref": "是的，当top_k为None时，默认会考虑所有检索到的文档进行评分。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 0.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确指出了默认会考虑所有检索到的文档，与参考答案一致。"
+      },
+      "elapsed_ms": 4607,
+      "top_titles": [
+        "haystack > DocumentRecallEvaluator > DocumentRecallEvaluator > Overview",
+        "haystack > Statistical Evaluation > Statistical Evaluation > Statistical Evaluation of Retrieved Documents > DocumentRecallEvaluator",
+        "haystack > DocumentRecallEvaluator > DocumentRecallEvaluator > Overview"
+      ],
+      "gold_title": "haystack > DocumentRecallEvaluator > DocumentRecallEvaluator > Overview"
+    },
+    {
+      "id": "M12",
+      "type": "multi",
+      "repo": "issues",
+      "question": "它在响应中具体泄露了什么内容？",
+      "query": "在 FastAPI 中，当 debug 模式开启且响应验证失败时，会泄露哪些内容",
+      "answer": "\nFastAPI 在 debug 模式（debug=True）下，当响应模型验证失败时，会通过 `ResponseValidationError` 的 tracebacks 泄露以下内容 [1, 2, 3]：\n1.  绝对源文件路径 [1, 2, 3]\n2.  行号 [1, 2, 3]\n3.  函数名 [1, 2, 3]\n4.  端点路径 [1, 2, 3]\n\n示例输出片段：\n```\nFile \"/app/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py\", line 164, in __call\n  File \"/tmp/tmp.ZcADKOtjcl/poc_app.py\", line 9, in get_user\n    GET /users/{user_id}\n```",
+      "ref": "它泄露了完整的堆栈跟踪，包括绝对文件路径、行号、函数名和端点路径，这些信息会暴露在 500 错误响应中。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确列出了泄露的堆栈跟踪内容，包括绝对文件路径、行号、函数名和端点路径，与参考答案一致。"
+      },
+      "elapsed_ms": 8580,
+      "top_titles": [
+        "Issue #16254: [security] Debug mode (debug=True) leaks internal file paths, line numbers, and function names via ResponseValidationErr",
+        "Issue #16254: [security] Debug mode (debug=True) leaks internal file paths, line numbers, and function names via ResponseValidationErr",
+        "Issue #16254: [security] Debug mode (debug=True) leaks internal file paths, line numbers, and function names via ResponseValidationErr"
+      ],
+      "gold_title": "Issue #16254: [security] Debug mode (debug=True) leaks internal file paths, line numbers, and function names via ResponseValidationErr"
+    },
+    {
+      "id": "M13",
+      "type": "multi",
+      "repo": "microsoft/autogen",
+      "question": "它在恢复聊天时还能继续使用吗？",
+      "query": "autogen group_chat run_stream 方法 恢复聊天 继续使用",
+      "answer": "\n是的，可以在恢复聊天后继续使用 `autogen` 的 `group_chat` 对象。在 `v0.4` 中，你可以通过调用 `run` 或 `run_stream` 方法再次使用相同的 `group_chat` 对象来继续聊天。要导出和加载状态，可以使用 `save_state` 和 `load_state` 方法 [1, 2]。\n\n示例代码：\n```python\n# 保存状态\nstate = await group_chat.save_state()\nwith open(\"group_chat_state.json\", \"w\") as f:\n    json.dump(state, f)\n\n# 创建新的 team\ngroup_chat = create_team(model_client)\n\n# 加载状态\nwith open(\"group_chat_state.json\", \"r\") as f:\n    state = json.load(f)\nawait group_chat.load_state(state)\n\n# 继续聊天\nstream = group_chat.run_stream(task=\"Translate the story into Chinese.\")\nawait Console(stream)\n```\n通过这种方式，可以恢复之前的聊天并继续进行新的任务 [2]。",
+      "ref": "可以。通过 load_state 方法加载之前保存的状态后，可以直接调用 run_stream 来继续之前的聊天任务，实现恢复和续写。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确说明了可以通过load_state加载状态后继续使用run_stream进行聊天恢复，与参考答案一致。"
+      },
+      "elapsed_ms": 8419,
+      "top_titles": [
+        "autogen > Migration Guide for v0.2 to v0.4 > Initiate the chat with the editor, intermediate messages are printed to the console directly. > Group Chat with Resume",
+        "autogen > Migration Guide for v0.2 to v0.4 > Initiate the chat with the editor, intermediate messages are printed to the console directly. > Group Chat with Resume",
+        "autogen > Migration Guide for v0.2 to v0.4 > Initiate the chat with the editor, intermediate messages are printed to the console directly."
+      ],
+      "gold_title": "autogen > Migration Guide for v0.2 to v0.4 > Initiate the chat with the editor, intermediate messages are printed to the console directly. > Group Chat with Resume"
+    },
+    {
+      "id": "M14",
+      "type": "multi",
+      "repo": "tiangolo/sqlmodel",
+      "question": "它如何帮助减少代码重复？",
+      "query": "ModelX 如何帮助减少代码重复",
+      "answer": "\n通过声明一个基类模型（如 `UserBase`），其他模型可以继承这个基类的属性（类型声明、校验等），从而仅声明模型之间的差异部分。这样，所有数据转换、校验、文档等功能仍将正常运行，从而减少代码重复 [1, 2]。",
+      "ref": "通过继承，子模型可以复用父模型的字段和逻辑，从而避免在每个模型中重复定义相同的属性。",
+      "hit": false,
+      "doc_hit": false,
+      "mrr": 0.0,
+      "coverage": 0.333,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确描述了通过继承基类模型来复用字段和逻辑，从而减少代码重复，与参考答案一致。"
+      },
+      "elapsed_ms": 5725,
+      "top_titles": [
+        "fastapi > 更多模型 { #extra-models } > 更多模型 > 减少重复",
+        "fastapi > Extra Models { #extra-models } > Extra Models > Reduce duplication",
+        "sqlmodel > Read One Row > Read One Row > Continue From Previous Code"
+      ],
+      "gold_title": "sqlmodel > Multiple Models with FastAPI > Multiple Models with FastAPI > Inheritance and Table Models > Avoid Duplication - Keep it Simple"
+    },
+    {
+      "id": "M15",
+      "type": "multi",
+      "repo": "ag2ai/ag2",
+      "question": "这个按钮在不同部署中如何保持一致？",
+      "query": "@a2ui_action 按钮在不同部署中如何保持一致",
+      "answer": "\n在 `@a2ui_action` 按钮的声明上，应将其放在传输层（transport）而非代理层（agent）。这样做可以保持 `#!python Agent` 的简洁和跨部署的可重用性。相同的 `#!python actions=[...]` 配置可以被 `#!python A2UIAgentExecutor` 接受，无论代理如何服务，按钮的声明方式都相同 [1]。",
+      "ref": "通过在传输层声明按钮，而不是在代理上，确保了 `@a2ui_action` 按钮在不同部署中保持一致，且能被 `A2UIAgentExecutor` 以相同方式接受。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确指出了通过在传输层声明按钮以保持跨部署一致性的关键点，与参考答案一致。"
+      },
+      "elapsed_ms": 6625,
+      "top_titles": [
+        "ag2 > Server-Side Buttons (`@a2ui_action`) > Server-Side Buttons (`@a2ui_action`)",
+        "ag2 > Server-Side Buttons (`@a2ui_action`) > The Click Round-Trip",
+        "ag2 > Server-Side Buttons (`@a2ui_action`) > Server-Side Buttons (`@a2ui_action`)"
+      ],
+      "gold_title": "ag2 > Server-Side Buttons (`@a2ui_action`) > Server-Side Buttons (`@a2ui_action`)"
+    },
+    {
+      "id": "M16",
+      "type": "multi",
+      "repo": "chroma-core/chroma",
+      "question": "这个命令支持指定数据库路径吗？",
+      "query": "chroma copy --from-cloud 命令 支持指定数据库路径吗",
+      "answer": "\n根据现有资料无法回答。",
+      "ref": "是的，可以通过 `--db` 参数指定本地数据库路径，例如 `--db my-db`。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 0.3333333333333333,
+      "coverage": 0.0,
+      "judge": {
+        "verdict": "wrong",
+        "score": 0.0,
+        "reason": "系统回答与参考答案相矛盾，参考答案明确说明支持指定数据库路径，而系统回答称无法回答。"
+      },
+      "elapsed_ms": 6083,
+      "top_titles": [
+        "chroma > Arguments > Arguments",
+        "chroma > Cloud Client > Persistent Client",
+        "chroma > Arguments > Copy from Chroma Cloud to Local"
+      ],
+      "gold_title": "chroma > Arguments > Copy from Chroma Cloud to Local"
+    },
+    {
+      "id": "M17",
+      "type": "multi",
+      "repo": "deepset-ai/haystack",
+      "question": "这个工具调用的名称是什么？",
+      "query": "这个工具调用的名称是什么？",
+      "answer": "\n根据现有资料无法回答。",
+      "ref": "这个工具调用的名称是 weather_tool。",
+      "hit": false,
+      "doc_hit": false,
+      "mrr": 0.0,
+      "coverage": 0.0,
+      "judge": {
+        "verdict": "wrong",
+        "score": 0.0,
+        "reason": "系统回答与参考答案直接矛盾，参考答案明确给出了工具调用名称，而系统回答称无法回答。"
+      },
+      "elapsed_ms": 5526,
+      "top_titles": [
+        "haystack > Agents > Agents > Example > Tool-Calling Agent",
+        "autogen > Migration Guide for v0.2 to v0.4 > Register the tool function to the tool caller and executor.",
+        "haystack > Agents > Agents > Key Components > Tools"
+      ],
+      "gold_title": "haystack > ChatMessage > >> ['How can I assist you today?'] > from_assistant with ToolCall"
+    },
+    {
+      "id": "M18",
+      "type": "multi",
+      "repo": "encode/httpx",
+      "question": "这个配置会代理所有子域名的请求吗？",
+      "query": "配置 httpx 代理所有指向 example.com 域名的请求 会代理所有子域名的请求吗",
+      "answer": "\n是的，配置 `httpx` 代理所有指向 `example.com` 域名的请求会代理所有子域名的请求 [1, 2]。\n\n例如：\n\n```python\nmounts = {\n    \"all://*example.com\": httpx.HTTPTransport(proxy=\"http://localhost:8030\"),\n}\n```\n\n这个配置会代理所有到 `example.com` 及其子域名的请求 [1]。",
+      "ref": "不会，这个配置只代理 example.com 本身，不包括其子域名。要代理子域名，需要使用 \"all://*.example.com\" 的模式。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "wrong",
+        "score": 0.0,
+        "reason": "系统回答与参考答案矛盾，错误地认为配置会代理子域名，而参考答案明确指出不会。"
+      },
+      "elapsed_ms": 5390,
+      "top_titles": [
+        "httpx > HTTP Transport > Support URLs like \"file:///Users/sylvia_green/websites/new_client/index.html\" > Domain routing",
+        "httpx > HTTP Transport > Support URLs like \"file:///Users/sylvia_green/websites/new_client/index.html\" > Complex configuration example"
+      ],
+      "gold_title": "httpx > HTTP Transport > Support URLs like \"file:///Users/sylvia_green/websites/new_client/index.html\" > Domain routing"
+    },
+    {
+      "id": "M19",
+      "type": "multi",
+      "repo": "huggingface/transformers",
+      "question": "它是什么类型的对象？",
+      "query": "train_ds[0][\"image\"]是什么类型的对象",
+      "answer": "\n根据现有资料无法回答。",
+      "ref": "它是一个PIL图像，表示场景的原始图像数据。",
+      "hit": false,
+      "doc_hit": false,
+      "mrr": 0.0,
+      "coverage": 0.0,
+      "judge": {
+        "verdict": "wrong",
+        "score": 0.0,
+        "reason": "系统回答与参考答案完全相反，未正确识别对象类型"
+      },
+      "elapsed_ms": 3038,
+      "top_titles": [
+        "fastapi > 请求体 - 嵌套模型 { #body-nested-models } > 请求体 - 嵌套模型 > 嵌套模型 > 定义子模型",
+        "fastapi > 请求体 - 嵌套模型 { #body-nested-models } > 请求体 - 嵌套模型 > 纯列表请求体",
+        "fastapi > 请求体 - 嵌套模型 { #body-nested-models } > 请求体 - 嵌套模型 > 带有一组子模型的属性"
+      ],
+      "gold_title": "transformers > Image Segmentation > view the image"
+    },
+    {
+      "id": "M20",
+      "type": "multi",
+      "repo": "issues",
+      "question": "这个操作具体在哪个文件的哪一行？",
+      "query": "这个操作具体在哪个文件的哪一行",
+      "answer": "\n根据现有资料无法回答。",
+      "ref": "它在 docs.py 的第 168 行，用于对 openapi_url 进行 JavaScript 字符串上下文的转义。",
+      "hit": false,
+      "doc_hit": false,
+      "mrr": 0.0,
+      "coverage": 0.0,
+      "judge": {
+        "verdict": "wrong",
+        "score": 0.0,
+        "reason": "系统回答与参考答案直接矛盾，未提供具体文件和行号信息，且未基于参考答案进行回答。"
+      },
+      "elapsed_ms": 5497,
+      "top_titles": [
+        "fastapi > 通用 - 如何操作 - 诀窍 { #general-how-to-recipes } > 通用 - 如何操作 - 诀窍 > 文档的概要和描述 - OpenAPI",
+        "fastapi > 路径操作的高级配置 { #path-operation-advanced-configuration } > 路径操作的高级配置 > 来自 docstring 的高级描述",
+        "fastapi > 部署概念 { #deployments-concepts } > 部署概念 > 程序和进程 > 什么是进程"
+      ],
+      "gold_title": "Issue #16253: [security] Unescaped interpolation of untrusted values (root_path, title, asset URLs) into Swagger UI / ReDoc HTML enabl"
+    },
+    {
+      "id": "M21",
+      "type": "multi",
+      "repo": "microsoft/autogen",
+      "question": "这个组会如何处理消息的打印？",
+      "query": "autogen v0.4 RoundRobinGroupChat 如何处理消息打印",
+      "answer": "\n根据现有资料，autogen v0.4 的 `RoundRobinGroupChat` 会将中间消息直接打印到控制台 [1, 2, 4]。",
+      "ref": "这个组会通过 Console UI 组件将消息直接打印到控制台，实现与 v0.2 相同的行为。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 0.5,
+      "coverage": 0.333,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确指出了组会通过控制台打印消息，与参考答案一致。"
+      },
+      "elapsed_ms": 3807,
+      "top_titles": [
+        "autogen > Migration Guide for v0.2 to v0.4 > Initiate the chat with the editor, intermediate messages are printed to the console directly. > Group Chat with Resume",
+        "autogen > Migration Guide for v0.2 to v0.4 > Intermediate messages are printed to the console directly.",
+        "autogen > Migration Guide for v0.2 to v0.4 > Initiate the chat with the editor, intermediate messages are printed to the console directly. > Group Chat with Resume"
+      ],
+      "gold_title": "autogen > Migration Guide for v0.2 to v0.4 > Intermediate messages are printed to the console directly."
+    },
+    {
+      "id": "M22",
+      "type": "multi",
+      "repo": "run-llama/llama_index",
+      "question": "它在检索时如何处理关系路径？",
+      "query": "LLMSynonymRetriever 检索时如何处理关系路径",
+      "answer": "\n`LLMSynonymRetriever` 在检索时会考虑关系路径，具体通过以下参数控制：\n\n- `path_depth` 参数控制检索后跟随的关系路径深度 [1]。默认值为 1，表示在节点检索后跟随一层关系路径 [1]。\n\n示例代码中 `path_depth=1` 表示在节点检索后跟随一层关系路径 [1]。",
+      "ref": "它在检索时会沿着节点关系跟踪指定深度的路径，默认深度为1，从而在检索结果中包含相关的关系路径。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 0.333,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确描述了检索时处理关系路径的方式，包括默认深度为1和通过path_depth参数控制，与参考答案一致。"
+      },
+      "elapsed_ms": 5291,
+      "top_titles": [
+        "llama_index > Usage > create a query engine > (default) `LLMSynonymRetriever`",
+        "llama_index > Usage > create a query engine > (default) `LLMSynonymRetriever`"
+      ],
+      "gold_title": "llama_index > Usage > create a query engine > (default) `LLMSynonymRetriever`"
+    },
+    {
+      "id": "M23",
+      "type": "multi",
+      "repo": "tiangolo/sqlmodel",
+      "question": "它在数据库中是如何被刷新的？",
+      "query": "SQLModel 中如何刷新数据库中的数据",
+      "answer": "\n在 SQLModel 中，当更新数据库中的数据后，可以通过访问对象的属性来自动刷新对象的数据，或者显式地调用 `.refresh()` 方法来刷新对象 [3]。例如，通过访问 `hero.name` 属性，对象会自动刷新以反映数据库中的最新数据 [3]。如果需要显式刷新，可以直接调用 `.refresh()` 方法，这会触发与自动刷新相同的 SQL 查询 [3]。",
+      "ref": "它通过执行 SELECT 查询从数据库中获取最新数据，以确保对象属性与数据库中的值一致。",
+      "hit": false,
+      "doc_hit": false,
+      "mrr": 0.0,
+      "coverage": 0.333,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确描述了通过访问属性或调用refresh方法从数据库刷新数据，与参考答案一致。"
+      },
+      "elapsed_ms": 5360,
+      "top_titles": [
+        "sqlmodel > Update Data - UPDATE > Update Data - UPDATE > Update with SQL",
+        "sqlmodel > Update Data - UPDATE > Update Data - UPDATE",
+        "sqlmodel > Update Data - UPDATE > Update Data - UPDATE > Refresh the Object"
+      ],
+      "gold_title": "sqlmodel > Create and Connect Rows > Create and Connect Rows > Refresh and Print Heroes"
+    },
+    {
+      "id": "M24",
+      "type": "multi",
+      "repo": "chroma-core/chroma",
+      "question": "它在推荐系统中表现如何？",
+      "query": "欧几里得距离 在推荐系统中的表现",
+      "answer": "\n根据现有资料无法回答。",
+      "ref": "它在推荐系统中表现不佳，因为推荐系统通常关注向量对齐和幅度，更适合使用内积作为距离度量。",
+      "hit": false,
+      "doc_hit": true,
+      "mrr": 0.0,
+      "coverage": 0.0,
+      "judge": {
+        "verdict": "wrong",
+        "score": 0.0,
+        "reason": "系统回答与参考答案相矛盾，参考答案明确指出表现不佳，而系统回答称无法回答。"
+      },
+      "elapsed_ms": 4137,
+      "top_titles": [
+        "haystack > FalkorDBDocumentStore > FalkorDBDocumentStore > Usage > Similarity Functions",
+        "haystack > WeaviateEmbeddingRetriever > WeaviateEmbeddingRetriever > Overview > Parameters",
+        "chroma > HNSW Index Configuration > HNSW Index Configuration > Fine-Tuning HNSW Parameters"
+      ],
+      "gold_title": "chroma > HNSW Index Configuration > SPANN Index Configuration"
+    },
+    {
+      "id": "M25",
+      "type": "multi",
+      "repo": "encode/httpx",
+      "question": "它在处理响应时如何实现逐块读取？",
+      "query": "在httpx中如何使用AsyncClient.stream()方法逐块读取响应内容",
+      "answer": "\n在 httpx 中，可以使用 `AsyncClient.stream()` 方法逐块读取响应内容。具体实现如下：\n\n1. 使用 `AsyncClient.stream()` 方法发送异步请求，并进入异步上下文块。\n2. 使用 `aiter_bytes()`、`aiter_text()`、`aiter_lines()` 或 `aiter_raw()` 方法逐块读取响应内容。\n\n示例代码：\n\n```pycon\n>>> client = httpx.AsyncClient()\n>>> async with client.stream('GET', 'https://www.example.com/') as response:\n...     async for chunk in response.aiter_bytes():\n...         ...\n```\n\n或者，在手动模式下，可以使用 `client.send(..., stream=True)` 发送请求，并使用 `aiter_bytes()`、`aiter_text()`、`aiter_lines()` 或 `aiter_raw()` 方法逐块读取响应内容。\n\n示例代码：\n\n```python\nimport httpx\n\nclient = httpx.AsyncClient()\n\nreq = client.build_request(\"GET\", \"https://www.example.com/\")\nr = await client.send(req, stream=True)\nasync for chunk in r.aiter_bytes():\n    ...\n```\n\n注意：使用 `AsyncClient.stream()` 方法时，响应会在异步上下文块中自动关闭，因此通常不需要手动调用 `aclose()` 方法。",
+      "ref": "它通过`aiter_bytes()`、`aiter_text()`等方法实现逐块读取响应内容，这些方法返回异步迭代器，允许在不一次性加载整个响应的情况下处理数据。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 0.333,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确描述了通过aiter_bytes()等方法实现逐块读取，并正确说明了使用AsyncClient.stream()和aiter_*()方法的实现方式，与参考答案一致。"
+      },
+      "elapsed_ms": 11291,
+      "top_titles": [
+        "httpx > Async Support > Async Support > API Differences > Streaming responses",
+        "httpx > Async Support > Async Support > API Differences > Streaming responses",
+        "httpx > Why use a Client? > Monitoring download progress"
+      ],
+      "gold_title": "httpx > Async Support > Async Support > API Differences > Streaming responses"
+    },
+    {
+      "id": "M26",
+      "type": "multi",
+      "repo": "fastapi/fastapi",
+      "question": "它有哪些属性可以用来获取文件信息？",
+      "query": "UploadFile 有哪些属性可以用来获取文件信息",
+      "answer": "\n`UploadFile` 有以下属性可以用来获取文件信息：\n\n* `filename`：上传的原始文件名字符串（`str`），例如 `myimage.jpg` [1, 2, 3]。\n* `content_type`：内容类型（MIME 类型 / 媒体类型）的字符串（`str`），例如 `image/jpeg` [1, 2, 3]。",
+      "ref": "它有 filename、size、content_type 等属性，可以用来获取文件的名称、大小和类型信息。",
+      "hit": false,
+      "doc_hit": false,
+      "mrr": 0.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "partial",
+        "score": 0.5,
+        "reason": "系统回答提到了filename和content_type，但遗漏了size属性，未完整回答用户问题。"
+      },
+      "elapsed_ms": 6092,
+      "top_titles": [
+        "fastapi > 请求文件 { #request-files } > 请求文件 > 含 `UploadFile` 的文件参数 > `UploadFile`",
+        "fastapi > Request Files { #request-files } > Request Files > File Parameters with `UploadFile`",
+        "fastapi > Request Files { #request-files } > Request Files > File Parameters with `UploadFile` > `UploadFile`"
+      ],
+      "gold_title": "fastapi > `UploadFile` class > `UploadFile` class"
+    },
+    {
+      "id": "M27",
+      "type": "multi",
+      "repo": "huggingface/transformers",
+      "question": "它在处理多语言输入时如何工作？",
+      "query": "X-MOD 模型在处理多语言输入时如何工作",
+      "answer": "\nX-MOD 模型通过引入语言特定的模块（语言适配器）来处理多语言输入 [1, 2]。这些模块在预训练阶段被训练，并在微调时冻结，从而保持每门语言的可训练参数数量恒定 [2]。这种方法减轻了语言之间的负面干扰，并实现了正向迁移，提高了单语和跨语性能 [1]。此外，X-MOD 允许在预训练后添加新语言，而不会影响性能 [1]。",
+      "ref": "它通过为每个输入样本指定语言适配器的索引，使模型能够根据不同的语言进行适配处理，从而支持多语言输入。",
+      "hit": false,
+      "doc_hit": true,
+      "mrr": 0.0,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确描述了X-MOD模型通过语言适配器处理多语言输入，并提到了语言适配器的使用、冻结参数、减少干扰和跨语言迁移等关键点，与参考答案一致。"
+      },
+      "elapsed_ms": 6953,
+      "top_titles": [
+        "transformers > X-MOD > X-MOD > Overview",
+        "transformers > X-MOD > X-MOD > Overview"
+      ],
+      "gold_title": "transformers > X-MOD > X-MOD > Adapter Usage > Input language"
+    },
+    {
+      "id": "M28",
+      "type": "multi",
+      "repo": "run-llama/llama_index",
+      "question": "它支持哪些后端和量化优化？",
+      "query": "BAAI/bge-small-en-v1.5 支持哪些后端和量化优化",
+      "answer": "\n根据现有资料无法回答。",
+      "ref": "它可以通过Hugging Face的backend-export工具转换为ONNX或OpenVINO格式，并支持量化和优化。",
+      "hit": false,
+      "doc_hit": true,
+      "mrr": 0.0,
+      "coverage": 0.0,
+      "judge": {
+        "verdict": "wrong",
+        "score": 0.0,
+        "reason": "系统回答与参考答案相矛盾，参考答案明确说明支持ONNX、OpenVINO格式及量化优化，而系统回答称无法回答。"
+      },
+      "elapsed_ms": 6066,
+      "top_titles": [
+        "llama_index > Concept > pip install llama-index-embeddings-huggingface",
+        "llama_index > Prompt Engineering > Embeddings",
+        "llama_index > Set your OpenAI API key > run agent with context > Adding RAG Capabilities"
+      ],
+      "gold_title": "llama_index > Concept > Example documents for similarity comparison. The first is the correct one, and the rest are distractors."
+    },
+    {
+      "id": "S69",
+      "type": "single",
+      "repo": "deepset-ai/haystack",
+      "question": "用 SentenceTransformersDocumentImageEmbedder 时，怎么给图片生成嵌入？",
+      "query": "用 SentenceTransformersDocumentImageEmbedder 时，怎么给图片生成嵌入？",
+      "answer": "\n使用 `SentenceTransformersDocumentImageEmbedder` 生成图片嵌入的步骤如下：\n\n1. 创建 `SentenceTransformersDocumentImageEmbedder` 实例，指定模型和其他参数 [1, 3]。\n2. 准备包含图片文件路径的文档列表，路径需在 `meta` 字段的 `file_path` 中 [3]。\n3. 调用 `run` 方法传入文档列表，结果会存储嵌入向量在文档的 `embedding` 字段中 [1, 2]。\n\n示例代码：\n```python\nfrom haystack import Document\nfrom haystack_integrations.components.embedders.sentence_transformers import (\n    SentenceTransformersDocumentImageEmbedder,\n)\n\nembedder = SentenceTransformersDocumentImageEmbedder(\n    model=\"sentence-transformers/clip-ViT-B-32\",\n    file_path_meta_field=\"file_path\",  # 指定元数据字段\n    device=\"cuda\",  # 使用 GPU\n    backend=\"torch\",  # 使用 torch 后端\n)\n\ndocuments = [\n    Document(content=None, meta={\"file_path\": \"cat.jpg\"}),\n    Document(content=None, meta={\"file_path\": \"dog.jpg\"}),\n]\n\nresult = embedder.run(documents=documents)\ndocuments_with_embeddings = result[\"documents\"]\nprint(documents_with_embeddings)\n```\n\n注意：\n- 图片路径需在 `meta` 字段的 `file_path` 中 [3]。\n- 可通过 `device` 参数选择 CPU 或 GPU [3]。\n- 可通过 `backend` 参数选择 `torch`、`onnx` 或 `openvino` [3]。",
+      "ref": "调用 embedder.run 方法，传入包含图片路径的 Document 列表，返回值中的 documents 字段就是带嵌入的文档。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确描述了使用 SentenceTransformersDocumentImageEmbedder 生成图片嵌入的方法，包括调用 run 方法和嵌入存储位置，与参考答案一致。"
+      },
+      "elapsed_ms": 11367,
+      "top_titles": [
+        "haystack > SentenceTransformersDocumentImageEmbedder > SentenceTransformersDocumentImageEmbedder > Usage > On its own",
+        "haystack > SentenceTransformersDocumentImageEmbedder > SentenceTransformersDocumentImageEmbedder",
+        "haystack > SentenceTransformersDocumentImageEmbedder > SentenceTransformersDocumentImageEmbedder > Overview"
+      ],
+      "gold_title": "haystack > SentenceTransformersDocumentImageEmbedder > SentenceTransformersDocumentImageEmbedder > Usage > On its own"
+    },
+    {
+      "id": "S70",
+      "type": "single",
+      "repo": "deepset-ai/haystack",
+      "question": "用InMemoryEmbeddingRetriever时，query_pipeline怎么连接embedding?",
+      "query": "用InMemoryEmbeddingRetriever时，query_pipeline怎么连接embedding?",
+      "answer": "\n使用 `InMemoryEmbeddingRetriever` 时，`query_pipeline` 通过将 `text_embedder` 的 `embedding` 输出连接到 `retriever` 的 `query_embedding` 输入来连接 embedding [1, 2, 3, 4, 5]。",
+      "ref": "通过connect方法，把text_embedder的embedding输出连到retriever的query_embedding输入上。",
+      "hit": false,
+      "doc_hit": false,
+      "mrr": 0.0,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确描述了通过connect方法将text_embedder的embedding输出连接到retriever的query_embedding输入，与参考答案一致。"
+      },
+      "elapsed_ms": 6558,
+      "top_titles": [
+        "haystack > EdenAITextEmbedder > [-0.0015687942504882812, 0.052154541015625, 0.037109375...] > In a pipeline",
+        "haystack > GoogleGenAIDocumentEmbedder > [0.017020374536514282, -0.023255806416273117, ...] > In a pipeline",
+        "haystack > GoogleGenAIMultimodalDocumentEmbedder > [0.017020374536514282, -0.023255806416273117, ...] > In a pipeline"
+      ],
+      "gold_title": "haystack > InMemoryEmbeddingRetriever > InMemoryEmbeddingRetriever > Usage > In a pipeline"
+    },
+    {
+      "id": "S71",
+      "type": "single",
+      "repo": "ag2ai/ag2",
+      "question": "如果我用@modelcontextprotocol/ext-apps的App SDK，怎么避免触发ag2ui的两次握手？",
+      "query": "如果我用@modelcontextprotocol/ext-apps的App SDK，怎么避免触发ag2ui的两次握手？",
+      "answer": "\n使用 `@modelcontextprotocol/ext-apps` 的 `App` SDK 时，要避免触发 `ag2ui` 的两次握手，需要确保不混合使用 `ag2ui` 和 `App` SDK 的代码 [2]。具体来说：\n\n1. **确保不调用 `ag2ui` 相关的方法**：如果文档中使用了 `App` SDK，应避免调用 `ag2ui` 的任何方法，如 `ag2ui.ready`、`ag2ui.onToolResult` 等 [2, 4]。\n2. **正确加载 SDK**：文档必须以正确的方式加载 `@modelcontextprotocol/ext-apps` SDK，例如通过 `<script>` 标签的 `src` 或 `import` 语句指定包名，或者代码中包含 `\"ui/initialize\"` 方法名 [1]。\n\n示例：\n```javascript\n// 正确使用 App SDK\nconst app = new App({ name: \"example\", version: \"1.0\" });\nawait app.connect();\napp.ontoolresult = (result) => {\n  console.log(\"Tool result:\", result);\n};\n```\n避免混合使用：\n```javascript\n// 错误做法：混合使用 ag2ui 和 App SDK\n// ag2ui.ready().then(() => {\n//   const app = new App({ name: \"example\", version: \"1.0\" });\n//   await app.connect();\n// });\n```\n\n如果文档通过其他方式加载 SDK（如使用 import-map alias），则可能需要设置 `inject_runtime=False` [2]。",
+      "ref": "只要确保脚本直接加载@modelcontextprotocol/ext-apps，且不使用ag2ui，只让浏览器执行的代码包含\"ui/initialize\"方法名即可避免两次握手。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确指出了避免两次握手的关键点，即不使用ag2ui相关方法并确保正确加载App SDK，与参考答案一致。"
+      },
+      "elapsed_ms": 10496,
+      "top_titles": [
+        "ag2 > MCP Apps > MCP Apps > Using the upstream `App` SDK instead",
+        "ag2 > MCP Apps > MCP Apps > Using the upstream `App` SDK instead",
+        "ag2 > MCP Apps > MCP Apps > Common mistakes"
+      ],
+      "gold_title": "ag2 > MCP Apps > MCP Apps > Using the upstream `App` SDK instead"
+    },
+    {
+      "id": "S72",
+      "type": "single",
+      "repo": "ag2ai/ag2",
+      "question": "使用 Watch 时，调用 arm() 会有什么影响？",
+      "query": "使用 Watch 时，调用 arm() 会有什么影响？",
+      "answer": "\n调用 `arm()` 时，如果 Watch 已经处于 armed 状态，会先 disarm 它，然后再重新 arm，因此重新 arm 是安全的 [1]。",
+      "ref": "调用 arm() 会先 disarm 已经启用的 Watch，所以可以安全地重复调用，不会出错。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确指出了 arm() 会先 disarm 已启用的 Watch，确保重复调用安全，与参考答案一致。"
+      },
+      "elapsed_ms": 6070,
+      "top_titles": [
+        "ag2 > When to use a Watch > Size OR time: fire at 5 events OR 60 seconds after the first event, whichever first > Arming and lifecycle",
+        "ag2 > When to use a Watch > Anatomy of a Watch",
+        "ag2 > When to use a Watch > Event-driven Watches > EventWatch"
+      ],
+      "gold_title": "ag2 > When to use a Watch > Size OR time: fire at 5 events OR 60 seconds after the first event, whichever first > Arming and lifecycle"
+    },
+    {
+      "id": "S73",
+      "type": "single",
+      "repo": "chroma-core/chroma",
+      "question": "在Chroma里怎么用$nin排除多个值？",
+      "query": "在Chroma里怎么用$nin排除多个值？",
+      "answer": "\n在Chroma里，使用 `$nin` 运算符可以排除多个值。例如，要获取 `metadata_field` 字段不在 `[\"value1\", \"value2\", \"value3\"]` 列表中的所有记录，可以使用以下代码：\n\n```python\n{\n  \"metadata_field\": {\n    \"$nin\": [\"value1\", \"value2\", \"value3\"]\n  }\n}\n```\n\n或者：\n\n```typescript\n{\n  metadata_field: {\n    \"$nin\": [\"value1\", \"value2\", \"value3\"]\n  }\n}\n```\n\n或者：\n\n```rust\nlet where_clause = Where::Metadata(MetadataExpression {\n    key: \"metadata_field\".to_string(),\n    comparison: MetadataComparison::Set(\n        SetOperator::NotIn,\n        MetadataSetValue::Str(vec![\n            \"value1\".to_string(),\n            \"value2\".to_string(),\n            \"value3\".to_string(),\n        ]),\n    ),\n});\n```\n\n根据现有资料，`$nin` 运算符会返回那些 `metadata_field` 字段不在指定列表中的记录，或者该字段根本不存在的记录 [1][2][3]。",
+      "ref": "可以用$nin操作符在查询中排除指定的多个值，比如在metadata字段中排除value1、value2和value3。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确使用$nin操作符排除多个值，并提供了正确示例和解释，与参考答案一致。"
+      },
+      "elapsed_ms": 15339,
+      "top_titles": [
+        "chroma > is equivalent to > is equivalent to > Using Inclusion Operators",
+        "chroma > is equivalent to > is equivalent to > Using Inclusion Operators",
+        "chroma > Migration Log > or > v0.5.12 - October 8, 2024"
+      ],
+      "gold_title": "chroma > is equivalent to > is equivalent to > Using Inclusion Operators"
+    },
+    {
+      "id": "S74",
+      "type": "single",
+      "repo": "deepset-ai/haystack",
+      "question": "使用ChromaEmbeddingRetriever时，需要安装什么Python包？",
+      "query": "使用ChromaEmbeddingRetriever时，需要安装什么Python包？",
+      "answer": "\n使用 `ChromaEmbeddingRetriever` 时，需要安装 `sentence-transformers-haystack` [2]。",
+      "ref": "需要安装 `chroma-haystack` 包，它提供了与Chroma的集成支持。",
+      "hit": false,
+      "doc_hit": true,
+      "mrr": 0.0,
+      "coverage": 0.333,
+      "judge": {
+        "verdict": "wrong",
+        "score": 0.0,
+        "reason": "系统回答错误地推荐了 `sentence-transformers-haystack`，而参考答案正确指出应安装 `chroma-haystack`。"
+      },
+      "elapsed_ms": 4234,
+      "top_titles": [
+        "haystack > ChromaEmbeddingRetriever > ChromaEmbeddingRetriever > Overview > Usage > On its own",
+        "haystack > ChromaEmbeddingRetriever > Note: the following requires a \"pip install sentence-transformers-haystack\"",
+        "haystack > ChromaQueryTextRetriever > ChromaQueryTextRetriever > Overview > Usage > On its own"
+      ],
+      "gold_title": "haystack > ChromaEmbeddingRetriever > ChromaEmbeddingRetriever"
+    },
+    {
+      "id": "S75",
+      "type": "single",
+      "repo": "encode/httpx",
+      "question": "httpx 的 Client 和请求级别配置冲突时，headers 会怎样合并？",
+      "query": "httpx 的 Client 和请求级别配置冲突时，headers 会怎样合并？",
+      "answer": "\nheaders 会合并 [1]。例如，client 级别和请求级别都提供了 headers，它们会合并在一起 [1]。",
+      "ref": "当 Client 和请求级别都设置了 headers 时，它们会被合并，请求级别的 headers 会加入到 Client 的 headers 中。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答正确指出了headers会合并，与参考答案一致。"
+      },
+      "elapsed_ms": 4471,
+      "top_titles": [
+        "httpx > Why use a Client? > Merging of configuration"
+      ],
+      "gold_title": "httpx > Why use a Client? > Merging of configuration"
+    },
+    {
+      "id": "S76",
+      "type": "single",
+      "repo": "fastapi/fastapi",
+      "question": "用uv安装fastapi[all]会自动装pydantic-settings吗？",
+      "query": "用uv安装fastapi[all]会自动装pydantic-settings吗？",
+      "answer": "\n是的，用 `uv add \"fastapi[all]\"` 命令安装 FastAPI 时，会自动安装 `pydantic-settings` [1, 2]。",
+      "ref": "会，安装fastapi[all]会自动包含pydantic-settings，无需单独安装。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 0.5,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确指出安装fastapi[all]会自动包含pydantic-settings，与参考答案一致。"
+      },
+      "elapsed_ms": 6669,
+      "top_titles": [
+        "fastapi > 设置和环境变量 { #settings-and-environment-variables } > 设置和环境变量 > Pydantic 的 `Settings` > 安装 `pydantic-settings`",
+        "fastapi > Settings and Environment Variables { #settings-and-environment-variables } > Settings and Environment Variables > Pydantic `Settings` > Install `pydantic-settings`",
+        "fastapi > 安全 - 第一步 { #security-first-steps } > 安全 - 第一步 > 运行"
+      ],
+      "gold_title": "fastapi > Settings and Environment Variables { #settings-and-environment-variables } > Settings and Environment Variables > Pydantic `Settings` > Install `pydantic-settings`"
+    },
+    {
+      "id": "S77",
+      "type": "single",
+      "repo": "huggingface/transformers",
+      "question": "注册自定义的pair-classification pipeline时，需要指定哪个模型类？",
+      "query": "注册自定义的pair-classification pipeline时，需要指定哪个模型类？",
+      "answer": "\n注册自定义的 `pair-classification` pipeline 时，需要指定 `AutoModelForSequenceClassification` 作为 PyTorch 模型类 [1, 2]。",
+      "ref": "需要指定AutoModelForSequenceClassification类，它作为支持的后端模型。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答正确指出了需要指定AutoModelForSequenceClassification类，与参考答案一致。"
+      },
+      "elapsed_ms": 5555,
+      "top_titles": [
+        "transformers > Adding a new pipeline > returns 5 most likely labels by default > Share your pipeline > Upload to the Hub",
+        "transformers > Adding a new pipeline > returns 5 most likely labels by default > Register a pipeline",
+        "transformers > Adding a new pipeline > returns 5 most likely labels by default > Share your pipeline > Upload to the Hub"
+      ],
+      "gold_title": "transformers > Adding a new pipeline > returns 5 most likely labels by default > Share your pipeline > Upload to the Hub"
+    },
+    {
+      "id": "S78",
+      "type": "single",
+      "repo": "microsoft/autogen",
+      "question": "用 GrpcWorkerAgentRuntime 创建实例时，怎么自定义 gRPC 配置？",
+      "query": "用 GrpcWorkerAgentRuntime 创建实例时，怎么自定义 gRPC 配置？",
+      "answer": "\n使用 `GrpcWorkerAgentRuntime` 创建实例时，可以通过 `extra_grpc_config` 参数来自定义 gRPC 配置 [1]。例如：\n\n```python\nhost = GrpcWorkerAgentRuntimeHost(address=host_address, extra_grpc_config=extra_grpc_config)\nworker1 = GrpcWorkerAgentRuntime(host_address=host_address, extra_grpc_config=extra_grpc_config)\n```\n\n`extra_grpc_config` 参数可以覆盖 `HostConnection` 类中的 `DEFAULT_GRPC_CONFIG` 默认值 [1]。",
+      "ref": "可以通过传入 extra_grpc_config 参数来覆盖默认的 gRPC 配置，它会替换 DEFAULT_GRPC_CONFIG 的设置。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确指出了通过 extra_grpc_config 参数自定义 gRPC 配置，并说明了其作用是覆盖默认设置，与参考答案一致。"
+      },
+      "elapsed_ms": 7719,
+      "top_titles": [
+        "autogen > FAQs > Create instances of GrpcWorkerAgentRuntimeHost and GrpcWorkerAgentRuntime with the custom gRPC options",
+        "autogen > FAQs > Create instances of GrpcWorkerAgentRuntimeHost and GrpcWorkerAgentRuntime with the custom gRPC options > What are model capabilities and how do I specify them?",
+        "autogen > FAQs > Create instances of GrpcWorkerAgentRuntimeHost and GrpcWorkerAgentRuntime with the custom gRPC options > What are model capabilities and how do I specify them?"
+      ],
+      "gold_title": "autogen > FAQs > Create instances of GrpcWorkerAgentRuntimeHost and GrpcWorkerAgentRuntime with the custom gRPC options"
+    },
+    {
+      "id": "S79",
+      "type": "single",
+      "repo": "run-llama/llama_index",
+      "question": "如何用llama_index自动生成评估数据集？",
+      "query": "如何用llama_index自动生成评估数据集？",
+      "answer": "\n使用 LlamaIndex 可以自动生成评估数据集，具体方法如下：\n\n1. 使用 `RagDatasetGenerator` 类生成数据集 [1]。\n2. 提供一组文档作为查询的基础 [2]。\n\n示例代码：\n```python\nfrom llama_index.core.llama_dataset.generator import RagDatasetGenerator\n\n# 假设已经加载了文档\ndocuments = ...\n\n# 创建 RagDatasetGenerator 实例\ndataset_generator = RagDatasetGenerator.from_documents(documents)\n\n# 生成数据集\ndataset = dataset_generator.generate()\n```\n\n此外，LlamaIndex 还提供了自动生成数据集的工具，可以根据一组文档自动创建查询集 [2]。",
+      "ref": "可以通过llama_index提供的工具，基于一组文档自动生成评估数据集，包括问题生成。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 0.5,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确描述了使用LlamaIndex自动生成评估数据集的方法，包括使用RagDatasetGenerator类和基于文档生成数据集，与参考答案一致。"
+      },
+      "elapsed_ms": 7061,
+      "top_titles": [
+        "llama_index > Using `BaseEvaluator` > query index > Question Generation",
+        "llama_index > Setting up an Evaluation Set > Setting up an Evaluation Set",
+        "llama_index > How to go about it? > Alternative 1: Evaluate using UpTrain's Open-Source Software (OSS) > Run the evaluation"
+      ],
+      "gold_title": "llama_index > Setting up an Evaluation Set > Setting up an Evaluation Set"
+    },
+    {
+      "id": "S80",
+      "type": "single",
+      "repo": "tiangolo/sqlmodel",
+      "question": "用 SQLModel 和 FastAPI 做关系型数据模型时，response_model 怎么用？",
+      "query": "用 SQLModel 和 FastAPI 做关系型数据模型时，response_model 怎么用？",
+      "answer": "\n使用 SQLModel 和 FastAPI 做关系型数据模型时，可以通过 `response_model` 参数指定返回数据的模式 [1, 3]。例如，可以传递相同的 `Hero` SQLModel 类（因为它也是一个 Pydantic 模型）作为 `response_model` [1]。\n\nFastAPI 会使用 `response_model` 进行数据验证和过滤 [4]，这就像应用和客户端之间的一个合同 [4]。\n\n示例代码：\n```python\n@app.get(\"/items/{item_id}\", response_model=Item)\ndef read_item(item_id: int):\n    ...\n```\n其中 `Item` 是一个 SQLModel 类。",
+      "ref": "可以用 data models 定义 response_model，告诉 FastAPI 如何验证和过滤返回的数据，即使返回的是表模型。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 0.5,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答正确说明了如何使用 response_model 与 SQLModel 和 FastAPI 配合，准确描述了其作用和用法，与参考答案一致。"
+      },
+      "elapsed_ms": 7592,
+      "top_titles": [
+        "sqlmodel > FastAPI Response Model with SQLModel > FastAPI Response Model with SQLModel > Use `response_model`",
+        "sqlmodel > Models with Relationships in FastAPI > Models with Relationships in FastAPI > Recap",
+        "sqlmodel > FastAPI Response Model with SQLModel > FastAPI Response Model with SQLModel > Recap"
+      ],
+      "gold_title": "sqlmodel > Models with Relationships in FastAPI > Models with Relationships in FastAPI > Recap"
+    },
+    {
+      "id": "S81",
+      "type": "single",
+      "repo": "ag2ai/ag2",
+      "question": "在使用 ag2 时，怎么设置轮询顺序？",
+      "query": "在使用 ag2 时，怎么设置轮询顺序？",
+      "answer": "\n在 ag2 中，轮询顺序通过 `DiscussionState` 中的 `participant_order` 设置 [1]。创建 `DiscussionState` 时，根据 `Participant.order` 对参与者进行排序，确定固定的轮询顺序 [1]。\n\n代码示例：\n```python\nfrom ag2 import hub\n\nclass Participant:\n    order = ['bob', 'carol', 'alice']\n\n@dataclass(slots=True)\nclass DiscussionState:\n    participant_order: list[str]\n    expected_next_speaker: str\n    turn_count: int = 0\n\n# 设置轮询顺序\nstate = DiscussionState(participant_order=Participant.order)\nhub.adapter_state(channel_id, state)\n```",
+      "ref": "通过设置 knobs={\"ordering\": \"round_robin\"} 来启用轮询顺序，目前只支持这种 ordering 模式。",
+      "hit": false,
+      "doc_hit": true,
+      "mrr": 0.0,
+      "coverage": 0.333,
+      "judge": {
+        "verdict": "wrong",
+        "score": 0.0,
+        "reason": "系统回答错误地描述了轮询顺序的设置方式，与参考答案中通过 knobs 参数设置 ordering 的方法不符。"
+      },
+      "elapsed_ms": 6411,
+      "top_titles": [
+        "ag2 > Shape > returns true for them — bob, then carol, then alice again, and so on. > State Object",
+        "ag2 > The Envelope > Priority",
+        "ag2 > AG2 Middleware > AG2 Middleware > Middleware Ordering"
+      ],
+      "gold_title": "ag2 > Shape > returns true for them — bob, then carol, then alice again, and so on. > Customising the Ordering"
+    },
+    {
+      "id": "S82",
+      "type": "single",
+      "repo": "chroma-core/chroma",
+      "question": "在使用Chroma时，如何用逻辑或操作符查询颜色为红色或蓝色的文档？",
+      "query": "在使用Chroma时，如何用逻辑或操作符查询颜色为红色或蓝色的文档？",
+      "answer": "\n使用逻辑或操作符查询颜色为红色或蓝色的文档，可以按照以下方式编写代码：\n\n```python\ncollection.get(\n    where={\n        \"$or\": [\n            {\"color\": \"red\"},\n            {\"color\": \"blue\"},\n        ]\n    }\n)\n```\n\n这个代码片段使用了 `\"$or\"` 操作符来指定条件，表示查询结果可以是 `color` 字段为 `\"red\"` 或 `\"blue\"` 的文档 [2]。",
+      "ref": "可以通过在where条件中使用$or操作符，将颜色为红色和蓝色的条件组合起来进行查询。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 0.75,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答正确使用了$or操作符来查询颜色为红色或蓝色的文档，与参考答案一致。"
+      },
+      "elapsed_ms": 5350,
+      "top_titles": [
+        "chroma > is equivalent to > is equivalent to > Using Logical Operators",
+        "chroma > is equivalent to > is equivalent to > Using Logical Operators"
+      ],
+      "gold_title": "chroma > is equivalent to > is equivalent to > Using Logical Operators"
+    },
+    {
+      "id": "S83",
+      "type": "single",
+      "repo": "deepset-ai/haystack",
+      "question": "用 EmbeddingBasedDocumentSplitter 时需要装哪个包？",
+      "query": "用 EmbeddingBasedDocumentSplitter 时需要装哪个包？",
+      "answer": "\n使用 EmbeddingBasedDocumentSplitter 时需要安装 `sentence-transformers-haystack` 包 [1]。",
+      "ref": "需要安装 sentence-transformers-haystack 包，它提供了所需的嵌入模型和组件。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确指出了需要安装的包为 sentence-transformers-haystack，与参考答案一致。"
+      },
+      "elapsed_ms": 5116,
+      "top_titles": [
+        "haystack > EmbeddingBasedDocumentSplitter > EmbeddingBasedDocumentSplitter > Usage > On its own",
+        "haystack > EmbeddingBasedDocumentSplitter > EmbeddingBasedDocumentSplitter",
+        "haystack > EmbeddingBasedDocumentSplitter > Each split document includes metadata: source_id, split_id, and page_number > In a pipeline"
+      ],
+      "gold_title": "haystack > EmbeddingBasedDocumentSplitter > EmbeddingBasedDocumentSplitter > Usage > On its own"
+    },
+    {
+      "id": "S84",
+      "type": "single",
+      "repo": "encode/httpx",
+      "question": "用httpx客户端开启字符集自动检测后，响应的encoding会怎么确定？",
+      "query": "用httpx客户端开启字符集自动检测后，响应的encoding会怎么确定？",
+      "answer": "\n用 httpx 客户端开启字符集自动检测后，响应的 `encoding` 会这样确定：\n\n1. 首先检查响应头 `Content-Type` 中是否指定了字符集 [4]。\n2. 如果 `Content-Type` 中指定了字符集，则使用该字符集 [4]。\n3. 如果 `Content-Type` 中没有指定字符集，则使用 `charset_normalizer` 尝试猜测字符集 [3]。\n4. 如果 `charset_normalizer` 也无法猜测出字符集，或者内容长度小于 32 个八位字节，则默认使用 `utf-8` 编码，并使用 `error=\"replace\"` 解码策略 [3]。\n\n示例代码：\n```python\nimport httpx\n\nclient = httpx.Client(default_encoding='autodetect')\nresponse = client.get('...')\nprint(response.encoding)  # 可能输出 Content-Type 指定的字符集，或 \"shift-jis\" [4]\nprint(response.text)      # 可能使用 Content-Type 指定的字符集或 \"shift-jis\" 解码 [4]\n```",
+      "ref": "会先看Content-Type里的charset，如果没有就用自动检测的字符集。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确涵盖了参考答案的核心内容，并补充了自动检测失败时的默认处理方式，关键结论无误。"
+      },
+      "elapsed_ms": 8486,
+      "top_titles": [
+        "httpx > Using the default encoding > Using a client with character-set autodetection enabled.",
+        "httpx > Using the default encoding > Using the client... > Using auto-detection",
+        "httpx > Requests Compatibility Guide > Uploading form data. > Content encoding"
+      ],
+      "gold_title": "httpx > Using the default encoding > Using a client with character-set autodetection enabled."
+    },
+    {
+      "id": "S85",
+      "type": "single",
+      "repo": "fastapi/fastapi",
+      "question": "用fastapi dev启动时，怎么指定main.py里的app对象？",
+      "query": "用fastapi dev启动时，怎么指定main.py里的app对象？",
+      "answer": "\n在 `pyproject.toml` 中配置 `entrypoint`：\n\n```toml\n[tool.fastapi]\nentrypoint = \"main:app\"\n```\n\n或者，在运行 `fastapi dev` 命令时使用 `--entrypoint` 选项：\n\n```console\n$ uv run fastapi dev --entrypoint main:app\n```\n\n或者直接传文件路径：\n\n```console\n$ uv run fastapi dev main.py\n```\n\n[1], [2], [3], [4], [5]",
+      "ref": "可以用--entrypoint参数，比如写成--entrypoint main:app，或者直接跑命令时传文件路径，不过建议用pyproject.toml配置entrypoint。",
+      "hit": false,
+      "doc_hit": false,
+      "mrr": 0.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确提供了指定main.py中app对象的两种方法，与参考答案一致且补充了具体示例。"
+      },
+      "elapsed_ms": 6865,
+      "top_titles": [
+        "fastapi > 更大的应用 - 多个文件 { #bigger-applications-multiple-files } > 更大的应用 - 多个文件 > 在 `pyproject.toml` 中配置 `entrypoint`",
+        "fastapi > 使用 AI 开发 { #develop-with-ai } > 使用 AI 开发 > 配置应用",
+        "fastapi > FastAPI CLI { #fastapi-cli } > FastAPI CLI > 在 `pyproject.toml` 中配置应用的 `entrypoint` > 带路径或使用 `--entrypoint` CLI 选项的 `fastapi dev`"
+      ],
+      "gold_title": "fastapi > First Steps { #first-steps } > First Steps > `fastapi dev` with path or with `--entrypoint` CLI option"
+    },
+    {
+      "id": "S86",
+      "type": "single",
+      "repo": "huggingface/transformers",
+      "question": "用Ministral3模型时，怎么把图片和文字一起输入？",
+      "query": "用Ministral3模型时，怎么把图片和文字一起输入？",
+      "answer": "\n使用 Mistral 3 模型时，可以通过以下方式将图片和文字一起输入：\n\n1. 使用 `AutoProcessor` 处理输入数据，将图片和文字组合成一个聊天模板。\n2. 使用 `AutoModelForImageTextToText` 模型进行推理。\n\n以下是一个示例代码：\n\n```python\nfrom transformers import AutoProcessor, AutoModelForImageTextToText\n\nmodel_checkpoint = \"mistralai/Mistral-Small-3.1-24B-Instruct-2503\"\nprocessor = AutoProcessor.from_pretrained(model_checkpoint)\nmodel = AutoModelForImageTextToText.from_pretrained(model_checkpoint, device_map=\"auto\")\n\nmessages = [\n    {\"role\": \"user\",\n        \"content\": [\n            {\"type\": \"image\", \"image\": \"https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/bee.jpg\"},\n            {\"type\": \"text\", \"text\": \"Describe this image.\"}\n        ]}\n]\n\ninputs = processor.apply_chat_template(\n    messages,\n    add_generation_prompt=True,\n    tokenize=True, return_dict=True,\n    return_tensors=\"pt\"\n).to(model.device)\n\noutputs = model.generate(**inputs, max_new_tokens=50)\ndecoded_output = processor.decode(outputs[0, inputs[\"input_ids\"].shape[1] :], skip_special_tokens=True)\n\nprint(decoded_output)\n```\n\n在这个示例中，`apply_chat_template` 方法将图片和文字组合成一个聊天模板，然后通过 `model.generate` 方法生成文本输出。",
+      "ref": "通过messages列表中同时包含text和image_url类型，调用tokenizer.apply_chat_template即可。",
+      "hit": false,
+      "doc_hit": false,
+      "mrr": 0.0,
+      "coverage": 0.333,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确描述了使用Mistral 3模型时通过messages列表包含text和image_url类型，并调用tokenizer.apply_chat_template的方法，与参考答案一致。"
+      },
+      "elapsed_ms": 11000,
+      "top_titles": [
+        "transformers > Mistral 3 > Mistral 3",
+        "transformers > Mistral 3 > Mistral 3 > Notes",
+        "transformers > Mistral 3 > Mistral 3"
+      ],
+      "gold_title": "transformers > Ministral3 > Ministral3 > Usage examples"
+    },
+    {
+      "id": "S87",
+      "type": "single",
+      "repo": "microsoft/autogen",
+      "question": "从 v0.2 升级到 v0.4 后，GPTAssistantAgent 被替换成什么类了？",
+      "query": "从 v0.2 升级到 v0.4 后，GPTAssistantAgent 被替换成什么类了？",
+      "answer": "\n从 v0.2 升级到 v0.4 后，`GPTAssistantAgent` 被替换成了 `OpenAIAssistantAgent` 类 [1]。",
+      "ref": "在 v0.4 中，GPTAssistantAgent 被替换为 OpenAIAssistantAgent 类，功能相同且支持更多特性。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确指出了GPTAssistantAgent被替换为OpenAIAssistantAgent，与参考答案一致。"
+      },
+      "elapsed_ms": 5312,
+      "top_titles": [
+        "autogen > Migration Guide for v0.2 to v0.4 > Note: This example uses mock tools instead of real APIs for demonstration purposes > GPTAssistantAgent",
+        "autogen > Migration Guide for v0.2 to v0.4 > Migration Guide for v0.2 to v0.4 > Multi-Modal Agent",
+        "autogen > Migration Guide for v0.2 to v0.4 > Migration Guide for v0.2 to v0.4 > Assistant Agent"
+      ],
+      "gold_title": "autogen > Migration Guide for v0.2 to v0.4 > Note: This example uses mock tools instead of real APIs for demonstration purposes > GPTAssistantAgent"
+    },
+    {
+      "id": "S88",
+      "type": "single",
+      "repo": "run-llama/llama_index",
+      "question": "在用llama_index开发时，是先做端到端评估还是组件评估更合适？",
+      "query": "在用llama_index开发时，是先做端到端评估还是组件评估更合适？",
+      "answer": "\n根据现有资料无法回答。",
+      "ref": "如果想快速了解系统整体表现，建议先做端到端评估；如果想逐步优化每个组件，可以先做组件评估，但要注意避免过早优化。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 0.0,
+      "judge": {
+        "verdict": "wrong",
+        "score": 0.0,
+        "reason": "系统回答未提供任何关于端到端评估与组件评估的判断，直接声称无法回答，与参考答案的指导性内容相悖。"
+      },
+      "elapsed_ms": 5472,
+      "top_titles": [
+        "llama_index > Setting the Stage > General Strategy > E2E or Component-Wise - Which Do I Start With?",
+        "llama_index > Setting the Stage > General Strategy",
+        "llama_index > Concept > Concept"
+      ],
+      "gold_title": "llama_index > Setting the Stage > General Strategy > E2E or Component-Wise - Which Do I Start With?"
+    },
+    {
+      "id": "M29",
+      "type": "multi",
+      "repo": "run-llama/llama_index",
+      "question": "它支持哪些选项？",
+      "query": "RetrieverQueryEngine.from_args 方法支持哪些 response_mode 选项",
+      "answer": "\n根据现有资料，`RetrieverQueryEngine.from_args` 方法支持以下 `response_mode` 选项 [1, 2]：\n\n- `refine`：通过顺序处理每个检索到的文本块来创建和细化答案 [2]。\n- `compact`：默认选项，类似于 `refine`，但在处理前将块压缩（连接）起来，以减少 LLM 调用 [2]。",
+      "ref": "它支持多种响应模式，例如 'compact'、'tree_summarize' 和 'refine'，具体选项可以在文档中找到。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确列出了参考答案中提到的 'compact' 和 'refine' 选项，并补充了具体说明，与参考答案一致。"
+      },
+      "elapsed_ms": 6036,
+      "top_titles": [
+        "llama_index > Getting started > query > Configuring response synthesis",
+        "llama_index > response_modes",
+        "llama_index > Getting started > query > Configuring node postprocessors"
+      ],
+      "gold_title": "llama_index > Getting started > query > Configuring response synthesis"
+    },
+    {
+      "id": "M30",
+      "type": "multi",
+      "repo": "huggingface/transformers",
+      "question": "它如何实现对视频内容的特征提取？",
+      "query": "X-CLIP方法如何实现对视频内容的特征提取",
+      "answer": "\nX-CLIP 通过以下方式实现对视频内容的特征提取：\n\n1. **交叉帧视觉编码器**：用于捕捉视频帧之间的长程依赖关系，通过显式地交换帧间信息来提取特征 [1, 3]。\n2. **多帧集成 Transformer**：整合来自不同帧的信息，进一步提取和融合视频特征 [3]。\n3. **视频特定提示生成器**：利用视频内容信息生成具有区分性的文本提示，辅助特征提取 [3, 4]。\n\n这些组件共同工作，使 X-CLIP 能够有效地从视频中提取特征，并在视频识别任务中表现出色 [3, 4]。",
+      "ref": "它通过跨帧注意力机制在时间维度上交换信息，从而捕捉帧之间的长期依赖关系，并结合视频特定的提示方案生成高质量的文本描述，实现对视频内容的有效特征提取。",
+      "hit": true,
+      "doc_hit": true,
+      "mrr": 1.0,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确涵盖了参考答案中的关键点，包括跨帧注意力机制、时间维度信息交换、长期依赖关系捕捉以及视频特定提示方案，且补充了具体组件名称，内容完整且正确。"
+      },
+      "elapsed_ms": 7642,
+      "top_titles": [
+        "transformers > X-CLIP > X-CLIP > Overview",
+        "transformers > X-CLIP > X-CLIP > XCLIPModel",
+        "transformers > X-CLIP > X-CLIP > Overview"
+      ],
+      "gold_title": "transformers > X-CLIP > X-CLIP > Overview"
+    },
+    {
+      "id": "M31",
+      "type": "multi",
+      "repo": "microsoft/autogen",
+      "question": "它在每次用户请求时如何启动？",
+      "query": "autogen v0.2 中 tool_caller 和 tool_executor 在每次用户请求时如何启动",
+      "answer": "\n在 `autogen v0.2` 中，每次用户请求时，`tool_caller` 和 `tool_executor` 的启动流程如下：\n\n1. **用户输入处理**：通过 `input(\"User: \")` 获取用户输入。\n2. **启动对话**：使用 `tool_executor.initiate_chat` 方法启动对话，传入用户输入作为 `message` 参数。\n3. **获取对话结果**：从 `initiate_chat` 方法返回的 `ChatResult` 对象中获取对话摘要、聊天历史、成本和人类输入等信息。\n\n代码示例：\n```python\nwhile True:\n    user_input = input(\"User: \")\n    if user_input == \"exit\":\n        break\n    chat_result = tool_executor.initiate_chat(\n        tool_caller,\n        message=user_input,\n        summary_method=\"reflection_with_llm\",\n    )\n    print(\"Assistant:\", chat_result.summary)\n```\n\n在 `autogen v0.4` 中，使用 `AssistantAgent` 处理工具调用和执行，启动流程如下：\n\n1. **用户输入处理**：通过 `input(\"User: \")` 获取用户输入。\n2. **发送消息**：使用 `assistant.on_messages` 方法发送用户输入的消息。\n3. **获取响应**：从 `on_messages` 方法返回的 `TaskResult` 对象中获取响应消息。\n\n代码示例：\n```python\nasync def main() -> None:\n    while True:\n        user_input = input(\"User: \")\n        if user_input == \"exit\":\n            break\n        response = await assistant.on_messages([TextMessage(content=user_input, source=\"user\")], CancellationToken())\n        print(\"Assistant:\", response.chat_message.to_text())\n```\n\n总结：在 `autogen v0.2` 中，通过 `tool_caller` 和 `tool_executor` 的 `initiate_chat` 方法启动对话；在 `autogen v0.4` 中，通过 `AssistantAgent` 的 `on_messages` 方法启动对话。",
+      "ref": "它通过启动一个双代理聊天来处理每个用户请求，其中 tool_caller 负责调用工具，tool_executor 负责执行。",
+      "hit": false,
+      "doc_hit": true,
+      "mrr": 0.0,
+      "coverage": 0.667,
+      "judge": {
+        "verdict": "correct",
+        "score": 1.0,
+        "reason": "系统回答准确描述了在不同版本中如何通过双代理聊天处理用户请求，与参考答案一致。"
+      },
+      "elapsed_ms": 12109,
+      "top_titles": [
+        "autogen > Migration Guide for v0.2 to v0.4 > Register the tool function to the tool caller and executor.",
+        "autogen > Migration Guide for v0.2 to v0.4 > Register the tool function to the tool caller and executor.",
+        "autogen > Migration Guide for v0.2 to v0.4 > Register the tool function to the tool caller and executor. > Chat Result"
+      ],
+      "gold_title": "autogen > Migration Guide for v0.2 to v0.4 > Intermediate messages are printed to the console directly. > Tool Use"
+    },
+    {
+      "id": "M32",
+      "type": "multi",
+      "repo": "run-llama/llama_index",
+      "question": "它能处理哪些操作？",
+      "query": "FunctionAgent 类能处理哪些操作",
+      "answer": "\nFunctionAgent 类可以处理多种操作，包括但不限于：\n\n1. 执行基本数学运算，如加法和乘法 [2]。\n2. 执行金融操作，如查询股票价格 [3]。\n3. 选择歌曲等自定义操作 [4]。\n4. 加载和搜索工具，如从外部数据源获取信息 [5]。\n\nFunctionAgent 通过使用 LLM 提供的工具调用能力来执行这些操作 [1]。",
+      "ref": "它能执行基本的乘法操作，通过调用工具来完成计算。",
+      "hit": false,
+      "doc_hit": false,
+      "mrr": 0.0,
+      "coverage": 1.0,
+      "judge": {
+        "verdict": "partial",
+        "score": 0.5,
+        "reason": "系统回答包含了参考答案中未提及的其他操作，如加法、金融操作、查询股票价格等，虽然提到了乘法，但扩展了操作范围，导致部分信息超出参考答案的范围。"
+      },
+      "elapsed_ms": 6504,
+      "top_titles": [
+        "llama_index > Define a simple calculator tool > Run the agent",
+        "llama_index > Getting started > Initialize the agent",
+        "llama_index > Using an existing tool > Using an existing tool"
+      ],
+      "gold_title": "llama_index > Setup > Basic Agent Example"
     }
   ],
   "summary": {
-    "n": 30,
-    "n_single": 22,
-    "n_multi": 8,
-    "accuracy": 0.833,
-    "fully_correct_rate": 0.833,
-    "keyword_coverage": 0.645,
-    "section_hit@5": 0.933,
+    "n": 120,
+    "n_single": 88,
+    "n_multi": 32,
+    "n_judge_error": 0,
+    "accuracy": 0.817,
+    "fully_correct_rate": 0.8,
+    "keyword_coverage": 0.651,
+    "section_hit@5": 0.75,
+    "mrr@5": 0.653,
+    "doc_hit@5": 0.842,
+    "latency_ms_median": 6066,
+    "per_repo": {
+      "ag2ai/ag2": {
+        "n": 8,
+        "accuracy": 0.812,
+        "hit@5": 0.75,
+        "fully_correct": 0.75
+      },
+      "chroma-core/chroma": {
+        "n": 9,
+        "accuracy": 0.667,
+        "hit@5": 0.667,
+        "fully_correct": 0.667
+      },
+      "deepset-ai/haystack": {
+        "n": 9,
+        "accuracy": 0.778,
+        "hit@5": 0.556,
+        "fully_correct": 0.778
+      },
+      "encode/httpx": {
+        "n": 9,
+        "accuracy": 0.889,
+        "hit@5": 1.0,
+        "fully_correct": 0.889
+      },
+      "fastapi/fastapi": {
+        "n": 38,
+        "accuracy": 0.842,
+        "hit@5": 0.763,
+        "fully_correct": 0.816
+      },
+      "huggingface/transformers": {
+        "n": 9,
+        "accuracy": 0.889,
+        "hit@5": 0.667,
+        "fully_correct": 0.889
+      },
+      "issues": {
+        "n": 7,
+        "accuracy": 0.714,
+        "hit@5": 0.714,
+        "fully_correct": 0.714
+      },
+      "microsoft/autogen": {
+        "n": 11,
+        "accuracy": 0.818,
+        "hit@5": 0.909,
+        "fully_correct": 0.818
+      },
+      "run-llama/llama_index": {
+        "n": 11,
+        "accuracy": 0.773,
+        "hit@5": 0.818,
+        "fully_correct": 0.727
+      },
+      "tiangolo/sqlmodel": {
+        "n": 9,
+        "accuracy": 0.889,
+        "hit@5": 0.556,
+        "fully_correct": 0.889
+      }
+    },
     "latency": {
       "first_token_ms": null
     }
   },
-  "elapsed_s": 263
+  "elapsed_s": 1306
 }

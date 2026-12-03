@@ -24,6 +24,14 @@ def _get(name: str, default: str = "") -> str:
     return value
 
 
+def _get_dir(name: str, default: str = "") -> str:
+    """目录类配置：相对路径按仓库根目录解析，而不是按进程当前工作目录（服务从哪个目录启动都不会写错地方）。"""
+    value = _get(name, default)
+    if value and not Path(value).expanduser().is_absolute():
+        return str((ROOT_DIR / value).resolve())
+    return value
+
+
 class Settings:
     # ---- 模型平台 ----
     api_key: str = _get("SILICONFLOW_API_KEY")
@@ -45,6 +53,9 @@ class Settings:
     # 多仓库 issues：'owner/repo:limit;owner/repo:limit'（每 100 条消耗 1 次接口配额）
     github_issue_repos: str = _get("GITHUB_ISSUE_REPOS")
     local_docs_dir: str = _get("LOCAL_DOCS_DIR")
+    # 追加语料目录（可选）：和 GitHub 语料「并集」，不像 LOCAL_DOCS_DIR 那样替换。mcp-doc-extract 抽出来的表格 Markdown 写到这里，
+    # watcher 检测到文件变化就增量重建——这就是「文档抽取 MCP Server 兼作知识库上游」的落点
+    extra_docs_dir: str = _get_dir("EXTRA_DOCS_DIR")
 
     # ---- 切分参数（父子块）----
     parent_chars: int = 1000   # 父块：给大模型当上下文

@@ -7,5 +7,6 @@
   "deepseek-ai/DeepSeek-V4.1-Flash": {"input": 2, "output": 8, "cached_input": 0.04, "note": "分时段：2:00-8:00 为 1 / 4 / 0.02；这里按其他时段的价格算"},
   "deepseek-ai/DeepSeek-V4-Pro": {"input": 12, "output": 24, "cached_input": 1},
   "Qwen/Qwen3.8-27B": {"input": 3, "output": 12, "cached_input": null},
-  "zai-org/GLM-5.3": {"input": 8, "output": 28, "cached_input": 2}
+  "zai-org/GLM-5.3": {"input": 8, "output": 28, "cached_input": 2},
+  "Qwen/Qwen3-VL-30B-A3B-Instruct": {"input": 2.06, "output": 7.1, "cached_input": null, "note": "官网美元标价 $0.29 / $1.00 每百万 tokens，按 1 USD ≈ 7.1 CNY 折算（2026-12 查询）"}
 }

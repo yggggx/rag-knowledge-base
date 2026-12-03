@@ -120,7 +120,9 @@ class PgVectorIndex(KnowledgeIndex):
         """一次事务里写完：父块 / 子块 upsert，新向量插入，cleanup 时再删掉这次重建中已经不存在的块。
         只写入有变化的行：文本没变的子块、向量没变的子块都跳过，这样几万个块的重建也只需要几秒。"""
         old_children, old_parents = self.children, self.parents
-        changed_children = [c for c in children.values() if c["cid"] not in old_children]
+        # 子块要不要重写：新出现的，或者正文没变但父块换了（doc_id / 标题层级变了导致 pid 变）
+        changed_children = [c for c in children.values()
+                            if c["cid"] not in old_children or old_children[c["cid"]].get("pid") != c["pid"]]
         changed_parents = [p for p in parents.values()
                            if p["pid"] not in old_parents or old_parents[p["pid"]].get("hash") != p.get("hash")]
         new_vectors = [(self.kb, h, v) for h, v in vectors.items() if h not in old_children]
