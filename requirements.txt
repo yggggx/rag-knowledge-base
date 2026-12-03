@@ -1,0 +1,21 @@
+# Web 服务
+fastapi>=0.115
+uvicorn>=0.30
+
+# 模型调用（OpenAI 兼容接口，统一走 httpx）
+httpx>=0.27
+pydantic>=2.7
+python-dotenv>=1.0
+
+# 检索：向量计算 + 中文 BM25
+numpy>=1.26
+rank-bm25>=0.2.2
+jieba>=0.42.1
+
+# 存储后端（可选：不装也能用 file / memory 后端）
+redis>=5.0
+psycopg[binary]>=3.2
+pgvector>=0.3
+
+# 链路追踪（可选）
+langfuse>=3.0

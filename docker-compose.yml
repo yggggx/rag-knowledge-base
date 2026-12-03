@@ -1,0 +1,86 @@
+# RAG 知识库的完整服务：PostgreSQL（pgvector 向量存储）+ Redis（语义缓存与限流计数）+ 应用 + Nginx（HTTPS）
+#
+# 启动：   bash deploy/make_cert.sh && docker compose up -d --build
+# 看状态： docker compose ps        （healthy 就绪）
+# 看日志： docker compose logs -f rag
+# 停止：   docker compose down      （数据保留在命名卷里；要清空数据用 docker compose down -v）
+#
+# 数据库和缓存两个端口只绑定 127.0.0.1：只有本机能访问。80 / 443 对外开放，访问 https://localhost
+# 首次启动后执行一次（在本机）：python verify_stores.py
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17      # 官方 PostgreSQL 17 镜像 + 预装好的 pgvector 扩展
+    container_name: rag-postgres
+    restart: unless-stopped        # Docker Desktop 启动后容器自动跟着启动，不用每次手动 up
+    environment:
+      POSTGRES_USER: rag
+      POSTGRES_PASSWORD: rag           # 本机开发用的默认口令，和 .env 里的 PG_DSN 对应；上线前必须改
+      POSTGRES_DB: rag
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rag -d rag"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  redis:
+    image: redis:8                     # Redis 8 已把查询引擎（向量检索）并入核心，不需要 redis-stack
+    container_name: rag-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  rag:
+    # 应用本身。镜像由 rag-knowledge-base/Dockerfile 构建（docker compose build rag）
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PIP_INDEX_URL: https://pypi.tuna.tsinghua.edu.cn/simple
+    image: rag-knowledge-base:local
+    container_name: rag-app
+    env_file: .env                       # 模型密钥、API_KEYS 等配置
+    environment:                         # 容器内部用服务名访问数据库和缓存，覆盖 .env 里的 127.0.0.1 地址
+      PG_DSN: postgresql://rag:rag@postgres:5432/rag
+      REDIS_URL: redis://redis:6379/0
+    volumes:
+      - ragdata:/app/data                # 文档压缩包缓存（自动重建索引时下载）
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+    expose:
+      - "8000"                           # 只在容器网络内可见，外部一律经过 nginx
+
+  nginx:
+    # HTTPS 入口：80 跳转 443，443 解密后转发给应用。证书用 bash deploy/make_cert.sh 生成
+    image: nginx:alpine
+    container_name: rag-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./deploy/certs:/etc/nginx/certs:ro
+    depends_on:
+      - rag
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  redisdata:
+  ragdata:

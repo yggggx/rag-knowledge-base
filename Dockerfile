@@ -10,8 +10,8 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY rag-knowledge-base/app ./app
-COPY rag-knowledge-base/eval ./eval
+COPY app ./app
+COPY eval ./eval
 RUN mkdir -p data
 
 EXPOSE 8000
